@@ -65,15 +65,18 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <Link href="/" onClick={onClose} className="flex items-center gap-2.5">
-            <div className="relative w-[66px] h-[48px]">
+            <div className="relative w-[48px] h-[40px]">
               <Image
                 src={siteConfig.logo.primary}
                 alt={siteConfig.brandName}
                 fill
                 className="object-contain object-left"
-                sizes="66px"
+                sizes="48px"
               />
             </div>
+            <span className="text-base font-bold tracking-tight text-slate-900">
+              SG Smart Glass
+            </span>
           </Link>
 
           <button

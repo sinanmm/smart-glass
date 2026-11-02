@@ -3,7 +3,7 @@ import Link from "next/link";
 
 interface BaseProps {
   variant?: "primary" | "secondary" | "teal" | "outline" | "glass" | "ghost";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "compact" | "responsive";
   children: ReactNode;
   icon?: ReactNode;
   iconPosition?: "left" | "right";
@@ -35,12 +35,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     } = props;
 
     const baseStyles =
-      "inline-flex items-center justify-center font-medium rounded-lg transition-luxury focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none";
+      "inline-flex items-center justify-center font-medium rounded-lg transition-luxury focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none whitespace-nowrap";
 
     const sizeStyles = {
+      compact: "text-xs tracking-wide px-3 py-1.5 gap-1.5",
       sm: "text-xs tracking-wide px-3.5 py-2 gap-1.5",
       md: "text-sm tracking-wide px-5 py-2.5 gap-2",
       lg: "text-base tracking-wide px-7 py-3.5 gap-2.5",
+      responsive:
+        "text-xs sm:text-sm tracking-wide px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 gap-1.5 sm:gap-2",
     };
 
     const variantStyles = {

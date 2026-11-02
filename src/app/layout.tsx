@@ -133,7 +133,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans text-slate-800 bg-white antialiased overflow-x-hidden max-w-[100vw]">
         <ScrollRevealProvider />
         <Navbar />
-        <main className="flex-1 pt-[72px] sm:pt-[82px] lg:pt-[88px]">{children}</main>
+        <main className="flex-1 pt-[66px] sm:pt-[78px] lg:pt-[88px]">{children}</main>
         <Footer />
       </body>
     </html>
