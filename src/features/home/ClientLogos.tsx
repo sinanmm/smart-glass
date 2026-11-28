@@ -21,6 +21,9 @@ export function ClientLogos() {
     { name: "Meraas", file: "/images/clients/meraas.png" },
     { name: "Abu Dhabi Public Health Centre", file: "/images/clients/adphc.png" },
     { name: "Preserve Chits", file: "/images/clients/preserve-chits.png" },
+    { name: "JustPaid", file: "/images/clients/justpaid.png" },
+    { name: "ICL Fincorp", file: "/images/clients/icl-fincorp.png" },
+    { name: "Manappuram Finance", file: "/images/clients/manappuram-finance.png" },
   ];
 
   const testimonials = [
@@ -100,7 +103,7 @@ export function ClientLogos() {
                   key={client.name}
                   href={`/projects/${client.slug}`}
                   data-reveal="scale"
-                  className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer relative"
+                  className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
                   title={`View ${client.name} Project Case Study`}
                 >
                   {logoContent}
@@ -112,7 +115,7 @@ export function ClientLogos() {
               <div
                 key={client.name}
                 data-reveal="scale"
-                className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/30 transition-all duration-300"
+                className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/30 transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
               >
                 {logoContent}
               </div>
