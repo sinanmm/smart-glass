@@ -55,7 +55,7 @@ export default function ApplicationsPage() {
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed"
             >
               Discover how switchable privacy glass transforms modern commercial,
-              residential, healthcare, and hospitality spaces with instant confidentiality
+              residential, educational, healthcare, and hospitality spaces with instant confidentiality
               and daylight transmission.
             </p>
           </div>

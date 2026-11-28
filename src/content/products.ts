@@ -86,6 +86,7 @@ export const smartFilmVariants: Product[] = [
     ],
     applications: [
       "Commercial Offices & Meeting Cabins",
+      "University Campuses & Smart Classrooms",
       "Hospital & Clinical Consultation Suites",
       "Hotel Bathroom & Bedroom Enclosures",
     ],
@@ -252,6 +253,7 @@ export const glassProfiles: Product[] = [
     ],
     applications: [
       "Glass Partitions & Interior Office Partitions",
+      "Educational & University Campus Partitions",
       "Rail for Fixed Glass Enabling Easy Assembly & Replacement",
       "Shop Fronts with Maximum Visibility and Security",
       "Fix Windows & Partitions that Need Relocation",

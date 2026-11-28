@@ -104,6 +104,31 @@ export const applications: ApplicationItem[] = [
     idealProducts: ["SG 91% Clear View", "SG 89% Clear View", "Twin Pro"],
   },
   {
+    id: "education",
+    slug: "education",
+    title: "Education & Institutions",
+    shortDescription:
+      "Dynamic switchable privacy for lecture halls, smart classrooms, examination centres, and research laboratories.",
+    fullDescription:
+      "Modern schools, universities, and educational campuses are embracing flexible architectural design to foster collaborative learning while maintaining confidential privacy when required. SG Smart Glass delivers multi-functional switchable partitions for lecture theatres, smart classrooms, examination halls, and research laboratories. In its opaque state, the glass acts as a high-contrast projection surface and privacy barrier during examinations; in its clear state, it welcomes abundant daylight and creates open, interconnected learning environments.",
+    image: "/images/applications/education.jpg",
+    useCases: [
+      "Smart classrooms and interactive lecture halls",
+      "Examination halls and testing centres requiring instant visual privacy",
+      "Research laboratories and clean-room observation galleries",
+      "Library study pods, seminar rooms, and collaboration hubs",
+      "Administrative executive suites and student counselling offices",
+    ],
+    keyBenefits: [
+      "Instant transition between collaborative transparency and confidential privacy",
+      "Doubles as an interactive dry-erase writing surface and HD projection screen in frosted state",
+      "Superior sound-dampening acoustic configuration for distraction-free learning",
+      "Hygienic, easy-to-sanitize non-porous glass eliminating allergen-trapping curtains",
+      "Blocks 99% of UV rays while maximizing natural daylight illumination",
+    ],
+    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin Pro"],
+  },
+  {
     id: "retail-showrooms",
     slug: "retail-showrooms",
     title: "Retail & Showrooms",

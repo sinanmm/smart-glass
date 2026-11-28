@@ -14,7 +14,7 @@ export function ApplicationPreview() {
           badge="Architectural Portfolio"
           badgeVariant="teal"
           title="Smart Glass for Every Modern Space"
-          description="From corporate high-rises to luxury private residences and sterile healthcare suites, explore how switchable smart glass redefines privacy across industries."
+          description="From corporate high-rises to luxury private residences, educational campuses, and sterile healthcare suites, explore how switchable smart glass redefines privacy across industries."
           align="left"
           action={
             <Button
@@ -29,7 +29,7 @@ export function ApplicationPreview() {
           className="mb-14"
         />
 
-        {/* 6 Application Cards Grid */}
+        {/* 7 Application Cards Grid */}
         <div data-reveal-group data-reveal-stagger="90" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {applications.map((item, index) => {
             return (
@@ -37,7 +37,7 @@ export function ApplicationPreview() {
                 key={item.id}
                 href={`/applications#${item.slug}`}
                 data-reveal="card"
-                className="group flex flex-col rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#286497]/30 transition-luxury"
+                className="group flex flex-col rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#286497]/30 transition-luxury md:last:col-span-2 md:last:max-w-md md:last:mx-auto md:last:w-full lg:last:max-w-none lg:last:col-span-1 lg:last:col-start-2"
               >
                 {/* Image Container with Subtle Zoom */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
