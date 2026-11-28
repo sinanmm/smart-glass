@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ArrowRight, Phone, Mail, MapPin } from "lucide-react";
+import { X, ArrowRight, Phone, Mail, MapPin, Download } from "lucide-react";
 import { navItems, primaryAction } from "@/content/navigation";
 import { siteConfig } from "@/content/siteConfig";
 import { Button } from "@/components/ui/Button";
@@ -126,7 +126,7 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
         </nav>
 
         {/* Action Button & Contact Info */}
-        <div className="p-6 border-t border-slate-100 bg-[#F5F9FB] space-y-4">
+        <div className="p-6 border-t border-slate-100 bg-[#F5F9FB] space-y-3">
           <Button
             href={primaryAction.href}
             variant="primary"
@@ -136,6 +136,15 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
           >
             {primaryAction.label}
           </Button>
+
+          <a
+            href={siteConfig.brochure.url}
+            download={siteConfig.brochure.filename}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-[#286497] hover:bg-slate-50 transition-colors shadow-xs"
+          >
+            <Download className="w-4 h-4 text-[#286497]" />
+            <span>Download Company Brochure (PDF)</span>
+          </a>
 
           <div className="pt-2 text-xs text-slate-500 space-y-2">
             <a

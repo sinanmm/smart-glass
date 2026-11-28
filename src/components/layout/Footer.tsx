@@ -8,6 +8,7 @@ import {
   Shield,
   Clock,
   Sparkles,
+  Download,
 } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
 import { navItems } from "@/content/navigation";
@@ -95,6 +96,18 @@ export function Footer() {
                 . We provide custom PDLC smart film preparation, site coordination,
                 turnkey installation (smart glass only), and dedicated after-sales support across the region and the UAE.
               </p>
+
+              {/* Company Brochure Download Pill */}
+              <div className="pt-1">
+                <a
+                  href={siteConfig.brochure.url}
+                  download={siteConfig.brochure.filename}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#286497] hover:border-[#286497] hover:bg-[#F5F9FB] shadow-xs transition-all group"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#286497] group-hover:translate-y-0.5 transition-transform" />
+                  <span>Download Company Brochure (PDF)</span>
+                </a>
+              </div>
 
               {/* Social Media Links */}
               <div className="pt-2">
@@ -274,13 +287,21 @@ export function Footer() {
             <p>
               &copy; {currentYear} {siteConfig.legalCompanyName}. All rights reserved.
             </p>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <Link href="/about" className="hover:text-[#286497]">
                 About Us
               </Link>
               <Link href="/contact" className="hover:text-[#286497]">
                 Get a Quote
               </Link>
+              <a
+                href={siteConfig.brochure.url}
+                download={siteConfig.brochure.filename}
+                className="hover:text-[#286497] flex items-center gap-1.5 font-semibold text-[#286497]"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Brochure
+              </a>
               <span className="text-slate-400">
                 Official Brand: SG Smart Glass
               </span>

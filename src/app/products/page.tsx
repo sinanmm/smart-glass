@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Download } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/content/siteConfig";
 import { ProductCatalog } from "@/features/products/ProductCatalog";
 import { ProductBenefits } from "@/features/products/ProductBenefits";
 import { PDLCExplanation } from "@/features/products/PDLCExplanation";
@@ -39,6 +42,22 @@ export default function ProductsPage() {
               Explore switchable smart film variants across distinct optical clarity tiers alongside
               precision-engineered architectural aluminum profile systems for smart glass installations.
             </p>
+            <div
+              data-reveal="fade-up"
+              data-reveal-delay="210"
+              className="mt-6 flex flex-wrap items-center gap-3.5"
+            >
+              <Button
+                href={siteConfig.brochure.url}
+                download={siteConfig.brochure.filename}
+                variant="primary"
+                size="md"
+                icon={<Download className="w-4 h-4" />}
+                className="shadow-sm"
+              >
+                Download Technical Brochure (PDF)
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

@@ -104,7 +104,9 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       const isExternal =
         props.href.startsWith("http") ||
         props.href.startsWith("mailto") ||
-        props.href.startsWith("tel");
+        props.href.startsWith("tel") ||
+        props.href.includes(".pdf") ||
+        Boolean(anchorProps.download);
 
       if (isExternal) {
         return (

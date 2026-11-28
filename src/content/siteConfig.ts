@@ -13,6 +13,14 @@ export const siteConfig = {
     alt: "SG Smart Glass - Technical Glass and Glazing India Private Limited",
   },
 
+  // Official Company Brochure
+  brochure: {
+    url: "/Technical%20Glass%20Brochure.pdf",
+    filename: "Technical Glass Brochure.pdf",
+    title: "Technical Glass and Glazing India Private Limited - Official Brochure",
+    size: "28 MB",
+  },
+
   // Contact Information (Primary source: PDF Website Development Brief)
   contact: {
     email: "info@sgsmartglass.com",

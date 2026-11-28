@@ -18,6 +18,8 @@ import {
   Sparkles,
   PhoneCall,
   Check,
+  Download,
+  FileText,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -136,6 +138,32 @@ export default function AboutPage() {
               <strong className="text-slate-900 font-bold">Broadway Group</strong> for architectural glass and hardware
               engineering, with over 35 years of expertise and innovation in the glass industry.
             </p>
+
+            {/* Quick Hero Actions */}
+            <div
+              data-reveal="fade-up"
+              data-reveal-delay="210"
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
+              <Button
+                href={siteConfig.brochure.url}
+                download={siteConfig.brochure.filename}
+                variant="primary"
+                size="md"
+                icon={<Download className="w-4 h-4" />}
+                className="shadow-sm"
+              >
+                Download Company Brochure (PDF)
+              </Button>
+              <Button
+                href="/contact"
+                variant="secondary"
+                size="md"
+                icon={<ArrowRight className="w-4 h-4" />}
+              >
+                Contact Our Engineers
+              </Button>
+            </div>
           </div>
         </Container>
       </section>
@@ -321,6 +349,154 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Official Brochure Download Section */}
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-[#1b4366] via-[#286497] to-[#20527d] text-white relative overflow-hidden">
+        {/* Subtle background pattern */}
+        <div
+          className="absolute inset-0 opacity-10 pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(#66BEAE 1px, transparent 1px), radial-gradient(#ffffff 1px, #286497 1px)",
+            backgroundSize: "32px 32px",
+            backgroundPosition: "0 0, 16px 16px",
+          }}
+        />
+
+        <Container className="relative z-10">
+          <div className="max-w-5xl mx-auto rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-8 sm:p-12 shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Document Visual Card */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div
+                  data-reveal="card"
+                  className="w-full max-w-sm rounded-2xl bg-gradient-to-b from-white via-slate-50 to-slate-100 p-6 sm:p-7 text-slate-900 border border-white/40 shadow-xl flex flex-col justify-between relative group"
+                >
+                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+                    <div className="flex items-center gap-2">
+                      <FileText className="w-6 h-6 text-[#286497]" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#286497]">
+                        Company Brochure
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#eaf2f8] text-[#286497]">
+                      PDF • 28 MB
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 mb-6">
+                    <h4 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                      Technical Glass and Glazing India Private Limited
+                    </h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Official credentials, architectural PDLC smart glass specifications, global project case studies, and turnkey installation scope.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 text-xs text-slate-700 border-t border-slate-200/80 pt-4 mb-6">
+                    <div className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <span>35+ Years Parent Heritage & Dubai Plants</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <span>PDLC Smart Film Technical Parameters</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <span>10 Reasons to Choose SG Smart Glass</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <span>Turnkey Installation & Warranty Terms</span>
+                    </div>
+                  </div>
+
+                  <Button
+                    href={siteConfig.brochure.url}
+                    download={siteConfig.brochure.filename}
+                    variant="primary"
+                    size="md"
+                    className="w-full justify-center shadow-md hover:shadow-lg"
+                    icon={<Download className="w-4 h-4" />}
+                  >
+                    Download Brochure
+                  </Button>
+                </div>
+              </div>
+
+              {/* Explanatory Content & Actions */}
+              <div className="lg:col-span-7 space-y-6">
+                <div data-reveal="fade-up" data-reveal-delay="0">
+                  <Badge
+                    variant="teal"
+                    size="sm"
+                    className="bg-white/15 text-white border-white/20 backdrop-blur-xs"
+                  >
+                    <Sparkles className="w-3 h-3 text-[#66BEAE]" />
+                    Official Documentation
+                  </Badge>
+                </div>
+
+                <h2
+                  data-reveal="fade-up"
+                  data-reveal-delay="70"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white"
+                >
+                  Download Our Official Company Brochure
+                </h2>
+
+                <p
+                  data-reveal="fade-up"
+                  data-reveal-delay="140"
+                  className="text-sm sm:text-base text-blue-100/90 leading-relaxed font-normal"
+                >
+                  Access comprehensive documentation of our company background, international Dubai heritage (Century Toughened Glass & Broadway Group), PDLC smart film technology specifications, and project portfolios in one complete guide.
+                </p>
+
+                <div
+                  data-reveal="fade-up"
+                  data-reveal-delay="210"
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2"
+                >
+                  <Button
+                    href={siteConfig.brochure.url}
+                    download={siteConfig.brochure.filename}
+                    variant="teal"
+                    size="lg"
+                    icon={<Download className="w-4 h-4" />}
+                    className="shadow-lg"
+                  >
+                    Download Brochure (PDF)
+                  </Button>
+
+                  <a
+                    href={siteConfig.brochure.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-xs transition-all active:scale-[0.98]"
+                  >
+                    <span>View in Browser</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+
+                <p
+                  data-reveal="fade-up"
+                  data-reveal-delay="280"
+                  className="text-xs text-blue-200/80 pt-1"
+                >
+                  Need customized architectural CAD drawings, wiring diagrams, or physical smart glass sample kits?{" "}
+                  <Link href="/contact" className="underline text-white font-semibold hover:text-[#66BEAE]">
+                    Contact our engineering team
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
           </div>
         </Container>
       </section>

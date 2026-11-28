@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Cpu,
   ArrowRight,
+  Download,
 } from "lucide-react";
 
 export function WhyChooseUs() {
@@ -144,7 +145,7 @@ export function WhyChooseUs() {
               })}
             </div>
 
-            <div data-reveal="fade-up" data-reveal-delay="200" className="mt-8 pt-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div data-reveal="fade-up" data-reveal-delay="200" className="mt-8 pt-4 flex flex-wrap items-center gap-4">
               <Button
                 href="/about"
                 variant="primary"
@@ -153,7 +154,16 @@ export function WhyChooseUs() {
               >
                 Learn About Our Heritage
               </Button>
-              <span className="text-xs text-slate-500 font-medium">
+              <Button
+                href={siteConfig.brochure.url}
+                download={siteConfig.brochure.filename}
+                variant="secondary"
+                size="md"
+                icon={<Download className="w-4 h-4 text-[#286497]" />}
+              >
+                Download Brochure (PDF)
+              </Button>
+              <span className="text-xs text-slate-500 font-medium hidden sm:inline-block">
                 Powered by {siteConfig.legalCompanyName}
               </span>
             </div>
