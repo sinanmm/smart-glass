@@ -517,6 +517,18 @@ export default function AboutPage() {
                   Palaprassery Juma Masjid Complex, Chengamanad P.O, Nedumbassery,
                   Ernakulam District, Kerala — Pin: 683578
                 </p>
+                <div className="mt-2.5">
+                  <a
+                    href={siteConfig.contact.address.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#286497] hover:underline"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>View Location on Google Maps</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                </div>
                 <div className="mt-4 space-y-1.5 text-xs text-slate-700">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-slate-900">Phone:</span>

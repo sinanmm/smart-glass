@@ -8,6 +8,8 @@ import {
   ShieldCheck,
   Building2,
   Globe,
+  ArrowUpRight,
+  Navigation,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -102,6 +104,19 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     {siteConfig.contact.address.city}, {siteConfig.contact.address.state} —{" "}
                     {siteConfig.contact.address.pincode}
                   </p>
+
+                  <div className="mt-3.5">
+                    <a
+                      href={siteConfig.contact.address.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#286497] hover:bg-[#1d4d75] text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.98] group"
+                    >
+                      <Navigation className="w-3.5 h-3.5 text-[#66BEAE]" />
+                      <span>Open in Google Maps</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -225,6 +240,92 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 initialProduct={initialProduct}
                 initialApplication={initialApplication}
               />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Interactive Google Maps Location Section */}
+      <section className="py-16 lg:py-20 bg-[#F5F9FB] border-t border-slate-200/80">
+        <Container>
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <div data-reveal="fade-up" data-reveal-delay="0" className="mb-3 inline-block">
+              <Badge variant="teal" size="sm">
+                Facility & Experience Centre
+              </Badge>
+            </div>
+            <h2
+              data-reveal="fade-up"
+              data-reveal-delay="70"
+              className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+            >
+              Find Us on Google Maps
+            </h2>
+            <p
+              data-reveal="fade-up"
+              data-reveal-delay="140"
+              className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xl mx-auto"
+            >
+              Located near Cochin International Airport in Nedumbassery, our facility houses our precision PDLC cutting, clean-room preparation, and architectural smart glass testing centre.
+            </p>
+          </div>
+
+          <div
+            data-reveal="card"
+            className="relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl bg-white"
+          >
+            {/* Google Map Embed */}
+            <div className="relative w-full h-[380px] sm:h-[440px] bg-slate-100">
+              <iframe
+                title="Technical Glass and Glazing India Private Limited Location"
+                src="https://maps.google.com/maps?q=Palaprassery+Juma+Masjid+Complex,+Chengamanad,+Nedumbassery,+Kochi,+Kerala+683578&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full grayscale-[15%] contrast-[105%]"
+              />
+            </div>
+
+            {/* Bottom floating details strip */}
+            <div className="p-6 sm:p-8 bg-white border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#286497]">
+                    Official Headquarters & Facility
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                  {siteConfig.legalCompanyName}
+                </h3>
+                <p className="text-xs text-slate-600">
+                  {siteConfig.contact.address.full}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <a
+                  href={siteConfig.contact.address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#286497] hover:bg-[#1d4d75] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md hover:shadow-lg transition-all active:scale-[0.98] group"
+                >
+                  <MapPin className="w-4 h-4 text-[#66BEAE]" />
+                  <span>Get Directions on Google Maps</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+
+                <a
+                  href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#F5F9FB] hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#286497]" />
+                  <span>Call Desk</span>
+                </a>
+              </div>
             </div>
           </div>
         </Container>

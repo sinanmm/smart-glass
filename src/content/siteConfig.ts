@@ -53,6 +53,7 @@ export const siteConfig = {
       state: "Keralam",
       pincode: "683578",
       full: "Palaprassery Juma Masjid Complex, P.O, Nedumbassery, Chengamanad, Kochi, Keralam 683578",
+      googleMapsUrl: "https://maps.app.goo.gl/RxfUyiB2pmea8gDi9?g_st=ic",
     },
     whatsapp: {
       number: "918714933307",

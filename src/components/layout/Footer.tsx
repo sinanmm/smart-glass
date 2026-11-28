@@ -234,9 +234,20 @@ export function Footer() {
               <div className="space-y-3 text-sm text-slate-600">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#286497] shrink-0 mt-0.5" />
-                  <span className="text-xs leading-relaxed">
-                    {siteConfig.contact.address.full}
-                  </span>
+                  <div>
+                    <span className="text-xs leading-relaxed block">
+                      {siteConfig.contact.address.full}
+                    </span>
+                    <a
+                      href={siteConfig.contact.address.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#286497] hover:underline mt-1"
+                    >
+                      <span>Find on Google Maps</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">
