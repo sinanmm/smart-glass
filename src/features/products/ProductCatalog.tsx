@@ -39,8 +39,8 @@ export function ProductCatalog() {
           onClick={() => setActiveTab("all")}
           className={`px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer ${
             activeTab === "all"
-              ? "bg-[#286497] text-white shadow-md scale-102"
-              : "bg-white text-slate-700 hover:text-[#286497] hover:bg-slate-50 border border-slate-200"
+              ? "bg-white text-[#286497] shadow-md scale-102"
+              : "bg-white/10 text-white/90 hover:bg-white/20 border border-white/20"
           }`}
         >
           All Solutions ({smartFilmVariants.length + glassProfiles.length})
@@ -50,8 +50,8 @@ export function ProductCatalog() {
           onClick={() => setActiveTab("smart-film")}
           className={`px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer ${
             activeTab === "smart-film"
-              ? "bg-[#286497] text-white shadow-md scale-102"
-              : "bg-white text-slate-700 hover:text-[#286497] hover:bg-slate-50 border border-slate-200"
+              ? "bg-white text-[#286497] shadow-md scale-102"
+              : "bg-white/10 text-white/90 hover:bg-white/20 border border-white/20"
           }`}
         >
           PDLC Smart Films ({smartFilmVariants.length})
@@ -61,8 +61,8 @@ export function ProductCatalog() {
           onClick={() => setActiveTab("glass-profiles")}
           className={`px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer ${
             activeTab === "glass-profiles"
-              ? "bg-[#286497] text-white shadow-md scale-102"
-              : "bg-white text-slate-700 hover:text-[#286497] hover:bg-slate-50 border border-slate-200"
+              ? "bg-white text-[#286497] shadow-md scale-102"
+              : "bg-white/10 text-white/90 hover:bg-white/20 border border-white/20"
           }`}
         >
           Architectural Glass Profiles ({glassProfiles.length})
@@ -74,11 +74,11 @@ export function ProductCatalog() {
         <div className="mb-20">
           <div data-reveal="fade-up" className="flex items-center gap-2 mb-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#66BEAE]" />
-            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <h2 className="text-xs font-bold text-blue-200 uppercase tracking-widest">
               Category 01 — Switchable Privacy Films
             </h2>
           </div>
-          <h3 data-reveal="fade-up" data-reveal-delay="70" className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+          <h3 data-reveal="fade-up" data-reveal-delay="70" className="text-2xl sm:text-3xl font-extrabold text-[#66BEAE] mb-8">
             PDLC Smart Film Variants
           </h3>
 
@@ -90,7 +90,7 @@ export function ProductCatalog() {
                 className="group flex flex-col rounded-3xl overflow-hidden light-card-highlight hover:shadow-2xl hover:translate-y-[-4px] transition-luxury"
               >
                 {/* Product Image Frame */}
-                <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -117,18 +117,18 @@ export function ProductCatalog() {
                 {/* Content */}
                 <div className="p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-[#286497] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider block mb-1">
                       {product.tagline}
                     </span>
-                    <h4 className="text-2xl font-bold text-slate-900 group-hover:text-[#286497] transition-colors">
+                    <h4 className="text-2xl font-bold text-[#66BEAE] group-hover:text-white transition-colors">
                       {product.name}
                     </h4>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-2.5 text-sm text-blue-100/90 leading-relaxed">
                       {product.description}
                     </p>
 
                     {/* Features list */}
-                    <ul className="mt-5 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
+                    <ul className="mt-5 space-y-2 text-xs text-blue-100/90 border-t border-white/15 pt-4">
                       {product.features.slice(0, 3).map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
@@ -139,7 +139,7 @@ export function ProductCatalog() {
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
+                  <div className="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center gap-3">
                     <Button
                       href={`/products/${product.slug}`}
                       variant="primary"
@@ -165,8 +165,8 @@ export function ProductCatalog() {
           </div>
 
           {/* Qualified Claim Disclaimer */}
-          <div className="mt-8 p-4 rounded-2xl bg-white border border-slate-200/90 text-xs text-slate-600 flex items-start gap-3 shadow-xs">
-            <Info className="w-4 h-4 text-[#286497] shrink-0 mt-0.5" />
+          <div className="mt-8 p-4 rounded-2xl bg-[#1d4d75] border border-white/20 text-xs text-blue-100/90 flex items-start gap-3 shadow-xs">
+            <Info className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
             <p>
               Product designations (SG 95%, SG 91%, SG 89%) designate optical clarity tiers.
               All smart film is precision pre-cut, busbar-fitted, and tested to confirmed millimeter dimensions at our specialized preparation and testing facility.
@@ -179,12 +179,12 @@ export function ProductCatalog() {
       {displayedProfiles.length > 0 && (
         <div>
           <div data-reveal="fade-up" className="flex items-center gap-2 mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#286497]" />
-            <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <span className="w-2.5 h-2.5 rounded-full bg-white" />
+            <h2 className="text-xs font-bold text-blue-200 uppercase tracking-widest">
               Category 02 — Engineered Mounting Profiles
             </h2>
           </div>
-          <h3 data-reveal="fade-up" data-reveal-delay="70" className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+          <h3 data-reveal="fade-up" data-reveal-delay="70" className="text-2xl sm:text-3xl font-extrabold text-[#66BEAE] mb-8">
             Architectural Glass Profile Framing Systems
           </h3>
 
@@ -196,7 +196,7 @@ export function ProductCatalog() {
                 className="group flex flex-col rounded-3xl overflow-hidden light-card-highlight hover:shadow-2xl hover:translate-y-[-4px] transition-luxury"
               >
                 {/* Image Frame */}
-                <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
                   <Image
                     src={profile.image}
                     alt={profile.name}
@@ -205,7 +205,7 @@ export function ProductCatalog() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-md text-xs font-bold tracking-wider uppercase bg-[#286497] text-white shadow-md">
+                    <span className="px-3 py-1 rounded-md text-xs font-bold tracking-wider uppercase bg-white text-[#286497] shadow-md">
                       {profile.badge || profile.categoryLabel}
                     </span>
                   </div>
@@ -214,21 +214,21 @@ export function ProductCatalog() {
                 {/* Content */}
                 <div className="p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-bold text-[#286497] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider block mb-1">
                       {profile.tagline}
                     </span>
-                    <h4 className="text-2xl font-bold text-slate-900 group-hover:text-[#286497] transition-colors">
+                    <h4 className="text-2xl font-bold text-[#66BEAE] group-hover:text-white transition-colors">
                       {profile.name}
                     </h4>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-2.5 text-sm text-blue-100/90 leading-relaxed">
                       {profile.description}
                     </p>
 
                     {/* Features */}
-                    <ul className="mt-5 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
+                    <ul className="mt-5 space-y-2 text-xs text-blue-100/90 border-t border-white/15 pt-4">
                       {profile.features.slice(0, 3).map((feat, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#286497] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -236,7 +236,7 @@ export function ProductCatalog() {
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
+                  <div className="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center gap-3">
                     <Button
                       href={`/products/${profile.slug}`}
                       variant="primary"

@@ -11,7 +11,7 @@ export function FeaturedProjects() {
   const featured = projects.slice(0, 4);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F9FB] border-b border-slate-200/80">
+    <section className="py-20 lg:py-28 bg-[#286497] border-b border-white/15">
       <Container>
         <SectionHeading
           badge="Featured Works"
@@ -43,7 +43,7 @@ export function FeaturedProjects() {
             >
               <div>
                 {/* Image Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -76,21 +76,21 @@ export function FeaturedProjects() {
 
                 {/* Information */}
                 <div className="p-6">
-                  <span className="text-[11px] font-bold text-[#286497] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-1">
                     {project.clientName}
                   </span>
 
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#286497] transition-colors leading-snug">
+                  <h3 className="text-lg font-bold text-[#66BEAE] group-hover:text-white transition-colors leading-snug">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="mt-2 text-xs text-blue-100/90 line-clamp-2 leading-relaxed">
                     {project.clientRequirement}
                   </p>
 
                   {/* Testimonial snippet if present */}
                   {project.testimonial && (
-                    <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-start gap-2 text-[11px] text-slate-500 italic">
+                    <div className="mt-3.5 pt-3 border-t border-white/10 flex items-start gap-2 text-[11px] text-blue-200/80 italic">
                       <Quote className="w-3.5 h-3.5 text-[#66BEAE] shrink-0 mt-0.5" />
                       <span className="line-clamp-2">&ldquo;{project.testimonial.quote}&rdquo;</span>
                     </div>
@@ -99,7 +99,7 @@ export function FeaturedProjects() {
               </div>
 
               {/* Bottom Action Strip */}
-              <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#286497] group-hover:bg-[#286497] group-hover:text-white transition-colors">
+              <div className="px-6 py-4 bg-white/5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-white group-hover:bg-white group-hover:text-[#286497] transition-colors">
                 <span>View Case Study</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>

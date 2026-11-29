@@ -13,13 +13,13 @@ interface BaseProps {
 
 export type ButtonProps =
   | (BaseProps &
-      ButtonHTMLAttributes<HTMLButtonElement> & {
-        href?: undefined;
-      })
+    ButtonHTMLAttributes<HTMLButtonElement> & {
+      href?: undefined;
+    })
   | (BaseProps &
-      AnchorHTMLAttributes<HTMLAnchorElement> & {
-        href: string;
-      });
+    AnchorHTMLAttributes<HTMLAnchorElement> & {
+      href: string;
+    });
 
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
   (props, ref) => {
@@ -48,17 +48,17 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     const variantStyles = {
       primary:
-        "bg-[#286497] hover:bg-[#1d4d75] text-white shadow-sm hover:shadow-md focus-visible:ring-[#286497]",
+        "bg-white hover:bg-slate-100 text-[#286497] font-bold shadow-md hover:shadow-lg focus-visible:ring-white",
       secondary:
-        "bg-white hover:bg-[#F5F9FB] text-[#286497] border border-[#286497]/25 hover:border-[#286497] shadow-xs focus-visible:ring-[#286497]",
+        "bg-white/10 hover:bg-white/20 text-white border border-white/40 shadow-xs focus-visible:ring-white",
       teal:
-        "bg-[#66BEAE] hover:bg-[#52ab9a] text-white shadow-sm hover:shadow-md focus-visible:ring-[#66BEAE]",
+        "bg-[#66BEAE] hover:bg-[#52ab9a] text-slate-900 font-bold shadow-md hover:shadow-lg focus-visible:ring-[#66BEAE]",
       outline:
-        "bg-transparent hover:bg-black/5 text-[#2D3741] border border-slate-300 hover:border-slate-400 focus-visible:ring-slate-400",
+        "bg-transparent hover:bg-white/10 text-white border border-white/35 hover:border-white focus-visible:ring-white",
       glass:
-        "glass-panel text-[#2D3741] hover:text-[#286497] hover:bg-white/95 shadow-xs hover:shadow-sm focus-visible:ring-[#286497]",
+        "bg-[#1d4d75]/80 backdrop-blur-md text-white hover:bg-[#1d4d75] border border-white/20 shadow-xs hover:shadow-sm focus-visible:ring-white",
       ghost:
-        "bg-transparent hover:bg-slate-100 text-[#2D3741] hover:text-[#286497] focus-visible:ring-[#286497]",
+        "bg-transparent hover:bg-white/10 text-white hover:text-[#66BEAE] focus-visible:ring-white",
     };
 
     const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

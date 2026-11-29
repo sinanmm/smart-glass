@@ -10,8 +10,8 @@ export function ProductFeatures() {
       qualifier: "3-Year Replacement + Extended Options",
       description:
         "Comprehensive 3-year replacement warranty backing custom film preparation, adhesion, and optical durability, with extended coverage up to 5 years.",
-      highlightColor: "text-[#286497]",
-      bgColor: "bg-[#eaf2f8]",
+      highlightColor: "text-white",
+      bgColor: "bg-white/10",
       badge: "Warranty Backed",
     },
     {
@@ -20,8 +20,8 @@ export function ProductFeatures() {
       qualifier: "Broad-Spectrum Solar UV Filtration",
       description:
         "Blocks up to 99% of harmful ultraviolet radiation in both transparent and private states, safeguarding interior furnishings, luxury veneers, and artwork from fading.",
-      highlightColor: "text-[#2a8575]",
-      bgColor: "bg-[#edf8f6]",
+      highlightColor: "text-[#66BEAE]",
+      bgColor: "bg-[#66BEAE]/20",
       badge: "Solar Defense",
     },
     {
@@ -30,8 +30,8 @@ export function ProductFeatures() {
       qualifier: "Solar Thermal Energy Mitigation",
       description:
         "Helps moderate interior solar gain by up to 20%, contributing to a more comfortable, energy-efficient interior environment and lower cooling loads.",
-      highlightColor: "text-[#286497]",
-      bgColor: "bg-[#eaf2f8]",
+      highlightColor: "text-white",
+      bgColor: "bg-white/10",
       badge: "Thermal Control",
     },
     {
@@ -40,14 +40,14 @@ export function ProductFeatures() {
       qualifier: "95%, 91%, 89% & Black Tint",
       description:
         "Formulated across 95% ultra-transparency, 91% architectural grade, 89% privacy clear view tiers, alongside Black Tinted options for bespoke interior aesthetics.",
-      highlightColor: "text-[#2a8575]",
-      bgColor: "bg-[#edf8f6]",
+      highlightColor: "text-[#66BEAE]",
+      bgColor: "bg-[#66BEAE]/20",
       badge: "Precision Optics",
     },
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F9FB] border-b border-slate-200/80">
+    <section className="py-20 lg:py-28 bg-[#286497] border-b border-white/15">
       <Container>
         <SectionHeading
           badge="Engineered Performance"
@@ -75,25 +75,25 @@ export function ProductFeatures() {
                       <Icon className="w-7 h-7" />
                     </div>
 
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80">
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-white/15 text-white border border-white/20">
                       {item.badge}
                     </span>
                   </div>
 
-                  <span className="text-[11px] font-bold text-[#286497] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-1">
                     {item.qualifier}
                   </span>
 
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#286497] transition-colors">
+                  <h3 className="text-xl font-bold text-[#66BEAE] transition-colors">
                     {item.claim}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="mt-3 text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-[#286497]">
+                <div className="mt-7 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
                   <span>Approved Specification</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#66BEAE]" />
                 </div>

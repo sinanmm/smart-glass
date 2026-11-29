@@ -123,29 +123,29 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
 
   if (serverSuccess) {
     return (
-      <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#286497]/30 shadow-xl text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
-        <div className="w-16 h-16 rounded-full bg-[#eaf2f8] text-[#286497] flex items-center justify-center mx-auto shadow-inner">
+      <div className="p-8 sm:p-10 rounded-3xl bg-[#1d4d75] border border-white/20 shadow-xl text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
+        <div className="w-16 h-16 rounded-full bg-white/10 text-white flex items-center justify-center mx-auto shadow-inner">
           <Mail className="w-8 h-8" />
         </div>
 
         <div>
-          <span className="text-xs font-bold text-[#286497] uppercase tracking-wider block mb-1">
+          <span className="text-xs font-bold text-white uppercase tracking-wider block mb-1">
             Opening Gmail • {siteConfig.contact.email}
           </span>
-          <h3 className="text-2xl font-bold text-slate-900">
+          <h3 className="text-2xl font-bold text-[#66BEAE]">
             Enquiry Prepared for {formData.fullName}
           </h3>
-          <p className="mt-3 text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+          <p className="mt-3 text-sm text-blue-100/90 max-w-lg mx-auto leading-relaxed">
             {serverSuccess.message}
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#F5F9FB] border border-slate-200 text-xs text-slate-600 max-w-md mx-auto space-y-1.5 text-left">
+        <div className="p-4 rounded-xl bg-[#173e5f] border border-white/15 text-xs text-blue-100/90 max-w-md mx-auto space-y-1.5 text-left">
           <div>
             <strong>Recipient:</strong>{" "}
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="text-[#286497] font-semibold underline"
+              className="text-white font-semibold underline"
             >
               {siteConfig.contact.email}
             </a>
@@ -208,7 +208,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
                 company_website_hp: "",
               });
             }}
-            className="text-xs text-slate-400 hover:text-[#286497] underline cursor-pointer"
+            className="text-xs text-blue-200 hover:text-white underline cursor-pointer"
           >
             Submit Another Request
           </button>
@@ -220,20 +220,20 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xl space-y-6"
+      className="p-8 sm:p-10 rounded-3xl bg-[#1d4d75] border border-white/20 shadow-xl space-y-6"
       noValidate
     >
       <div>
-        <h3 className="text-2xl font-bold text-slate-900">Request a Project Quote</h3>
-        <p className="text-xs text-slate-500 mt-1">
+        <h3 className="text-2xl font-bold text-[#66BEAE]">Request a Project Quote</h3>
+        <p className="text-xs text-blue-100/90 mt-1">
           Provide your project requirements to generate an enquiry email directly to{" "}
-          <strong className="text-slate-700">{siteConfig.contact.email}</strong>.
+          <strong className="text-white">{siteConfig.contact.email}</strong>.
         </p>
       </div>
 
       {serverError && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-red-950/80 border border-red-500/50 text-xs text-red-200 flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <span>{serverError}</span>
         </div>
       )}
@@ -258,9 +258,9 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
-            Full Name <span className="text-red-500">*</span>
+            Full Name <span className="text-[#66BEAE]">*</span>
           </label>
           <input
             type="text"
@@ -269,21 +269,21 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             value={formData.fullName}
             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
             placeholder="e.g. Rahul Menon"
-            className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all ${
-              errors.fullName ? "border-red-500 ring-1 ring-red-500" : "border-slate-300"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all ${
+              errors.fullName ? "border-red-400 ring-1 ring-red-400" : "border-white/20"
             }`}
           />
           {errors.fullName && (
-            <p className="text-xs text-red-600 mt-1.5">{errors.fullName}</p>
+            <p className="text-xs text-red-300 mt-1.5">{errors.fullName}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
-            Phone / WhatsApp Number <span className="text-red-500">*</span>
+            Phone / WhatsApp Number <span className="text-[#66BEAE]">*</span>
           </label>
           <input
             type="tel"
@@ -292,12 +292,12 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+91 98765 43210"
-            className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all ${
-              errors.phone ? "border-red-500 ring-1 ring-red-500" : "border-slate-300"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all ${
+              errors.phone ? "border-red-400 ring-1 ring-red-400" : "border-white/20"
             }`}
           />
           {errors.phone && (
-            <p className="text-xs text-red-600 mt-1.5">{errors.phone}</p>
+            <p className="text-xs text-red-300 mt-1.5">{errors.phone}</p>
           )}
         </div>
       </div>
@@ -307,7 +307,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <div>
           <label
             htmlFor="email"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
             Email Address
           </label>
@@ -317,14 +317,14 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="name@example.com"
-            className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all ${
-              errors.email ? "border-red-500 ring-1 ring-red-500" : "border-slate-300"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all ${
+              errors.email ? "border-red-400 ring-1 ring-red-400" : "border-white/20"
             }`}
           />
           {errors.email && (
-            <p className="text-xs text-red-600 mt-1.5">{errors.email}</p>
+            <p className="text-xs text-red-300 mt-1.5">{errors.email}</p>
           )}
-          <span className="text-[11px] text-slate-400 block mt-1">
+          <span className="text-[11px] text-blue-200/70 block mt-1">
             Optional; included in the quotation email
           </span>
         </div>
@@ -332,9 +332,9 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <div>
           <label
             htmlFor="cityState"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
-            City and State <span className="text-red-500">*</span>
+            City and State <span className="text-[#66BEAE]">*</span>
           </label>
           <input
             type="text"
@@ -343,12 +343,12 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             value={formData.cityState}
             onChange={(e) => setFormData({ ...formData, cityState: e.target.value })}
             placeholder="e.g. Kochi, Kerala or Bangalore, KA"
-            className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all ${
-              errors.cityState ? "border-red-500 ring-1 ring-red-500" : "border-slate-300"
+            className={`w-full px-4 py-3 rounded-xl border text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all ${
+              errors.cityState ? "border-red-400 ring-1 ring-red-400" : "border-white/20"
             }`}
           />
           {errors.cityState && (
-            <p className="text-xs text-red-600 mt-1.5">{errors.cityState}</p>
+            <p className="text-xs text-red-300 mt-1.5">{errors.cityState}</p>
           )}
         </div>
       </div>
@@ -358,9 +358,9 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <div>
           <label
             htmlFor="projectType"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
-            Project Type <span className="text-red-500">*</span>
+            Project Type <span className="text-[#66BEAE]">*</span>
           </label>
           <select
             id="projectType"
@@ -368,24 +368,24 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             onChange={(e) =>
               setFormData({ ...formData, projectType: e.target.value })
             }
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-white/20 text-sm text-white bg-[#173e5f] focus:outline-none focus:ring-2 focus:ring-white transition-all"
           >
-            <option value="Corporate Office / Boardroom">
+            <option value="Corporate Office / Boardroom" className="bg-[#173e5f] text-white">
               Corporate Office / Boardroom
             </option>
-            <option value="Residential Villa / Apartment">
+            <option value="Residential Villa / Apartment" className="bg-[#173e5f] text-white">
               Residential Villa / Apartment
             </option>
-            <option value="Healthcare / Clinic / ICU">
+            <option value="Healthcare / Clinic / ICU" className="bg-[#173e5f] text-white">
               Healthcare / Clinic / ICU
             </option>
-            <option value="Hotel / Hospitality Suite">
+            <option value="Hotel / Hospitality Suite" className="bg-[#173e5f] text-white">
               Hotel / Hospitality Suite
             </option>
-            <option value="Retail Showroom / Storefront">
+            <option value="Retail Showroom / Storefront" className="bg-[#173e5f] text-white">
               Retail Showroom / Storefront
             </option>
-            <option value="Special Smart Glass Project">
+            <option value="Special Smart Glass Project" className="bg-[#173e5f] text-white">
               Special Smart Glass Project
             </option>
           </select>
@@ -394,7 +394,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <div>
           <label
             htmlFor="dimensions"
-            className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+            className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
           >
             Approximate Dimensions / Glass Area
           </label>
@@ -406,9 +406,9 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
               setFormData({ ...formData, dimensions: e.target.value })
             }
             placeholder="e.g. 10 ft x 8 ft or 80 sq.ft (approx)"
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-white/20 text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all"
           />
-          <span className="text-[11px] text-slate-400 block mt-1">
+          <span className="text-[11px] text-blue-200/70 block mt-1">
             Rough estimate is fine; verified before film preparation
           </span>
         </div>
@@ -418,7 +418,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
       <div>
         <label
           htmlFor="description"
-          className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+          className="block text-xs font-bold text-white uppercase tracking-wider mb-2"
         >
           Brief Project Description
         </label>
@@ -430,18 +430,18 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
             setFormData({ ...formData, description: e.target.value })
           }
           placeholder="Tell us about the space, whether glass is already installed or new, and your preferred timeline..."
-          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#286497] transition-all"
+          className="w-full px-4 py-3 rounded-xl border border-white/20 text-sm text-white bg-[#173e5f] placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white transition-all"
         />
       </div>
 
       {/* Action Buttons */}
-      <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-4">
+      <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center gap-4">
         <Button
           type="submit"
           variant="primary"
           size="lg"
           isLoading={isLoading}
-          className="w-full sm:w-auto flex-1 justify-center shadow-md"
+          className="w-full sm:w-auto flex-1 justify-center shadow-md font-bold"
           icon={<Send className="w-4 h-4" />}
         >
           Get a Quote
@@ -459,10 +459,10 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
       </div>
 
       {/* Guarantee & Email Destination Note */}
-      <p className="text-[11px] text-slate-400 text-center pt-2 flex items-center justify-center gap-1.5">
+      <p className="text-[11px] text-blue-200/80 text-center pt-2 flex items-center justify-center gap-1.5">
         <Shield className="w-3.5 h-3.5 text-[#66BEAE]" />
         Clicking &quot;Get a Quote&quot; directly opens Gmail with your prefilled details addressed to{" "}
-        <span className="text-slate-600 font-medium">{siteConfig.contact.email}</span>.
+        <span className="text-white font-medium">{siteConfig.contact.email}</span>.
       </p>
     </form>
   );

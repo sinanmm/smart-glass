@@ -97,7 +97,7 @@ export function Hero() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#286497] hover:bg-[#1f507a] text-white shadow-lg shadow-[#286497]/40 hover:shadow-[#286497]/60 border border-blue-400/30 active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#286497] shadow-lg shadow-black/30 hover:shadow-xl active:scale-[0.98] transition-all"
             >
               Get a Quote
             </Link>

@@ -20,11 +20,11 @@
 }
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #2D3741;
+  --background: #286497;
+  --foreground: #FFFFFF;
   --brand-blue: #286497;
   --glass-teal: #66BEAE;
-  --cool-bg: #F5F9FB;
+  --cool-bg: #1d4d75;
 }
 
 html {
@@ -34,8 +34,8 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
-  color: #2D3741;
+  background-color: #286497;
+  color: #FFFFFF;
   font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   max-width: 100vw;
@@ -50,38 +50,42 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Glassmorphism restrained styles */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(29, 77, 117, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(203, 219, 230, 0.9);
-  box-shadow: 0 4px 20px -2px rgba(40, 100, 151, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
 }
 
 .glass-panel-subtle {
-  background: rgba(245, 249, 251, 0.85);
+  background: rgba(29, 77, 117, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(214, 228, 238, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
 }
 
-/* Highlighted Cards on Light Theme */
+/* Highlighted Cards on Brand Blue Theme */
 .light-card-highlight {
-  background-color: #ffffff;
-  border: 1px solid #D6E4EE;
-  box-shadow: 0 4px 18px -2px rgba(40, 100, 151, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+  background-color: #1d4d75;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 22px -3px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .light-card-highlight:hover {
-  border-color: #286497;
+  border-color: #66BEAE;
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px -4px rgba(40, 100, 151, 0.16), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.35);
 }
 
 .text-card-elevated {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFE 100%);
-  border: 1px solid #D1E2EE;
-  box-shadow: 0 4px 16px -2px rgba(40, 100, 151, 0.07);
+  background: linear-gradient(180deg, #1d4d75 0%, #173e5f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
   position: relative;
   overflow: hidden;
 }
@@ -93,8 +97,8 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #286497, #66BEAE);
-  opacity: 0.85;
+  background: linear-gradient(90deg, #FFFFFF, #66BEAE);
+  opacity: 0.9;
 }
 
 /* Custom smooth transitions */

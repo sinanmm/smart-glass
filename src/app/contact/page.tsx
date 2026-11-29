@@ -38,7 +38,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       {/* Contact Hero Banner */}
-      <section className="bg-gradient-to-b from-[#F5F9FB] to-white py-14 lg:py-20 border-b border-slate-200/80">
+      <section className="bg-gradient-to-b from-[#1b4569] to-[#286497] py-14 lg:py-20 border-b border-white/15">
         <Container>
           <div className="max-w-3xl">
             <div data-reveal="fade-up" data-reveal-delay="0" className="mb-4 inline-block">
@@ -49,14 +49,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <h1
               data-reveal="fade-up"
               data-reveal-delay="70"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#286497] tracking-tight leading-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight"
             >
               Contact SG Smart Glass
             </h1>
             <p
               data-reveal="fade-up"
               data-reveal-delay="140"
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed"
+              className="mt-4 text-base sm:text-lg text-blue-100/90 leading-relaxed"
             >
               Connect directly with our smart glass specialists for project planning,
               PDLC film customisation, site coordination, and quotation estimates.
@@ -66,19 +66,19 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       </section>
 
       {/* Main Contact Section */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 lg:py-24 bg-[#286497]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Official Company Contact Cards */}
             <div className="lg:col-span-5 space-y-6">
               <div data-reveal="fade-up" data-reveal-delay="0">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-blue-200 uppercase tracking-wider block mb-1">
                   Operating Entity
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#66BEAE]">
                   {siteConfig.legalCompanyName}
                 </h2>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-blue-100/80 mt-1">
                   Official Smart Glass Brand: {siteConfig.brandName}
                 </p>
               </div>
@@ -87,16 +87,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <div
                 data-reveal="card"
                 data-reveal-delay="70"
-                className="p-6 rounded-2xl bg-[#F5F9FB] border border-slate-200/90 flex items-start gap-4 shadow-sm light-card-highlight text-card-elevated"
+                className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 flex items-start gap-4 shadow-sm light-card-highlight text-card-elevated"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497] shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">
+                  <h4 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-1">
                     Head Office & Facility Address
                   </h4>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <p className="text-sm text-blue-100/90 leading-relaxed">
                     {siteConfig.contact.address.complex},
                     <br />
                     {siteConfig.contact.address.area},
@@ -110,9 +110,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       href={siteConfig.contact.address.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#286497] hover:bg-[#1d4d75] text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.98] group"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-[#286497] text-xs font-bold shadow-xs transition-all active:scale-[0.98] group"
                     >
-                      <Navigation className="w-3.5 h-3.5 text-[#66BEAE]" />
+                      <Navigation className="w-3.5 h-3.5 text-[#286497]" />
                       <span>Open in Google Maps</span>
                       <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
@@ -124,40 +124,40 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <div
                 data-reveal="card"
                 data-reveal-delay="140"
-                className="p-6 rounded-2xl bg-[#F5F9FB] border border-slate-200/90 space-y-4 shadow-sm light-card-highlight text-card-elevated"
+                className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 space-y-4 shadow-sm light-card-highlight text-card-elevated"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497] shrink-0 mt-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">
+                    <h4 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-1">
                       Direct Telephone Lines
                     </h4>
 
                     {/* Primary Support */}
                     <div className="mt-2">
-                      <span className="text-xs text-slate-500 block">
+                      <span className="text-xs text-blue-200/80 block">
                         Primary Support Desk:
                       </span>
                       <a
                         href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
-                        className="text-base font-bold text-[#286497] hover:underline"
+                        className="text-base font-bold text-white hover:underline"
                       >
                         {siteConfig.contact.indiaPrimary.display}
                       </a>
                     </div>
 
                     {/* Additional Contacts */}
-                    <div className="mt-3 pt-3 border-t border-slate-200/60 space-y-1.5 text-xs text-slate-600">
-                      <span className="text-slate-400 block font-medium">
+                    <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-blue-100/80">
+                      <span className="text-blue-300/80 block font-medium">
                         Additional Technical Contacts:
                       </span>
                       {siteConfig.contact.additionalIndia.map((item, idx) => (
                         <div key={idx}>
                           <a
                             href={`tel:${item.tel}`}
-                            className="hover:text-[#286497] font-semibold text-slate-800"
+                            className="hover:text-white font-semibold text-white/90"
                           >
                             {item.display}
                           </a>
@@ -166,13 +166,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     </div>
 
                     {/* UAE */}
-                    <div className="mt-3 pt-3 border-t border-slate-200/60 text-xs">
-                      <span className="text-slate-400 block font-medium">
+                    <div className="mt-3 pt-3 border-t border-white/10 text-xs">
+                      <span className="text-blue-300/80 block font-medium">
                         UAE Office:
                       </span>
                       <a
                         href={`tel:${siteConfig.contact.uae.tel}`}
-                        className="text-sm font-bold text-slate-800 hover:text-[#286497]"
+                        className="text-sm font-bold text-white hover:text-[#66BEAE]"
                       >
                         {siteConfig.contact.uae.display}
                       </a>
@@ -185,16 +185,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <div data-reveal="fade-up" data-reveal-delay="210" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="p-5 rounded-2xl bg-[#F5F9FB] border border-slate-200 hover:border-[#286497]/40 transition-colors flex items-center gap-3.5"
+                  className="p-5 rounded-2xl bg-[#1d4d75] border border-white/20 hover:border-white/40 transition-colors flex items-center gap-3.5"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#eaf2f8] flex items-center justify-center text-[#286497] shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-[11px] font-bold text-blue-200 uppercase tracking-wider block">
                       Email Inbox
                     </span>
-                    <span className="text-xs font-semibold text-slate-800 hover:text-[#286497] truncate block">
+                    <span className="text-xs font-semibold text-white truncate block">
                       {siteConfig.contact.email}
                     </span>
                   </div>
@@ -204,16 +204,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   href={siteConfig.contact.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-5 rounded-2xl bg-[#edf8f6] border border-[#66BEAE]/40 hover:border-[#66BEAE] transition-colors flex items-center gap-3.5"
+                  className="p-5 rounded-2xl bg-[#1d4d75] border border-[#66BEAE]/40 hover:border-[#66BEAE] transition-colors flex items-center gap-3.5"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0">
                     <MessageCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-[#2a8575] uppercase tracking-wider block">
+                    <span className="text-[11px] font-bold text-[#66BEAE] uppercase tracking-wider block">
                       Instant WhatsApp
                     </span>
-                    <span className="text-xs font-semibold text-slate-900 block">
+                    <span className="text-xs font-semibold text-white block">
                       Chat with Engineer
                     </span>
                   </div>
@@ -221,12 +221,12 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
 
               {/* Operational Notice */}
-              <div data-reveal="fade-up" data-reveal-delay="260" className="p-5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-slate-800">
+              <div data-reveal="fade-up" data-reveal-delay="260" className="p-5 rounded-2xl bg-[#1d4d75] border border-white/15 text-xs text-blue-100/90 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-white">
                   <ShieldCheck className="w-4 h-4 text-[#66BEAE]" />
                   Service & Site Coordination Scope
                 </div>
-                <p className="leading-relaxed text-slate-500">
+                <p className="leading-relaxed text-blue-200/80">
                   SG Smart Glass provides custom film preparation and installation coordination.
                   Base-glass selection is handled by the client or their appointed glass supplier.
                   Site visits for electrical planning are scheduled prior to smart glass installation.
@@ -246,7 +246,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       </section>
 
       {/* Interactive Google Maps Location Section */}
-      <section className="py-16 lg:py-20 bg-[#F5F9FB] border-t border-slate-200/80">
+      <section className="py-16 lg:py-20 bg-[#286497] border-t border-white/15">
         <Container>
           <div className="max-w-3xl mx-auto text-center mb-10">
             <div data-reveal="fade-up" data-reveal-delay="0" className="mb-3 inline-block">
@@ -257,14 +257,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <h2
               data-reveal="fade-up"
               data-reveal-delay="70"
-              className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+              className="text-2xl sm:text-3xl font-bold text-[#66BEAE] tracking-tight"
             >
               Find Us on Google Maps
             </h2>
             <p
               data-reveal="fade-up"
               data-reveal-delay="140"
-              className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xl mx-auto"
+              className="mt-2 text-sm text-blue-100/90 leading-relaxed max-w-xl mx-auto"
             >
               Located near Cochin International Airport in Nedumbassery, our facility houses our precision PDLC cutting, clean-room preparation, and architectural smart glass testing centre.
             </p>
@@ -272,10 +272,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
           <div
             data-reveal="card"
-            className="relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl bg-white"
+            className="relative rounded-3xl overflow-hidden border border-white/20 shadow-xl bg-[#1d4d75]"
           >
             {/* Google Map Embed */}
-            <div className="relative w-full h-[380px] sm:h-[440px] bg-slate-100">
+            <div className="relative w-full h-[380px] sm:h-[440px] bg-slate-900">
               <iframe
                 title="Technical Glass and Glazing India Private Limited Location"
                 src="https://maps.google.com/maps?q=Palaprassery+Juma+Masjid+Complex,+Chengamanad,+Nedumbassery,+Kochi,+Kerala+683578&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -290,18 +290,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </div>
 
             {/* Bottom floating details strip */}
-            <div className="p-6 sm:p-8 bg-white border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="p-6 sm:p-8 bg-[#1d4d75] border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#286497]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-white">
                     Official Headquarters & Facility
                   </span>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                <h3 className="text-base sm:text-lg font-bold text-[#66BEAE]">
                   {siteConfig.legalCompanyName}
                 </h3>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-blue-100/80">
                   {siteConfig.contact.address.full}
                 </p>
               </div>
@@ -311,18 +311,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   href={siteConfig.contact.address.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#286497] hover:bg-[#1d4d75] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md hover:shadow-lg transition-all active:scale-[0.98] group"
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#286497] text-xs sm:text-sm font-bold tracking-wide shadow-md hover:shadow-lg transition-all active:scale-[0.98] group"
                 >
-                  <MapPin className="w-4 h-4 text-[#66BEAE]" />
+                  <MapPin className="w-4 h-4 text-[#286497]" />
                   <span>Get Directions on Google Maps</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
                   href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
-                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#F5F9FB] hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-xs sm:text-sm font-semibold text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#286497]" />
+                  <Phone className="w-4 h-4 text-white" />
                   <span>Call Desk</span>
                 </a>
               </div>

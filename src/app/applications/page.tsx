@@ -34,7 +34,7 @@ export default function ApplicationsPage() {
   return (
     <>
       {/* Applications Hero Banner */}
-      <section className="bg-gradient-to-b from-[#F5F9FB] to-white py-14 lg:py-20 border-b border-slate-200/80">
+      <section className="bg-gradient-to-b from-[#1b4569] to-[#286497] py-14 lg:py-20 border-b border-white/15">
         <Container>
           <div className="max-w-3xl">
             <div data-reveal="fade-up" data-reveal-delay="0" className="mb-4 inline-block">
@@ -45,14 +45,14 @@ export default function ApplicationsPage() {
             <h1
               data-reveal="fade-up"
               data-reveal-delay="70"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#286497] tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
             >
               Smart Glass Applications
             </h1>
             <p
               data-reveal="fade-up"
               data-reveal-delay="140"
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed"
+              className="mt-4 text-base sm:text-lg text-blue-100/90 leading-relaxed"
             >
               Discover how switchable privacy glass transforms modern commercial,
               residential, educational, healthcare, and hospitality spaces with instant confidentiality
@@ -63,7 +63,7 @@ export default function ApplicationsPage() {
       </section>
 
       {/* Applications Detailed Gallery */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-16 lg:py-24 bg-[#286497]">
         <Container>
           <div className="space-y-20 lg:space-y-28">
             {applications.map((app, index) => {
@@ -79,7 +79,7 @@ export default function ApplicationsPage() {
                     data-reveal="card"
                     className={`lg:col-span-6 ${isEven ? "lg:order-1" : "lg:order-2"}`}
                   >
-                    <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xl group">
+                    <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-slate-900 border border-white/20 shadow-xl group">
                       <Image
                         src={app.image}
                         alt={app.title}
@@ -87,9 +87,9 @@ export default function ApplicationsPage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 1024px) 100vw, 600px"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-40" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-50" />
 
-                      <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-xs text-[#286497] text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
+                      <div className="absolute bottom-4 left-4 bg-[#1d4d75]/90 backdrop-blur-xs text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm border border-white/20">
                         {app.title}
                       </div>
                     </div>
@@ -105,22 +105,22 @@ export default function ApplicationsPage() {
                       Application {String(index + 1).padStart(2, "0")}
                     </Badge>
 
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#66BEAE] tracking-tight">
                       {app.title}
                     </h2>
 
-                    <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <p className="mt-4 text-sm sm:text-base text-blue-100/90 leading-relaxed">
                       {app.fullDescription}
                     </p>
 
                     {/* Suitable Use Cases */}
                     <div className="mt-6">
-                      <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
+                      <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-3">
                         Common Architectural Use Cases
                       </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-blue-100/90">
                         {app.useCases.map((useCase, idx) => (
-                          <div key={idx} className="flex items-start gap-2 bg-[#F5F9FB] p-2.5 rounded-lg border border-slate-200/60">
+                          <div key={idx} className="flex items-start gap-2 bg-[#1d4d75] p-2.5 rounded-lg border border-white/15">
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#66BEAE] shrink-0 mt-0.5" />
                             <span>{useCase}</span>
                           </div>
@@ -139,7 +139,7 @@ export default function ApplicationsPage() {
                         Get a Quote for {app.title}
                       </Button>
 
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-blue-200/80">
                         Recommended: {app.idealProducts.join(", ")}
                       </div>
                     </div>
@@ -152,7 +152,7 @@ export default function ApplicationsPage() {
       </section>
 
       {/* Detailed Installation Workflow Section */}
-      <section id="workflow" className="scroll-mt-24 py-20 lg:py-28 bg-[#F5F9FB] border-y border-slate-200/80">
+      <section id="workflow" className="scroll-mt-24 py-20 lg:py-28 bg-[#286497] border-y border-white/15">
         <Container>
           <SectionHeading
             badge="Engineering & Coordination"
@@ -171,37 +171,37 @@ export default function ApplicationsPage() {
                 <div
                   key={step.step}
                   data-reveal="card"
-                  className="p-8 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#286497]/40 transition-luxury flex flex-col justify-between"
+                  className="p-8 rounded-3xl bg-[#1d4d75] border border-white/20 shadow-xs hover:shadow-xl hover:border-white/40 transition-luxury flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="text-3xl font-extrabold text-[#286497]/25 font-mono">
+                      <span className="text-3xl font-extrabold text-white/30 font-mono">
                         0{step.step}
                       </span>
-                      <div className="w-12 h-12 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497]">
+                      <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white">
                         <Icon className="w-6 h-6" />
                       </div>
                     </div>
 
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                    <span className="text-[11px] font-bold text-blue-200 uppercase tracking-wider block mb-1">
                       {step.timing}
                     </span>
 
-                    <h3 className="text-lg font-bold text-slate-900 mb-3">
+                    <h3 className="text-lg font-bold text-[#66BEAE] mb-3">
                       {step.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed mb-4">
                       {step.summary}
                     </p>
 
-                    <p className="text-xs text-slate-500 leading-relaxed pt-3 border-t border-slate-100">
+                    <p className="text-xs text-blue-200/80 leading-relaxed pt-3 border-t border-white/10">
                       {step.detail}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-semibold text-[#2a8575] flex items-center gap-1.5">
+                  <div className="mt-6 pt-4 border-t border-white/10">
+                    <span className="text-[11px] font-semibold text-[#66BEAE] flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {step.keyTakeaway}
                     </span>
@@ -212,16 +212,16 @@ export default function ApplicationsPage() {
           </div>
 
           {/* Existing Fixed Glass Policy */}
-          <div data-reveal="card" className="mt-16 max-w-4xl mx-auto p-8 rounded-3xl bg-white border border-[#286497]/20 shadow-md">
+          <div data-reveal="card" className="mt-16 max-w-4xl mx-auto p-8 rounded-3xl bg-[#1d4d75] border border-white/20 shadow-md">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497] shrink-0 mt-1">
+              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white shrink-0 mt-1">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-[#66BEAE]">
                   {existingGlassPolicy.title}
                 </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 text-sm text-blue-100/90 leading-relaxed">
                   {existingGlassPolicy.description}
                 </p>
               </div>
@@ -229,21 +229,21 @@ export default function ApplicationsPage() {
           </div>
 
           {/* Scope of Work Clarification */}
-          <div data-reveal="card" className="mt-8 max-w-4xl mx-auto p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
-            <h3 className="text-lg font-bold text-slate-900 mb-6 text-center">
+          <div data-reveal="card" className="mt-8 max-w-4xl mx-auto p-8 rounded-3xl bg-[#1d4d75] border border-white/20 shadow-sm">
+            <h3 className="text-lg font-bold text-[#66BEAE] mb-6 text-center">
               {scopeOfWorkClarification.title}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* SG Scope */}
-              <div className="p-6 rounded-2xl bg-[#edf8f6] border border-[#66BEAE]/30">
-                <h4 className="text-sm font-bold text-[#2a8575] uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-6 rounded-2xl bg-[#173e5f] border border-[#66BEAE]/30">
+                <h4 className="text-sm font-bold text-[#66BEAE] uppercase tracking-wider mb-4 flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4" /> SG Smart Glass Scope
                 </h4>
-                <ul className="space-y-2.5 text-xs text-slate-700">
+                <ul className="space-y-2.5 text-xs text-blue-100/90">
                   {scopeOfWorkClarification.sgScope.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2a8575] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#66BEAE] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -251,14 +251,14 @@ export default function ApplicationsPage() {
               </div>
 
               {/* Client Scope */}
-              <div className="p-6 rounded-2xl bg-[#F5F9FB] border border-slate-200">
-                <h4 className="text-sm font-bold text-[#286497] uppercase tracking-wider mb-4 flex items-center gap-2">
+              <div className="p-6 rounded-2xl bg-[#173e5f] border border-white/20">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
                   <HelpCircle className="w-4 h-4" /> Client & Contractor Scope
                 </h4>
-                <ul className="space-y-2.5 text-xs text-slate-700">
+                <ul className="space-y-2.5 text-xs text-blue-100/90">
                   {scopeOfWorkClarification.clientScope.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-1.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-300 shrink-0 mt-1.5" />
                       <span>{item}</span>
                     </li>
                   ))}

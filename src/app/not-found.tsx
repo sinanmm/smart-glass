@@ -5,18 +5,18 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="py-28 lg:py-36 bg-[#F5F9FB] flex items-center justify-center">
+    <div className="py-28 lg:py-36 bg-[#286497] flex items-center justify-center">
       <Container size="narrow">
-        <div className="p-10 sm:p-14 rounded-3xl bg-white border border-slate-200 text-center shadow-xl space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#eaf2f8] text-[#286497] flex items-center justify-center mx-auto text-2xl font-black font-mono">
+        <div className="p-10 sm:p-14 rounded-3xl bg-[#1d4d75] border border-white/20 text-center shadow-2xl space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-white/10 text-white flex items-center justify-center mx-auto text-2xl font-black font-mono">
             404
           </div>
 
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#66BEAE] tracking-tight">
               Page Not Found
             </h1>
-            <p className="mt-3 text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+            <p className="mt-3 text-sm text-blue-100/90 max-w-md mx-auto leading-relaxed">
               The architectural page you are looking for has been relocated or is currently
               unavailable.
             </p>

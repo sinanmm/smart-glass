@@ -14,10 +14,10 @@ export function Badge({
   className = "",
 }: BadgeProps) {
   const variantStyles = {
-    blue: "bg-[#eaf2f8] text-[#286497] border border-[#286497]/20",
-    teal: "bg-[#edf8f6] text-[#2a8575] border border-[#66BEAE]/30",
-    neutral: "bg-slate-100 text-slate-750 border border-slate-200",
-    outline: "bg-transparent text-slate-700 border border-slate-300",
+    blue: "bg-white/15 text-white border border-white/30 backdrop-blur-xs",
+    teal: "bg-[#66BEAE]/20 text-[#66BEAE] border border-[#66BEAE]/40 backdrop-blur-xs",
+    neutral: "bg-white/10 text-slate-200 border border-white/20",
+    outline: "bg-transparent text-white border border-white/35",
   };
 
   const sizeStyles = {

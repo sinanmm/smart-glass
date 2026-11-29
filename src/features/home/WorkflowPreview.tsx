@@ -39,7 +39,7 @@ export function WorkflowPreview() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F5F9FB] border-y border-slate-200/80">
+    <section className="py-20 lg:py-28 bg-[#286497] border-y border-white/15">
       <Container>
         <SectionHeading
           badge="Seamless Project Execution"
@@ -53,7 +53,7 @@ export function WorkflowPreview() {
         {/* Desktop Horizontal Timeline / Mobile Vertical Timeline */}
         <div className="relative">
           {/* Connecting line for desktop */}
-          <div className="hidden lg:block absolute top-1/2 left-8 right-8 -translate-y-8 h-0.5 bg-gradient-to-r from-[#286497]/20 via-[#66BEAE]/40 to-[#286497]/20 pointer-events-none" />
+          <div className="hidden lg:block absolute top-1/2 left-8 right-8 -translate-y-8 h-0.5 bg-gradient-to-r from-white/20 via-[#66BEAE]/40 to-white/20 pointer-events-none" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
             {steps.map((step) => {
@@ -61,28 +61,28 @@ export function WorkflowPreview() {
               return (
                 <div
                   key={step.num}
-                  className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#286497]/30 transition-luxury flex flex-col justify-between group"
+                  className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 shadow-md hover:shadow-xl hover:border-white/40 transition-luxury flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-2xl font-extrabold text-[#286497]/30 group-hover:text-[#286497] transition-colors font-mono">
+                      <span className="text-2xl font-extrabold text-white/40 group-hover:text-white transition-colors font-mono">
                         {step.num}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497] group-hover:bg-[#286497] group-hover:text-white transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#286497] transition-colors">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-[#286497] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-[#66BEAE] group-hover:text-white transition-colors leading-snug">
                       {step.title}
                     </h3>
 
-                    <p className="mt-2.5 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-2.5 text-xs text-blue-100/90 leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center text-[11px] font-semibold text-[#66BEAE]">
+                  <div className="mt-5 pt-3 border-t border-white/10 flex items-center text-[11px] font-semibold text-[#66BEAE]">
                     <span>Step {step.num} Progression</span>
                   </div>
                 </div>

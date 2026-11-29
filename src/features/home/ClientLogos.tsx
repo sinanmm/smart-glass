@@ -54,35 +54,35 @@ export function ClientLogos() {
   ];
 
   return (
-    <section className="py-16 lg:py-24 bg-white border-y border-slate-100">
+    <section className="py-16 lg:py-24 bg-[#286497] border-y border-white/15">
       <Container>
         {/* Section Heading */}
         <div className="flex flex-col items-center text-center mb-12">
           <div
             data-reveal="fade-up"
             data-reveal-delay="0"
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eaf2f8] text-[#286497] text-xs font-bold tracking-wider uppercase mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold tracking-wider uppercase mb-3 border border-white/30 backdrop-blur-xs"
           >
-            <Award className="w-3.5 h-3.5 text-[#286497]" />
+            <Award className="w-3.5 h-3.5 text-white" />
             Trusted By Leading Brands & Institutions
           </div>
           <h2
             data-reveal="fade-up"
             data-reveal-delay="70"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight"
+            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#66BEAE] tracking-tight"
           >
             Distinguished Clients & Architectural Partners
           </h2>
           <p
             data-reveal="fade-up"
             data-reveal-delay="140"
-            className="text-sm text-slate-500 mt-2 max-w-2xl leading-relaxed"
+            className="text-sm text-blue-100/90 mt-2 max-w-2xl leading-relaxed"
           >
             Delivering precision switchable smart glass solutions across prestigious corporate headquarters, luxury jewellery showrooms, and government institutions.
           </p>
         </div>
 
-        {/* Unified Client Logos Grid in Full Original Colors */}
+        {/* Unified Client Logos Grid on pristine white plates */}
         <div data-reveal-group data-reveal-stagger="30" className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center mb-16 w-full max-w-full">
           {clientLogos.map((client) => {
             const logoContent = (
@@ -103,7 +103,7 @@ export function ClientLogos() {
                   key={client.name}
                   href={`/projects/${client.slug}`}
                   data-reveal="scale"
-                  className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                  className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-white/20 shadow-md hover:shadow-xl hover:scale-[1.02] transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
                   title={`View ${client.name} Project Case Study`}
                 >
                   {logoContent}
@@ -115,7 +115,7 @@ export function ClientLogos() {
               <div
                 key={client.name}
                 data-reveal="scale"
-                className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#286497]/30 transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-white border border-white/20 shadow-md hover:shadow-xl hover:scale-[1.02] transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
               >
                 {logoContent}
               </div>
@@ -123,20 +123,20 @@ export function ClientLogos() {
           })}
         </div>
 
-        {/* Client Testimonials Carousel/Cards from Brochure Page 4 */}
+        {/* Client Testimonials */}
         <div className="pt-4">
           <div className="text-center mb-10">
             <span
               data-reveal="fade-up"
               data-reveal-delay="0"
-              className="text-xs font-bold uppercase tracking-wider text-[#286497] block mb-1"
+              className="text-xs font-bold uppercase tracking-wider text-white block mb-1"
             >
               Client Experiences
             </span>
             <h3
               data-reveal="fade-up"
               data-reveal-delay="70"
-              className="text-xl sm:text-2xl font-bold text-slate-900"
+              className="text-xl sm:text-2xl font-bold text-[#66BEAE]"
             >
               What Industry Leaders Say About SG Smart Glass
             </h3>
@@ -150,13 +150,13 @@ export function ClientLogos() {
                 className="p-7 rounded-3xl text-card-elevated flex flex-col justify-between hover:shadow-xl transition-luxury group"
               >
                 <div>
-                  <Quote className="w-8 h-8 text-[#66BEAE]/60 mb-4" />
-                  <p className="text-sm sm:text-base text-slate-700 font-medium leading-relaxed italic">
+                  <Quote className="w-8 h-8 text-[#66BEAE] mb-4" />
+                  <p className="text-sm sm:text-base text-blue-100/95 font-medium leading-relaxed italic">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-slate-200/70 flex items-center gap-3.5">
+                <div className="mt-6 pt-5 border-t border-white/15 flex items-center gap-3.5">
                   <div className="relative w-13 h-13 rounded-full overflow-hidden border-2 border-[#66BEAE] shrink-0 shadow-sm">
                     <Image
                       src={t.image}
@@ -167,13 +167,13 @@ export function ClientLogos() {
                     />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#286497] transition-colors">
+                    <h4 className="text-sm font-bold text-[#66BEAE] transition-colors">
                       {t.name}
                     </h4>
-                    <p className="text-xs text-slate-500 font-medium leading-tight mt-0.5">
+                    <p className="text-xs text-blue-200/80 font-medium leading-tight mt-0.5">
                       {t.role}
                     </p>
-                    <p className="text-[11px] font-semibold text-[#286497] mt-0.5">
+                    <p className="text-[11px] font-semibold text-white mt-0.5">
                       {t.company}
                     </p>
                   </div>

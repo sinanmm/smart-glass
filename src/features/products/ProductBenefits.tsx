@@ -50,7 +50,7 @@ export function ProductBenefits() {
   ];
 
   return (
-    <section className="py-20 lg:py-24 bg-white">
+    <section className="py-20 lg:py-24 bg-[#286497] border-b border-white/15">
       <Container>
         <SectionHeading
           badge="Core Advantages"
@@ -68,15 +68,15 @@ export function ProductBenefits() {
               <div
                 key={benefit.title}
                 data-reveal="card"
-                className="p-6 rounded-2xl bg-[#F5F9FB] border border-slate-200/90 light-card-highlight text-card-elevated hover:border-[#286497]/40 hover:bg-white hover:shadow-xl transition-luxury"
+                className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated hover:border-white/40 hover:shadow-xl transition-luxury"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#eaf2f8] flex items-center justify-center text-[#286497] mb-5">
+                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white mb-5">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">
+                <h3 className="text-base font-bold text-[#66BEAE] mb-2">
                   {benefit.title}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-blue-100/90 leading-relaxed">
                   {benefit.description}
                 </p>
               </div>
