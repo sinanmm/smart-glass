@@ -43,7 +43,7 @@ export function FeaturedProjects() {
             >
               <div>
                 {/* Image Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <Image
                     src={project.image}
                     alt={project.title}

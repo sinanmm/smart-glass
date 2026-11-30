@@ -310,13 +310,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 data-reveal="card"
                 className="group flex flex-col sm:flex-row gap-5 p-5 rounded-2xl bg-[#1d4d75] border border-white/20 hover:border-white/40 hover:shadow-xl transition-luxury"
               >
-                <div className="relative aspect-[16/10] sm:w-48 shrink-0 rounded-xl overflow-hidden bg-slate-900">
+                <div className="relative aspect-[16/10] sm:w-52 shrink-0 rounded-xl overflow-hidden bg-slate-900 border border-white/20 shadow-md">
                   <Image
                     src={rel.image}
                     alt={rel.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform"
-                    sizes="200px"
+                    sizes="(max-width: 640px) 100vw, 220px"
                   />
                 </div>
                 <div className="flex flex-col justify-between">

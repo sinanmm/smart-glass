@@ -114,7 +114,7 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
             >
               <div>
                 {/* Image Frame */}
-                <div className="relative aspect-[16/11] w-full bg-slate-900 overflow-hidden">
+                <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
                   <Image
                     src={project.image}
                     alt={project.title}
