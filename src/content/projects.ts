@@ -65,7 +65,7 @@ export const projects: ProjectItem[] = [
     clientRequirement:
       "Following the successful residential installation, Meralda Jewels required custom switchable partitions for their corporate office and flagship diamond viewing salon, integrating harmoniously with bespoke gold decorative lattice metalwork.",
     sgSolution:
-      "Custom-fabricated SG switchable smart glass precision-fitted behind ornamental brass-finish latticework, connected to discreet wireless touch sensors.",
+      "Custom-fabricated SG switchable smart glass precision-fitted behind ornamental brass-finish latticework, connected to discreet wireless remote controls.",
     result:
       "Enables instant transformation from an open showroom daylight aesthetic to an exclusive private consultation salon for high-net-worth diamond clientele.",
     image: "/images/projects/meralda-jewels-vip-lounge.jpg",
