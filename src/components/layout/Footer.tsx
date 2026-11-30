@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Shield,
   Clock,
-  Sparkles,
   Download,
 } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
@@ -55,14 +54,14 @@ export function Footer() {
 
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-white">
-                <Sparkles className="w-6 h-6" />
+                <MapPin className="w-6 h-6 text-[#66BEAE]" />
               </div>
               <div>
                 <h4 className="font-semibold text-[#66BEAE] text-sm">
-                  Turnkey Installation Capability
+                  All-India Installation Available
                 </h4>
                 <p className="text-xs text-blue-100/80 mt-0.5">
-                  Smart glass installation, site planning & dedicated after-sales support
+                  Complete installation, site planning & dedicated after-sales support
                 </p>
               </div>
             </div>
@@ -94,7 +93,7 @@ export function Footer() {
                   {siteConfig.legalCompanyName}
                 </span>
                 . We provide custom PDLC smart film preparation, site coordination,
-                turnkey installation (smart glass only), and dedicated after-sales support across the region and the UAE.
+                All-India installation, and dedicated after-sales support across India and the UAE.
               </p>
 
               {/* Company Brochure Download Pill */}

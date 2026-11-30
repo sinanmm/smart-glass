@@ -40,7 +40,7 @@ export default function ProductsPage() {
               className="mt-4 text-base sm:text-lg text-blue-100/90 leading-relaxed"
             >
               Explore switchable smart film variants across distinct optical clarity tiers alongside
-              precision-engineered architectural aluminum profile systems for smart glass installations.
+              precision-engineered architectural aluminum profile systems for all glass installations.
             </p>
             <div
               data-reveal="fade-up"

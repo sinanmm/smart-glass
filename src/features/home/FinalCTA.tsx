@@ -46,8 +46,7 @@ export function FinalCTA() {
             className="mt-5 text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl"
           >
             Tell us about your project and our team will help you plan the right smart glass
-            solution—from electrical conduit layouts to custom film
-            preparation, turnkey installation (smart glass only), and final handover.
+            solution—from custom film preparation to All-India turnkey installation and final handover.
           </p>
 
           {/* Action CTAs */}
@@ -90,7 +89,7 @@ export function FinalCTA() {
               <span>Direct: {siteConfig.contact.indiaPrimary.display}</span>
             </a>
             <span className="hidden sm:inline opacity-40">•</span>
-            <span>Turnkey Installation (Smart Glass Only)</span>
+            <span>All-India Installation Available</span>
             <span className="hidden sm:inline opacity-40">•</span>
             <span>Up to 5-Year Warranty</span>
           </div>

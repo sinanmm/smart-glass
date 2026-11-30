@@ -120,7 +120,7 @@ export const smartFilmVariants: Product[] = [
       { label: "UV Resistance", value: "99% UV Block" },
       { label: "Thermal Control", value: "Up to 20% Solar Heat Reduction" },
       { label: "Warranty", value: "Up to 5-Year Warranty (3-Yr Replacement + Extended)" },
-      { label: "Installation", value: "Turnkey installation (smart glass only)" },
+      { label: "Installation", value: "All-India Turnkey Installation" },
     ],
     applications: [
       "Internal Office Partitions & Staff Rooms",
@@ -171,11 +171,11 @@ export const glassProfiles: Product[] = [
     name: "Twin Pro",
     category: "glass-profiles",
     categoryLabel: "Architectural Profile System",
-    tagline: "Solid Aluminium Architectural Profile System for Dry Glazing & Smart Glass",
+    tagline: "Solid Aluminium Architectural Profile System for Dry Glazing",
     description:
       "Unique profile design with dry glazing mechanism, 50mm deeper inner cavity, and contoured EPDM gaskets for 8mm, 10mm & 12mm glass partitions.",
     fullDescription:
-      "Twin Pro is a premier solid aluminium architectural profile system engineered by Technical Glass and Glazing India Private Limited for high-performance glass partitions and smart glass installations. Utilizing a unique twinpro mechanism with dry glazing (no glue or silicon required), Twin Pro features a 50mm deeper inner cavity (both height and width) permitting higher glass tolerances, effortless assembly, and acoustic soundproofing via contoured EPDM gaskets.",
+      "Twin Pro is a premier solid aluminium architectural profile system engineered by Technical Glass and Glazing India Private Limited for high-performance architectural glass partitions and dry-glazed installations. Utilizing a unique twinpro mechanism with dry glazing (no glue or silicon required), Twin Pro features a 50mm deeper inner cavity (both height and width) permitting higher glass tolerances, effortless assembly, and acoustic soundproofing via contoured EPDM gaskets.",
     image: "/images/products/twin-pro.jpg",
     galleryImages: [
       "/images/products/twin-pro-installation.jpg",
@@ -270,9 +270,9 @@ export const glassProfiles: Product[] = [
     categoryLabel: "Slim Profile System",
     tagline: "Minimalist Single-Piece Ultra-Slim Channel Profile",
     description:
-      "Minimalist ultra-slim channel profile system delivering clean visual lines and maximum exposed glass area for single-glazed smart partitions.",
+      "Minimalist ultra-slim channel profile system delivering clean visual lines and maximum exposed glass area for single-glazed partitions.",
     fullDescription:
-      "Slim Pro offers an ultra-minimalist perimeter profile for smart glass installations. With slim sightlines, it allows the switchable glass to remain the pure visual focal point of the space while maintaining robust structural support, integrated rubber gasket cushioning, and concealed cable routing.",
+      "Slim Pro offers an ultra-minimalist perimeter profile for all glass installations. With slim sightlines, it allows the glass to remain the pure visual focal point of the space while maintaining robust structural support, integrated rubber gasket cushioning, and clean architectural alignment.",
     image: "/images/products/slim-pro.jpg",
     galleryImages: [
       "/images/products/profiles-side-by-side.jpg",
@@ -282,16 +282,16 @@ export const glassProfiles: Product[] = [
       "Ultra-slim minimalist perimeter frame profile",
       "Maximizes transparent glass area and architectural elegance",
       "Integrated EPDM gasket retention for vibration damping and edge protection",
-      "Precision cable routing for PDLC electrical feed",
+      "Precision perimeter alignment for glass panels",
       "Durable architectural anodized matte black finish",
-      "Fast, precise installation for single-pane smart glass partitions",
+      "Fast, precise installation for single-pane glass partitions",
     ],
     approvedSpecs: [
       { label: "System Type", value: "Single-Piece Minimalist Channel Profile" },
       { label: "Design Sightline", value: "Ultra-Slim Frame Profile" },
       { label: "Material", value: "High-Strength Extruded Aluminum" },
-      { label: "Electrical Integration", value: "Concealed perimeter cable pathways" },
-      { label: "Glass Compatibility", value: "10mm – 12mm Smart Glass Panels" },
+      { label: "Design Integration", value: "Concealed perimeter pathways" },
+      { label: "Glass Compatibility", value: "10mm – 12mm Architectural Glass Panels" },
       { label: "Finish Options", value: "Architectural Matte Black / Anodized" },
     ],
     applications: [

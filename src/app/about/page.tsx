@@ -63,8 +63,8 @@ export default function AboutPage() {
     },
     {
       num: ".06",
-      title: "Turnkey Installation (Smart Glass Only)",
-      desc: "Dedicated in-house technicians executing smart glass projects seamlessly in corporate, residential, and commercial spaces.",
+      title: "All-India Turnkey Installation",
+      desc: "Dedicated in-house technicians executing smart glass projects seamlessly in corporate, residential, and commercial spaces across India.",
     },
     {
       num: ".07",
@@ -266,7 +266,7 @@ export default function AboutPage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#66BEAE]" />
-                  Turnkey Installation (Smart Glass Only)
+                  All-India Turnkey Installation
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#66BEAE]" />
