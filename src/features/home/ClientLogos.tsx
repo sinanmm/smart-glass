@@ -21,7 +21,7 @@ export function ClientLogos() {
     { name: "Meraas", file: "/images/clients/meraas.png" },
     { name: "Abu Dhabi Public Health Centre", file: "/images/clients/adphc.png" },
     { name: "Preserve Chits", file: "/images/clients/preserve-chits.png" },
-    { name: "JustPaid", file: "/images/clients/justpaid.png" },
+    { name: "JUSPAID", file: "/images/clients/justpaid.png" },
     { name: "ICL Fincorp", file: "/images/clients/icl-fincorp.png" },
     { name: "Manappuram Finance", file: "/images/clients/manappuram-finance.png" },
   ];
