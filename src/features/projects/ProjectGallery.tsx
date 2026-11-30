@@ -52,19 +52,17 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
-                  selectedCategory === category
-                    ? "bg-white text-[#286497] shadow-md scale-102 font-bold"
-                    : "bg-white/10 text-white/90 hover:text-white hover:bg-white/20 border border-white/20"
-                }`}
+                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-2 ${selectedCategory === category
+                  ? "bg-white text-[#286497] shadow-md scale-102 font-bold"
+                  : "bg-white/10 text-white/90 hover:text-white hover:bg-white/20 border border-white/20"
+                  }`}
               >
                 <span>{category}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    selectedCategory === category
-                      ? "bg-[#286497]/15 text-[#286497]"
-                      : "bg-white/15 text-white/80"
-                  }`}
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${selectedCategory === category
+                    ? "bg-[#286497]/15 text-[#286497]"
+                    : "bg-white/15 text-white/80"
+                    }`}
                 >
                   {count}
                 </span>
