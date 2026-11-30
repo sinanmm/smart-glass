@@ -2,40 +2,20 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
 
-const HERO_VIDEOS = [
-  { id: 1, src: "/hero1.mp4", label: "Smart Glass Scene 01", tag: "Clip 01" },
-  { id: 2, src: "/hero2.mp4", label: "Smart Glass Scene 02", tag: "Clip 02" },
-  { id: 3, src: "/hero3.mp4", label: "Smart Glass Scene 03", tag: "Clip 03" },
-];
+const HERO_VIDEOS = ["/hero1.mp4", "/hero2.mp4", "/hero3.mp4"];
 
 export function Hero() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  const switchVideo = useCallback((targetIdx: number) => {
-    setCurrentIdx(targetIdx);
-    const targetVideo = videoRefs.current[targetIdx];
-    if (targetVideo) {
-      targetVideo.defaultMuted = true;
-      targetVideo.muted = true;
-      targetVideo.currentTime = 0;
-      targetVideo.play().catch(() => {});
-    }
-  }, []);
-
-  const handleNext = useCallback(() => {
-    switchVideo((currentIdx + 1) % HERO_VIDEOS.length);
-  }, [currentIdx, switchVideo]);
-
-  const handlePrev = useCallback(() => {
-    switchVideo((currentIdx - 1 + HERO_VIDEOS.length) % HERO_VIDEOS.length);
-  }, [currentIdx, switchVideo]);
-
-  const handleVideoEnded = useCallback((idx: number) => {
+  const handleVideoEnded = useCallback((endedIdx: number) => {
     setCurrentIdx((prevIdx) => {
+      // Only advance if the ended event corresponds to the currently active video
+      if (endedIdx !== prevIdx) return prevIdx;
+
       const nextIdx = (prevIdx + 1) % HERO_VIDEOS.length;
       const nextVid = videoRefs.current[nextIdx];
       if (nextVid) {
@@ -48,6 +28,18 @@ export function Hero() {
     });
   }, []);
 
+  const handleTimeUpdate = useCallback(
+    (e: React.SyntheticEvent<HTMLVideoElement>, idx: number) => {
+      if (idx === currentIdx) {
+        const vid = e.currentTarget;
+        if (vid.duration && (vid.currentTime >= vid.duration - 0.15 || vid.ended)) {
+          handleVideoEnded(idx);
+        }
+      }
+    },
+    [currentIdx, handleVideoEnded]
+  );
+
   // Ensure initial play and muted state on mount
   useEffect(() => {
     videoRefs.current.forEach((vid, i) => {
@@ -55,28 +47,34 @@ export function Hero() {
         vid.defaultMuted = true;
         vid.muted = true;
         if (i === 0) {
+          vid.currentTime = 0;
           vid.play().catch(() => {});
         }
       }
     });
   }, []);
 
-  // Fallback timer in case onEnded is delayed or throttled (clips are ~10s)
+  // Resume playback if tab becomes visible
   useEffect(() => {
-    const timer = setTimeout(() => {
-      handleVideoEnded(currentIdx);
-    }, 10500);
-
-    return () => clearTimeout(timer);
-  }, [currentIdx, handleVideoEnded]);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        const activeVid = videoRefs.current[currentIdx];
+        if (activeVid && activeVid.paused) {
+          activeVid.play().catch(() => {});
+        }
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [currentIdx]);
 
   return (
     <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center bg-[#07131F] text-white">
       {/* Background Video Layer with Smooth Crossfade */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
-        {HERO_VIDEOS.map((item, idx) => (
+        {HERO_VIDEOS.map((src, idx) => (
           <video
-            key={item.id}
+            key={src}
             ref={(el) => {
               videoRefs.current[idx] = el;
             }}
@@ -84,11 +82,12 @@ export function Hero() {
             playsInline
             preload="auto"
             onEnded={() => handleVideoEnded(idx)}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+            onTimeUpdate={(e) => handleTimeUpdate(e, idx)}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
               currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"
             }`}
           >
-            <source src={item.src} type="video/mp4" />
+            <source src={src} type="video/mp4" />
           </video>
         ))}
 
@@ -100,8 +99,8 @@ export function Hero() {
       </div>
 
       {/* Main Content Container - Compact & Tight Vertical Rhythm */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20 flex flex-col justify-between min-h-[560px] sm:min-h-[620px] lg:min-h-[660px]">
-        <div className="max-w-2xl flex flex-col items-start text-left my-auto">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16 lg:py-20">
+        <div className="max-w-2xl flex flex-col items-start text-left">
           {/* Badge */}
           <div
             data-reveal="fade-up"
@@ -160,65 +159,17 @@ export function Hero() {
               Get a Quote
             </Link>
           </div>
-        </div>
 
-        {/* Clean Bottom Bar: Attribution + Video Clip Switcher Controls */}
-        <div
-          data-reveal="fade-up"
-          data-reveal-delay="330"
-          className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full"
-        >
-          {/* Attribution */}
-          <div className="flex items-center gap-2.5">
+          {/* Clean Attribution */}
+          <div
+            data-reveal="fade-up"
+            data-reveal-delay="330"
+            className="mt-4 sm:mt-5 flex items-center gap-2.5"
+          >
             <span className="w-1.5 h-4 rounded-full bg-[#66BEAE]" />
             <p className="text-xs text-slate-200/90 drop-shadow-md">
               Powered by <span className="text-white font-semibold">{siteConfig.legalCompanyName}</span>
             </p>
-          </div>
-
-          {/* Video Scene Switcher Controls */}
-          <div className="flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 shadow-lg">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70 mr-1 hidden sm:inline">
-              Scenes:
-            </span>
-            {HERO_VIDEOS.map((item, idx) => {
-              const isActive = currentIdx === idx;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => switchVideo(idx)}
-                  aria-label={`Switch to ${item.label}`}
-                  className={`relative px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-[#66BEAE] text-slate-950 shadow-md scale-105"
-                      : "bg-white/10 hover:bg-white/20 text-white/80 hover:text-white"
-                  }`}
-                >
-                  <span>{item.tag}</span>
-                </button>
-              );
-            })}
-
-            {/* Prev / Next buttons */}
-            <div className="flex items-center gap-0.5 ml-1 border-l border-white/20 pl-1.5">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous video"
-                className="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next video"
-                className="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
           </div>
         </div>
       </div>
