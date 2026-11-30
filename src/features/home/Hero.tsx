@@ -22,7 +22,7 @@ export function Hero() {
         nextVid.defaultMuted = true;
         nextVid.muted = true;
         nextVid.currentTime = 0;
-        nextVid.play().catch(() => {});
+        nextVid.play().catch(() => { });
       }
       return nextIdx;
     });
@@ -48,7 +48,7 @@ export function Hero() {
         vid.muted = true;
         if (i === 0) {
           vid.currentTime = 0;
-          vid.play().catch(() => {});
+          vid.play().catch(() => { });
         }
       }
     });
