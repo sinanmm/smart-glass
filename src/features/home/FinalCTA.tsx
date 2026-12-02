@@ -7,13 +7,13 @@ import { siteConfig } from "@/content/siteConfig";
 
 export function FinalCTA() {
   return (
-    <section className="py-20 lg:py-24 crystal-hero-light text-[#0F2740] relative overflow-hidden border-t border-[#D6E6F2]">
-      {/* Subtle geometric crystal prism pattern */}
+    <section className="py-20 lg:py-24 crystal-hero-light text-[#0D3328] relative overflow-hidden border-t border-[#59AA85]/30">
+      {/* Subtle geometric brochure-green crystal prism pattern */}
       <div
         className="absolute inset-0 opacity-35 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(#66BEAE 1px, transparent 1px), radial-gradient(#286497 0.75px, transparent 0.75px)",
+            "radial-gradient(#59AA85 1px, transparent 1px), radial-gradient(#286497 0.75px, transparent 0.75px)",
           backgroundSize: "34px 34px",
           backgroundPosition: "0 0, 17px 17px",
         }}
@@ -27,7 +27,7 @@ export function FinalCTA() {
               size="md"
               className="mb-6"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#1A786B]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#14533E]" />
               Consult With Smart Glass Specialists
             </Badge>
           </div>
@@ -35,7 +35,7 @@ export function FinalCTA() {
           <h2
             data-reveal="fade-up"
             data-reveal-delay="50"
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0F2740]"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0D3328]"
           >
             Make Your Glass Smarter.
           </h2>
@@ -43,7 +43,7 @@ export function FinalCTA() {
           <p
             data-reveal="fade-up"
             data-reveal-delay="100"
-            className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl"
+            className="mt-5 text-base sm:text-lg text-[#244F42] leading-relaxed max-w-2xl"
           >
             Tell us about your project and our team will help you plan the right smart glass
             solution—from custom film preparation to All-India turnkey installation and final handover.
@@ -79,18 +79,18 @@ export function FinalCTA() {
           <div
             data-reveal="fade-up"
             data-reveal-delay="180"
-            className="mt-10 pt-8 border-t border-[#D8E7F3] flex flex-wrap items-center justify-center gap-6 text-xs text-slate-600 font-medium w-full"
+            className="mt-10 pt-8 border-t border-[#59AA85]/25 flex flex-wrap items-center justify-center gap-6 text-xs text-[#244F42] font-medium w-full"
           >
             <a
               href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
               className="flex items-center gap-2 hover:text-[#286497] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#1E7E72]" />
+              <Phone className="w-3.5 h-3.5 text-[#1B6B4F]" />
               <span>Direct: {siteConfig.contact.indiaPrimary.display}</span>
             </a>
-            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="hidden sm:inline text-[#59AA85]/60">•</span>
             <span>All-India Installation Available</span>
-            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="hidden sm:inline text-[#59AA85]/60">•</span>
             <span>Up to 5-Year Warranty</span>
           </div>
         </div>

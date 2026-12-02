@@ -10,8 +10,8 @@ export function ProductFeatures() {
       qualifier: "3-Year Replacement + Extended Options",
       description:
         "Comprehensive 3-year replacement warranty backing custom film preparation, adhesion, and optical durability, with extended coverage up to 5 years.",
-      highlightColor: "text-[#286497]",
-      bgColor: "bg-[#EAF3FA] border border-[#CBE0F0]",
+      highlightColor: "text-[#14533E]",
+      bgColor: "bg-[#CFEADF] border border-[#59AA85]/45",
       badge: "Warranty Backed",
     },
     {
@@ -20,8 +20,8 @@ export function ProductFeatures() {
       qualifier: "Broad-Spectrum Solar UV Filtration",
       description:
         "Blocks up to 99% of harmful ultraviolet radiation in both transparent and private states, safeguarding interior furnishings, luxury veneers, and artwork from fading.",
-      highlightColor: "text-[#1A786B]",
-      bgColor: "bg-[#E7F7F4] border border-[#B5E5DC]",
+      highlightColor: "text-[#286497]",
+      bgColor: "bg-[#D3E7EE] border border-[#59AA85]/40",
       badge: "Solar Defense",
     },
     {
@@ -30,8 +30,8 @@ export function ProductFeatures() {
       qualifier: "Solar Thermal Energy Mitigation",
       description:
         "Helps moderate interior solar gain by up to 20%, contributing to a more comfortable, energy-efficient interior environment and lower cooling loads.",
-      highlightColor: "text-[#286497]",
-      bgColor: "bg-[#EAF3FA] border border-[#CBE0F0]",
+      highlightColor: "text-[#14533E]",
+      bgColor: "bg-[#CFEADF] border border-[#59AA85]/45",
       badge: "Thermal Control",
     },
     {
@@ -40,14 +40,14 @@ export function ProductFeatures() {
       qualifier: "95%, 91%, 89% & Black Tint",
       description:
         "Formulated across 95% ultra-transparency, 91% architectural grade, 89% privacy clear view tiers, alongside Black Tinted options for bespoke interior aesthetics.",
-      highlightColor: "text-[#1A786B]",
-      bgColor: "bg-[#E7F7F4] border border-[#B5E5DC]",
+      highlightColor: "text-[#286497]",
+      bgColor: "bg-[#D3E7EE] border border-[#59AA85]/40",
       badge: "Precision Optics",
     },
   ];
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#D6E6F2]">
+    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Engineered Performance"
@@ -75,27 +75,27 @@ export function ProductFeatures() {
                       <Icon className="w-7 h-7" />
                     </div>
 
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#EFF6FB] text-[#286497] border border-[#CBE0F0]">
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#D8EFE5] text-[#14533E] border border-[#59AA85]/40">
                       {item.badge}
                     </span>
                   </div>
 
-                  <span className="text-[11px] font-bold text-[#286497] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-[#1B6B4F] uppercase tracking-wider block mb-1">
                     {item.qualifier}
                   </span>
 
-                  <h3 className="text-xl font-bold text-[#0F2740] transition-colors">
+                  <h3 className="text-xl font-bold text-[#0D3328] transition-colors">
                     {item.claim}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="mt-3 text-xs sm:text-sm text-[#244F42] leading-relaxed font-normal">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-[#E1EEF7] flex items-center justify-between text-xs font-semibold text-[#286497]">
+                <div className="mt-7 pt-4 border-t border-[#59AA85]/25 flex items-center justify-between text-xs font-semibold text-[#14533E]">
                   <span>Approved Specification</span>
-                  <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
+                  <span className="w-2 h-2 rounded-full bg-[#59AA85]" />
                 </div>
               </div>
             );

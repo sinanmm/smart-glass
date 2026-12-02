@@ -48,17 +48,17 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     const variantStyles = {
       primary:
-        "bg-[#286497] hover:bg-[#1D4D75] text-white font-semibold shadow-sm hover:shadow-md focus-visible:ring-[#286497]",
+        "bg-gradient-to-r from-[#3C9A73] to-[#286497] hover:from-[#2E8260] hover:to-[#1D4D75] text-white font-semibold shadow-sm hover:shadow-md focus-visible:ring-[#59AA85]",
       secondary:
-        "bg-white/90 hover:bg-white text-[#286497] border border-[#C8DCEB] hover:border-[#286497]/40 font-semibold shadow-xs focus-visible:ring-[#286497]",
+        "bg-[#E3F3EC]/85 hover:bg-[#D5ECE2] text-[#124B3B] border border-[#59AA85]/45 hover:border-[#59AA85] backdrop-blur-md font-semibold shadow-xs focus-visible:ring-[#59AA85]",
       teal:
-        "bg-[#66BEAE] hover:bg-[#52ab9a] text-slate-950 font-bold shadow-sm hover:shadow-md focus-visible:ring-[#66BEAE]",
+        "bg-[#59AA85] hover:bg-[#469470] text-white font-bold shadow-sm hover:shadow-md focus-visible:ring-[#59AA85]",
       outline:
-        "bg-white/75 hover:bg-[#286497] text-[#286497] hover:text-white border border-[#B9D3E6] hover:border-[#286497] font-semibold focus-visible:ring-[#286497]",
+        "bg-[#E4F4ED]/65 hover:bg-gradient-to-r hover:from-[#3C9A73] hover:to-[#286497] text-[#14533E] hover:text-white border border-[#59AA85]/50 hover:border-transparent backdrop-blur-md font-semibold focus-visible:ring-[#59AA85]",
       glass:
-        "bg-white/85 backdrop-blur-md text-[#1D4D75] hover:bg-white border border-white/95 shadow-sm hover:shadow-md font-semibold focus-visible:ring-[#286497]",
+        "bg-[#E3F3EC]/75 backdrop-blur-md text-[#124B3B] hover:bg-[#D4ECE2]/90 border border-[#59AA85]/45 shadow-sm hover:shadow-md font-semibold focus-visible:ring-[#59AA85]",
       ghost:
-        "bg-transparent hover:bg-[#EAF3FA] text-slate-700 hover:text-[#286497] focus-visible:ring-[#286497]",
+        "bg-transparent hover:bg-[#D4ECE2]/70 text-[#1C4D3F] hover:text-[#124B3B] focus-visible:ring-[#59AA85]",
     };
 
     const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

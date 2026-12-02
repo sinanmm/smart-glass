@@ -64,7 +64,7 @@ export function Hero() {
       if (document.visibilityState === "visible") {
         const activeVid = videoRefs.current[currentIdx];
         if (activeVid && activeVid.paused) {
-          activeVid.play().catch(() => {});
+          activeVid.play().catch(() => { });
         }
       }
     };
@@ -160,7 +160,7 @@ export function Hero() {
           >
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#66BEAE] hover:bg-[#52ad9d] text-slate-950 shadow-lg shadow-teal-900/30 hover:shadow-teal-500/30 active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#59AA85] hover:bg-[#469470] text-white shadow-lg shadow-emerald-950/35 hover:shadow-emerald-500/30 active:scale-[0.98] transition-all"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4" />
@@ -168,7 +168,7 @@ export function Hero() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#286497] shadow-lg shadow-black/30 hover:shadow-xl active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#E3F4EC]/90 hover:bg-[#D4ECE1] backdrop-blur-md text-[#124B3B] border border-[#59AA85]/45 shadow-lg shadow-black/30 hover:shadow-xl active:scale-[0.98] transition-all"
             >
               Get a Quote
             </Link>

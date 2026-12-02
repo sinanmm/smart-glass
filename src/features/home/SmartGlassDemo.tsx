@@ -35,7 +35,7 @@ export function SmartGlassDemo() {
   };
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#D6E6F2]">
+    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Switchable Privacy Technology"
@@ -53,17 +53,17 @@ export function SmartGlassDemo() {
             data-reveal="card"
             onClick={() => setPreset("clear")}
             className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos > 70
-              ? "bg-white border-2 border-[#286497] shadow-lg ring-4 ring-[#286497]/10 translate-y-[-2px]"
-              : "light-card-highlight hover:border-[#286497]/50"
+              ? "bg-[#E7F6EF]/90 backdrop-blur-md border-2 border-[#286497] shadow-lg ring-4 ring-[#286497]/15 translate-y-[-2px]"
+              : "light-card-highlight hover:border-[#286497]/60"
               }`}
           >
             <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] flex items-center justify-center text-[#286497] shadow-2xs">
+                <span className="w-10 h-10 rounded-xl bg-[#D3EAE0] border border-[#59AA85]/45 flex items-center justify-center text-[#286497] shadow-2xs">
                   <Sun className="w-5 h-5" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold text-[#0F2740]">CLEAR</h3>
+                  <h3 className="text-xl font-bold text-[#0D3328]">CLEAR</h3>
                   <span className="text-[11px] font-semibold text-[#286497] uppercase tracking-wider">
                     Full Transparency
                   </span>
@@ -73,12 +73,12 @@ export function SmartGlassDemo() {
                 Power ON
               </Badge>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#244F42] leading-relaxed">
               The smart glass partition appears completely transparent, maintaining an open
               visual connection, natural daylight transmission, and spacious panoramic sightlines.
             </p>
-            <div className="mt-4 pt-3 border-t border-[#E2EFF7] flex items-center gap-1.5 text-xs font-semibold text-[#286497]">
-              <Sparkles className="w-3.5 h-3.5 text-[#1E7E72]" />
+            <div className="mt-4 pt-3 border-t border-[#59AA85]/25 flex items-center gap-1.5 text-xs font-semibold text-[#286497]">
+              <Sparkles className="w-3.5 h-3.5 text-[#1B6B4F]" />
               <span>Tap to switch glass to CLEAR</span>
             </div>
           </div>
@@ -88,18 +88,18 @@ export function SmartGlassDemo() {
             data-reveal="card"
             onClick={() => setPreset("private")}
             className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos < 30
-              ? "bg-[#F3FBF9] border-2 border-[#66BEAE] shadow-lg ring-4 ring-[#66BEAE]/15 translate-y-[-2px]"
-              : "light-card-highlight hover:border-[#66BEAE]"
+              ? "bg-[#D9EFE5]/90 backdrop-blur-md border-2 border-[#59AA85] shadow-lg ring-4 ring-[#59AA85]/20 translate-y-[-2px]"
+              : "light-card-highlight hover:border-[#59AA85]"
               }`}
           >
             <div className="flex items-center justify-between mb-3.5">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#E7F7F4] border border-[#B5E5DC] flex items-center justify-center text-[#1A786B] shadow-2xs">
+                <span className="w-10 h-10 rounded-xl bg-[#CBE8DC] border border-[#59AA85]/50 flex items-center justify-center text-[#14533E] shadow-2xs">
                   <Shield className="w-5 h-5" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold text-[#0F2740]">PRIVATE</h3>
-                  <span className="text-[11px] font-semibold text-[#1A786B] uppercase tracking-wider">
+                  <h3 className="text-xl font-bold text-[#0D3328]">PRIVATE</h3>
+                  <span className="text-[11px] font-semibold text-[#1B6B4F] uppercase tracking-wider">
                     Instant Frosting
                   </span>
                 </div>
@@ -108,11 +108,11 @@ export function SmartGlassDemo() {
                 Power OFF
               </Badge>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#244F42] leading-relaxed">
               All glass surfaces—including the partition walls and exterior windows—instantly switch to silky frosted glass,
               providing total visual confidentiality while diffusing ambient light evenly throughout the room.
             </p>
-            <div className="mt-4 pt-3 border-t border-[#E2EFF7] flex items-center gap-1.5 text-xs font-semibold text-[#1A786B]">
+            <div className="mt-4 pt-3 border-t border-[#59AA85]/25 flex items-center gap-1.5 text-xs font-semibold text-[#14533E]">
               <Shield className="w-3.5 h-3.5" />
               <span>Tap to switch glass to PRIVATE</span>
             </div>
@@ -120,24 +120,24 @@ export function SmartGlassDemo() {
         </div>
 
         {/* Large Interactive Comparison Stage */}
-        <div data-reveal="card" data-reveal-delay="80" className="max-w-5xl mx-auto rounded-3xl overflow-hidden glass-panel p-3 sm:p-5 border border-[#CFE2F0]">
+        <div data-reveal="card" data-reveal-delay="80" className="max-w-5xl mx-auto rounded-3xl overflow-hidden glass-panel p-3 sm:p-5">
           {/* Controller Bar with CLEAR / PRIVATE Toggle Buttons */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-2 py-1">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1E7E72] animate-pulse" />
-              <span className="text-xs font-bold text-[#0F2740] uppercase tracking-wider">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#59AA85] animate-pulse" />
+              <span className="text-xs font-bold text-[#0D3328] uppercase tracking-wider">
                 Live State Simulator (Clear vs Private)
               </span>
             </div>
 
             {/* State Mode Switcher */}
-            <div className="inline-flex rounded-xl bg-[#EDF5FA] p-1 border border-[#CFE2F0] text-xs font-semibold">
+            <div className="inline-flex rounded-xl bg-[#CBE6DB]/85 p-1 border border-[#59AA85]/40 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setPreset("clear")}
                 className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${sliderPos > 70
-                  ? "bg-[#286497] text-white shadow-xs font-bold"
-                  : "text-slate-600 hover:text-[#286497]"
+                  ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white shadow-xs font-bold"
+                  : "text-[#174236] hover:text-[#0D3328]"
                   }`}
               >
                 SWITCH TO CLEAR (ON)
@@ -146,8 +146,8 @@ export function SmartGlassDemo() {
                 type="button"
                 onClick={() => setPreset("private")}
                 className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${sliderPos < 30
-                  ? "bg-[#66BEAE] text-slate-950 shadow-xs font-bold"
-                  : "text-slate-600 hover:text-[#1A786B]"
+                  ? "bg-[#59AA85] text-white shadow-xs font-bold"
+                  : "text-[#174236] hover:text-[#14533E]"
                   }`}
               >
                 SWITCH TO PRIVATE (OFF)
@@ -156,7 +156,7 @@ export function SmartGlassDemo() {
           </div>
 
           <div
-            className="relative aspect-[16/9] w-full max-w-full [container-type:inline-size] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-slate-900 group shadow-inner border border-[#D4E4F2]"
+            className="relative aspect-[16/9] w-full max-w-full [container-type:inline-size] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#16382E] group shadow-inner border border-[#59AA85]/35"
             onPointerDown={(e) => {
               setIsDragging(true);
               handlePointerMove(e);
@@ -180,8 +180,8 @@ export function SmartGlassDemo() {
                 className="object-cover"
                 sizes="(max-width: 1280px) 100vw, 1100px"
               />
-              <div className="absolute bottom-6 right-6 bg-slate-950/80 backdrop-blur-md text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-white/15">
-                <span className="w-2 h-2 rounded-full bg-slate-300" />
+              <div className="absolute bottom-6 right-6 bg-[#0F2C24]/80 backdrop-blur-md text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/40">
+                <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
                 Private Mode (Power OFF)
               </div>
             </div>
@@ -199,8 +199,8 @@ export function SmartGlassDemo() {
                   className="object-cover"
                   sizes="(max-width: 1280px) 100vw, 1100px"
                 />
-                <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md text-[#0F2740] px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-white">
-                  <span className="w-2 h-2 rounded-full bg-[#1E7E72]" />
+                <div className="absolute bottom-6 left-6 bg-[#E5F5EE]/90 backdrop-blur-md text-[#0D3328] px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/45">
+                  <span className="w-2 h-2 rounded-full bg-[#286497]" />
                   Clear View (Power ON)
                 </div>
               </div>
@@ -208,22 +208,22 @@ export function SmartGlassDemo() {
 
             {/* Central Slider Bar */}
             <div
-              className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.45)] pointer-events-none"
+              className="absolute top-0 bottom-0 w-1 bg-[#DDF2E8] shadow-[0_0_15px_rgba(0,0,0,0.45)] pointer-events-none"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white shadow-xl border-2 border-[#286497] flex items-center justify-center text-[#286497] pointer-events-auto">
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#E5F5EE] shadow-xl border-2 border-[#59AA85] flex items-center justify-center text-[#14533E] pointer-events-auto">
                 <SlidersHorizontal className="w-5 h-5 rotate-90" />
               </div>
             </div>
           </div>
 
           {/* Footnote instruction */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-2 text-xs text-slate-600">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-2 text-xs text-[#244F42]">
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#1E7E72]" />
-              <span className="font-semibold text-[#0F2740]">Simultaneous transition in under 1/10th of a second</span>
+              <Zap className="w-4 h-4 text-[#1B6B4F]" />
+              <span className="font-semibold text-[#0D3328]">Simultaneous transition in under 1/10th of a second</span>
             </div>
-            <div className="text-slate-500">
+            <div className="text-[#2E5D4F]">
               Drag horizontally across the space or tap buttons above to switch glass states
             </div>
           </div>

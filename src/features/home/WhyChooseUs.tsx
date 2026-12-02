@@ -64,12 +64,12 @@ export function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-ice border-b border-[#D6E6F2]">
+    <section className="py-20 lg:py-28 crystal-section-ice border-b border-[#59AA85]/25">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Visual Asset and Experience Card */}
           <div data-reveal="card" data-reveal-delay="0" className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#CBE0F0] aspect-[4/5] bg-slate-100">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#59AA85]/40 aspect-[4/5] bg-[#C6E3D7]">
               <Image
                 src="/images/about/facility.jpg"
                 alt="SG Smart Glass precision film preparation and testing unit"
@@ -77,22 +77,22 @@ export function WhyChooseUs() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 550px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D3328]/70 via-transparent to-transparent" />
 
-              {/* Floating Frosted Crystal Badge on Image */}
-              <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-white/90 shadow-xl border border-white backdrop-blur-md">
+              {/* Floating Frosted Green Crystal Badge on Image */}
+              <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-[#E3F4EC]/88 shadow-xl border border-[#59AA85]/50 backdrop-blur-md">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#286497] text-white flex items-center justify-center font-extrabold text-xl shrink-0 shadow-md">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3C9A73] to-[#286497] text-white flex items-center justify-center font-extrabold text-xl shrink-0 shadow-md">
                     35+
                   </div>
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#286497] block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1B6B4F] block">
                       Proven Industry Heritage
                     </span>
-                    <p className="text-xs text-[#0F2740] font-semibold mt-0.5">
+                    <p className="text-xs text-[#0D3328] font-semibold mt-0.5">
                       35+ Years in Glass & Architectural Engineering
                     </p>
-                    <p className="text-[11px] text-slate-600">
+                    <p className="text-[11px] text-[#244F42]">
                       Delivering Smart Glass Globally Under the HD Brand Since 2010
                     </p>
                   </div>
@@ -112,7 +112,7 @@ export function WhyChooseUs() {
               className="mb-8"
             />
 
-            {/* List of Pillars - Highlighted crystal cards */}
+            {/* List of Pillars - Highlighted green crystal cards */}
             <div data-reveal-group data-reveal-stagger="40" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {pillars.map((item) => {
                 const Icon = item.icon;
@@ -120,22 +120,22 @@ export function WhyChooseUs() {
                   <div
                     key={item.num}
                     data-reveal="card"
-                    className="p-5 rounded-2xl text-card-elevated hover:shadow-lg hover:border-[#66BEAE] transition-luxury flex flex-col justify-between"
+                    className="p-5 rounded-2xl text-card-elevated hover:shadow-lg hover:border-[#59AA85] transition-luxury flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-lg font-mono font-extrabold text-[#1E7E72]">
+                        <span className="text-lg font-mono font-extrabold text-[#1B6B4F]">
                           {item.num}
                         </span>
-                        <div className="w-9 h-9 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] flex items-center justify-center text-[#286497]">
+                        <div className="w-9 h-9 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E]">
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
 
-                      <h3 className="text-sm font-bold text-[#0F2740] leading-snug">
+                      <h3 className="text-sm font-bold text-[#0D3328] leading-snug">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                      <p className="mt-1.5 text-xs text-[#244F42] leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -158,11 +158,11 @@ export function WhyChooseUs() {
                 download={siteConfig.brochure.filename}
                 variant="secondary"
                 size="md"
-                icon={<Download className="w-4 h-4 text-[#286497]" />}
+                icon={<Download className="w-4 h-4 text-[#14533E]" />}
               >
                 Download Brochure (PDF)
               </Button>
-              <span className="text-xs text-slate-500 font-medium hidden sm:inline-block">
+              <span className="text-xs text-[#2B594B] font-medium hidden sm:inline-block">
                 Powered by {siteConfig.legalCompanyName}
               </span>
             </div>

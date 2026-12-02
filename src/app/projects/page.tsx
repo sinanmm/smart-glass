@@ -15,7 +15,7 @@ export default function ProjectsPage() {
   return (
     <>
       {/* Projects Hero Banner */}
-      <section className="crystal-hero-light py-14 lg:py-20 border-b border-[#D6E6F2]">
+      <section className="crystal-hero-light py-14 lg:py-20 border-b border-[#59AA85]/30">
         <Container>
           <div className="max-w-3xl">
             <div data-reveal="fade-up" data-reveal-delay="0" className="mb-4 inline-block">
@@ -26,14 +26,14 @@ export default function ProjectsPage() {
             <h1
               data-reveal="fade-up"
               data-reveal-delay="50"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2740] tracking-tight"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0D3328] tracking-tight"
             >
               Real Spaces. Smarter Possibilities.
             </h1>
             <p
               data-reveal="fade-up"
               data-reveal-delay="100"
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed"
+              className="mt-4 text-base sm:text-lg text-[#244F42] leading-relaxed"
             >
               Explore authentic SG Smart Glass architectural installations, showcasing
               engineered switchable privacy film across boardrooms, luxury villas, hospitality suites,

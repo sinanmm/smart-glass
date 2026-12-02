@@ -60,21 +60,21 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
       {/* Drawer */}
       <div
         ref={menuRef}
-        className="fixed inset-y-0 right-0 w-full max-w-sm bg-gradient-to-b from-white via-[#F6FAFD] to-[#EDF5FB] border-l border-[#D4E4F2] text-[#162B3D] shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300"
+        className="fixed inset-y-0 right-0 w-full max-w-sm bg-gradient-to-b from-[#E5F5EE] via-[#D8EDE4] to-[#CBE5DA] border-l border-[#59AA85]/40 text-[#0D3328] shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300"
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#DCEBF5] bg-white/90">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#59AA85]/30 bg-[#DCF0E7]/85 backdrop-blur-md">
           <Link href="/" onClick={onClose} className="flex items-center gap-2.5">
             <div className="relative w-[48px] h-[40px]">
               <Image
                 src={siteConfig.logo.primary}
                 alt={siteConfig.brandName}
                 fill
-                className="object-contain object-left"
+                className="object-contain object-left drop-shadow-[0_1px_2px_rgba(13,51,40,0.2)]"
                 sizes="48px"
               />
             </div>
-            <span className="text-base font-bold tracking-tight text-[#0F2740]">
+            <span className="text-base font-bold tracking-tight text-[#0D3328]">
               SG Smart Glass
             </span>
           </Link>
@@ -82,7 +82,7 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
           <button
             ref={firstFocusableRef}
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-600 hover:text-[#286497] hover:bg-[#EAF3FA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286497]"
+            className="p-2 rounded-lg text-[#1B4F40] hover:text-[#286497] hover:bg-[#CBE5DA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59AA85]"
             aria-label="Close navigation menu"
           >
             <X className="w-5 h-5" />
@@ -102,20 +102,20 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
                 href={item.href}
                 onClick={onClose}
                 className={`group flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-medium transition-all ${isActive
-                  ? "bg-[#286497] text-white font-semibold shadow-sm"
-                  : "text-slate-700 hover:bg-[#EAF3FA] hover:text-[#286497]"
+                  ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white font-semibold shadow-sm"
+                  : "text-[#164236] hover:bg-[#E7F6EF]/75 hover:text-[#0D3328]"
                   }`}
               >
                 <div>
                   <div>{item.label}</div>
                   {item.description && (
-                    <span className={`text-xs block font-normal ${isActive ? "text-blue-100/90" : "text-slate-500"}`}>
+                    <span className={`text-xs block font-normal ${isActive ? "text-emerald-50/90" : "text-[#2E5D4F]"}`}>
                       {item.description}
                     </span>
                   )}
                 </div>
                 <ArrowRight
-                  className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isActive ? "text-white" : "text-slate-400 group-hover:text-[#286497]"
+                  className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isActive ? "text-white" : "text-[#3B7362] group-hover:text-[#0D3328]"
                     }`}
                 />
               </Link>
@@ -124,7 +124,7 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
         </nav>
 
         {/* Action Button & Contact Info */}
-        <div className="p-6 border-t border-[#D6E5F2] bg-[#EFF6FB] space-y-3">
+        <div className="p-6 border-t border-[#59AA85]/30 bg-[#CBE5DA]/85 space-y-3">
           <Button
             href={primaryAction.href}
             variant="primary"
@@ -138,34 +138,34 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
           <a
             href={siteConfig.brochure.url}
             download={siteConfig.brochure.filename}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-[#C6DDF0] text-xs font-semibold text-[#286497] hover:bg-[#EAF3FA] transition-colors shadow-xs"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#E6F5EE]/85 border border-[#59AA85]/45 text-xs font-semibold text-[#14533E] hover:bg-[#E6F5EE] transition-colors shadow-xs"
           >
-            <Download className="w-4 h-4 text-[#1E7E72]" />
+            <Download className="w-4 h-4 text-[#1B6B4F]" />
             <span>Download Company Brochure (PDF)</span>
           </a>
 
-          <div className="pt-2 text-xs text-slate-600 space-y-2">
+          <div className="pt-2 text-xs text-[#244F42] space-y-2">
             <a
               href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
               className="flex items-center gap-2 hover:text-[#286497]"
             >
-              <Phone className="w-3.5 h-3.5 text-[#1E7E72]" />
+              <Phone className="w-3.5 h-3.5 text-[#1B6B4F]" />
               <span>{siteConfig.contact.indiaPrimary.display}</span>
             </a>
             <a
               href={`mailto:${siteConfig.contact.email}`}
               className="flex items-center gap-2 hover:text-[#286497]"
             >
-              <Mail className="w-3.5 h-3.5 text-[#1E7E72]" />
+              <Mail className="w-3.5 h-3.5 text-[#1B6B4F]" />
               <span>{siteConfig.contact.email}</span>
             </a>
             <a
               href={siteConfig.contact.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-2 pt-1 text-[11px] text-slate-500 hover:text-[#286497] transition-colors"
+              className="flex items-start gap-2 pt-1 text-[11px] text-[#2B594B] hover:text-[#286497] transition-colors"
             >
-              <MapPin className="w-3.5 h-3.5 text-[#1E7E72] shrink-0 mt-0.5" />
+              <MapPin className="w-3.5 h-3.5 text-[#1B6B4F] shrink-0 mt-0.5" />
               <span>{siteConfig.contact.address.city}, {siteConfig.contact.address.state} (Open in Maps)</span>
             </a>
           </div>

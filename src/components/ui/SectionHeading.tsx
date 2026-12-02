@@ -28,9 +28,8 @@ export function SectionHeading({
 
   return (
     <div
-      className={`flex flex-col ${
-        isCenter ? "items-center text-center mx-auto max-w-3xl" : "items-start text-left"
-      } ${className}`}
+      className={`flex flex-col ${isCenter ? "items-center text-center mx-auto max-w-3xl" : "items-start text-left"
+        } ${className}`}
     >
       {badge && (
         <div data-reveal="fade-up" data-reveal-delay="0" className="mb-3.5">
@@ -43,7 +42,7 @@ export function SectionHeading({
           <h2
             data-reveal="fade-up"
             data-reveal-delay="70"
-            className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F2740] leading-[1.2] ${titleClassName}`}
+            className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0D3328] leading-[1.2] ${titleClassName}`}
           >
             {title}
           </h2>
@@ -52,7 +51,7 @@ export function SectionHeading({
             <p
               data-reveal="fade-up"
               data-reveal-delay="140"
-              className={`mt-3.5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl ${
+              className={`mt-3.5 text-base sm:text-lg text-[#2A5749] leading-relaxed max-w-2xl ${
                 isCenter ? "mx-auto" : ""
               } ${descriptionClassName}`}
             >
