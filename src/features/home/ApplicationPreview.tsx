@@ -8,7 +8,7 @@ import { applications } from "@/content/applications";
 
 export function ApplicationPreview() {
   return (
-    <section className="py-20 lg:py-28 bg-[#286497] border-b border-white/15">
+    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#D6E6F2]">
       <Container>
         <SectionHeading
           badge="Architectural Portfolio"
@@ -30,17 +30,17 @@ export function ApplicationPreview() {
         />
 
         {/* 7 Application Cards Grid */}
-        <div data-reveal-group data-reveal-stagger="90" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {applications.map((item, index) => {
+        <div data-reveal-group data-reveal-stagger="40" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {applications.map((item) => {
             return (
               <Link
                 key={item.id}
                 href={`/applications#${item.slug}`}
                 data-reveal="card"
-                className="group flex flex-col rounded-2xl overflow-hidden bg-[#1d4d75] border border-white/20 shadow-sm hover:shadow-xl hover:border-white/40 transition-luxury md:last:col-span-2 md:last:max-w-md md:last:mx-auto md:last:w-full lg:last:max-w-none lg:last:col-span-1 lg:last:col-start-2"
+                className="group flex flex-col rounded-2xl overflow-hidden light-card-highlight hover:shadow-xl transition-luxury md:last:col-span-2 md:last:max-w-md md:last:mx-auto md:last:w-full lg:last:max-w-none lg:last:col-span-1 lg:last:col-start-2"
               >
                 {/* Image Container with Subtle Zoom */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -48,10 +48,10 @@ export function ApplicationPreview() {
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
 
-                  {/* Corner tag */}
-                  <div className="absolute top-3 right-3 bg-white/20 backdrop-blur-xs text-white p-2 rounded-full shadow-xs group-hover:bg-white group-hover:text-[#286497] transition-colors">
+                  {/* Corner crystal tag */}
+                  <div className="absolute top-3 right-3 bg-white/85 backdrop-blur-xs text-[#286497] p-2 rounded-full shadow-xs border border-white group-hover:bg-[#286497] group-hover:text-white transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -59,15 +59,15 @@ export function ApplicationPreview() {
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-[#66BEAE] group-hover:text-white transition-colors">
+                    <h3 className="text-xl font-bold text-[#0F2740] group-hover:text-[#286497] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-blue-100/90 leading-relaxed">
+                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
                       {item.shortDescription}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-semibold text-white">
+                  <div className="mt-6 pt-4 border-t border-[#E1EEF7] flex items-center justify-between text-xs font-semibold text-[#286497]">
                     <span>Explore Use Cases</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </div>

@@ -19,48 +19,48 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#183e60] border-t border-white/15 text-slate-200 transition-colors">
+    <footer className="bg-gradient-to-b from-[#FAFDFF] via-[#F2F8FC] to-[#E9F3FA] border-t border-[#D4E4F2] text-slate-700 transition-colors">
       {/* Top Value Banner */}
-      <div className="border-b border-white/10 bg-[#1d4d75]">
+      <div className="border-b border-[#D6E6F2] bg-white/80">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-white">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] flex items-center justify-center shrink-0 text-[#286497] shadow-2xs">
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#66BEAE] text-sm">
+                <h4 className="font-semibold text-[#0F2740] text-sm">
                   35+ Years Industry Heritage
                 </h4>
-                <p className="text-xs text-blue-100/80 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Over 35 years international expertise in glass technology
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#66BEAE]/20 flex items-center justify-center shrink-0 text-[#66BEAE]">
+              <div className="w-12 h-12 rounded-xl bg-[#E7F7F4] border border-[#B5E5DC] flex items-center justify-center shrink-0 text-[#1A786B] shadow-2xs">
                 <Shield className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#66BEAE] text-sm">
+                <h4 className="font-semibold text-[#0F2740] text-sm">
                   Up to 5-Year Warranty
                 </h4>
-                <p className="text-xs text-blue-100/80 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   3 years replacement warranty plus 2 years extended warranty
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-white">
-                <MapPin className="w-6 h-6 text-[#66BEAE]" />
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] flex items-center justify-center shrink-0 text-[#1E7E72] shadow-2xs">
+                <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#66BEAE] text-sm">
+                <h4 className="font-semibold text-[#0F2740] text-sm">
                   All-India Installation Available
                 </h4>
-                <p className="text-xs text-blue-100/80 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Complete installation, site planning & dedicated after-sales support
                 </p>
               </div>
@@ -87,9 +87,9 @@ export function Footer() {
                 </div>
               </Link>
 
-              <p className="text-sm text-blue-100/90 leading-relaxed max-w-md pt-2">
+              <p className="text-sm text-slate-600 leading-relaxed max-w-md pt-2">
                 SG Smart Glass is the switchable privacy glass brand powered by{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-[#0F2740]">
                   {siteConfig.legalCompanyName}
                 </span>
                 . We provide custom PDLC smart film preparation, site coordination,
@@ -101,16 +101,16 @@ export function Footer() {
                 <a
                   href={siteConfig.brochure.url}
                   download={siteConfig.brochure.filename}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold text-white hover:bg-white hover:text-[#286497] shadow-xs transition-all group"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#C6DDF0] text-xs font-semibold text-[#286497] hover:bg-[#286497] hover:text-white shadow-xs transition-all group"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#66BEAE] group-hover:text-[#286497] group-hover:translate-y-0.5 transition-transform" />
+                  <Download className="w-3.5 h-3.5 text-[#1E7E72] group-hover:text-white group-hover:translate-y-0.5 transition-transform" />
                   <span>Download Company Brochure (PDF)</span>
                 </a>
               </div>
 
               {/* Social Media Links */}
               <div className="pt-2">
-                <span className="text-xs font-semibold text-blue-200 uppercase tracking-wider block mb-3">
+                <span className="text-xs font-semibold text-[#286497] uppercase tracking-wider block mb-3">
                   Connect With Us
                 </span>
                 <div className="flex items-center gap-3">
@@ -119,7 +119,7 @@ export function Footer() {
                     href={siteConfig.social.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:text-[#286497] hover:bg-white transition-all shadow-xs"
+                    className="w-9 h-9 rounded-lg bg-white border border-[#D3E4F0] flex items-center justify-center text-[#286497] hover:text-white hover:bg-[#286497] hover:border-[#286497] transition-all shadow-xs"
                     aria-label="SG Smart Glass on Facebook"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -132,7 +132,7 @@ export function Footer() {
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:text-[#286497] hover:bg-white transition-all shadow-xs"
+                    className="w-9 h-9 rounded-lg bg-white border border-[#D3E4F0] flex items-center justify-center text-[#286497] hover:text-white hover:bg-[#286497] hover:border-[#286497] transition-all shadow-xs"
                     aria-label="SG Smart Glass on Instagram"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@ export function Footer() {
                     href={siteConfig.social.youtube}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:text-[#286497] hover:bg-white transition-all shadow-xs"
+                    className="w-9 h-9 rounded-lg bg-white border border-[#D3E4F0] flex items-center justify-center text-[#286497] hover:text-white hover:bg-[#286497] hover:border-[#286497] transition-all shadow-xs"
                     aria-label="SG Smart Glass on YouTube"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -158,7 +158,7 @@ export function Footer() {
                     href={siteConfig.contact.whatsapp.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:text-[#25D366] hover:bg-white transition-all shadow-xs"
+                    className="w-9 h-9 rounded-lg bg-white border border-[#D3E4F0] flex items-center justify-center text-[#1B9E4B] hover:text-white hover:bg-[#25D366] hover:border-[#25D366] transition-all shadow-xs"
                     aria-label="Chat with SG Smart Glass on WhatsApp"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -171,7 +171,7 @@ export function Footer() {
 
             {/* Col 3: Products */}
             <div>
-              <h4 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-4">
+              <h4 className="text-xs font-bold text-[#286497] uppercase tracking-wider mb-4">
                 Smart Film & Profiles
               </h4>
               <ul className="space-y-2.5 text-sm">
@@ -179,7 +179,7 @@ export function Footer() {
                   <li key={item.id}>
                     <Link
                       href={`/products/${item.slug}`}
-                      className="text-blue-100/80 hover:text-white transition-colors"
+                      className="text-slate-600 hover:text-[#286497] transition-colors"
                     >
                       {item.name}
                     </Link>
@@ -189,7 +189,7 @@ export function Footer() {
                   <li key={item.id}>
                     <Link
                       href={`/products/${item.slug}`}
-                      className="text-blue-100/80 hover:text-white transition-colors"
+                      className="text-slate-600 hover:text-[#286497] transition-colors"
                     >
                       {item.name}
                     </Link>
@@ -200,7 +200,7 @@ export function Footer() {
 
             {/* Col 4: Applications */}
             <div>
-              <h4 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-4">
+              <h4 className="text-xs font-bold text-[#286497] uppercase tracking-wider mb-4">
                 Applications
               </h4>
               <ul className="space-y-2.5 text-sm">
@@ -208,7 +208,7 @@ export function Footer() {
                   <li key={item.id}>
                     <Link
                       href={`/applications#${item.slug}`}
-                      className="text-blue-100/80 hover:text-white transition-colors"
+                      className="text-slate-600 hover:text-[#286497] transition-colors"
                     >
                       {item.title}
                     </Link>
@@ -217,7 +217,7 @@ export function Footer() {
                 <li className="pt-1">
                   <Link
                     href="/applications"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#66BEAE]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#286497] hover:text-[#1D4D75]"
                   >
                     View All Applications <ArrowUpRight className="w-3 h-3" />
                   </Link>
@@ -227,21 +227,21 @@ export function Footer() {
 
             {/* Col 5: Company & Contact */}
             <div>
-              <h4 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-4">
+              <h4 className="text-xs font-bold text-[#286497] uppercase tracking-wider mb-4">
                 Contact & Head Office
               </h4>
-              <div className="space-y-3 text-sm text-blue-100/90">
+              <div className="space-y-3 text-sm text-slate-600">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#1E7E72] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs leading-relaxed block text-blue-100/90">
+                    <span className="text-xs leading-relaxed block text-slate-600">
                       {siteConfig.contact.address.full}
                     </span>
                     <a
                       href={siteConfig.contact.address.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66BEAE] hover:underline mt-1"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#286497] hover:underline mt-1"
                     >
                       <span>Find on Google Maps</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -250,20 +250,20 @@ export function Footer() {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#66BEAE] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#1E7E72] shrink-0" />
                   <a
                     href={`tel:${siteConfig.contact.indiaPrimary.tel}`}
-                    className="text-xs hover:text-white"
+                    className="text-xs font-medium text-slate-700 hover:text-[#286497]"
                   >
                     {siteConfig.contact.indiaPrimary.display}
                   </a>
                 </div>
 
-                <div className="text-[11px] text-blue-200/70 pl-6 space-y-1">
+                <div className="text-[11px] text-slate-500 pl-6 space-y-1">
                   {siteConfig.contact.additionalIndia.map((item, idx) => (
                     <div key={idx}>
                       Alt:{" "}
-                      <a href={`tel:${item.tel}`} className="hover:text-white">
+                      <a href={`tel:${item.tel}`} className="hover:text-[#286497]">
                         {item.display}
                       </a>
                     </div>
@@ -272,7 +272,7 @@ export function Footer() {
                     UAE:{" "}
                     <a
                       href={`tel:${siteConfig.contact.uae.tel}`}
-                      className="hover:text-white"
+                      className="hover:text-[#286497]"
                     >
                       {siteConfig.contact.uae.display}
                     </a>
@@ -280,10 +280,10 @@ export function Footer() {
                 </div>
 
                 <div className="flex items-center gap-2.5 pt-1">
-                  <Mail className="w-4 h-4 text-[#66BEAE] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#1E7E72] shrink-0" />
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="text-xs hover:text-white"
+                    className="text-xs font-medium text-slate-700 hover:text-[#286497]"
                   >
                     {siteConfig.contact.email}
                   </a>
@@ -293,26 +293,26 @@ export function Footer() {
           </div>
 
           {/* Bottom Bar: Copyright and Legal */}
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/70">
+          <div className="mt-12 pt-6 border-t border-[#D2E3F0] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>
               &copy; {currentYear} {siteConfig.legalCompanyName}. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-              <Link href="/about" className="hover:text-white">
+              <Link href="/about" className="hover:text-[#286497]">
                 About Us
               </Link>
-              <Link href="/contact" className="hover:text-white">
+              <Link href="/contact" className="hover:text-[#286497]">
                 Get a Quote
               </Link>
               <a
                 href={siteConfig.brochure.url}
                 download={siteConfig.brochure.filename}
-                className="hover:text-white flex items-center gap-1.5 font-semibold text-white"
+                className="hover:text-[#286497] flex items-center gap-1.5 font-semibold text-[#286497]"
               >
-                <Download className="w-3.5 h-3.5 text-[#66BEAE]" />
+                <Download className="w-3.5 h-3.5 text-[#1E7E72]" />
                 Brochure
               </a>
-              <span className="text-blue-300/60">
+              <span className="text-slate-400">
                 Official Brand: SG Smart Glass
               </span>
             </div>

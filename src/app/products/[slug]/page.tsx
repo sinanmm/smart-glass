@@ -88,29 +88,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       />
 
       {/* Breadcrumb / Back Navigation */}
-      <div className="bg-[#1d4d75] border-b border-white/15 py-4">
+      <div className="crystal-section-ice border-b border-[#D6E6F2] py-4">
         <Container>
-          <div className="flex items-center gap-2 text-xs text-blue-200/80">
-            <Link href="/" className="hover:text-white">
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <Link href="/" className="hover:text-[#286497]">
               Home
             </Link>
             <span>/</span>
-            <Link href="/products" className="hover:text-white">
+            <Link href="/products" className="hover:text-[#286497]">
               Products
             </Link>
             <span>/</span>
-            <span className="text-white font-medium">{product.name}</span>
+            <span className="text-[#0F2740] font-semibold">{product.name}</span>
           </div>
         </Container>
       </div>
 
       {/* Product Main Showcase */}
-      <section className="py-12 lg:py-20 bg-[#286497]">
+      <section className="py-12 lg:py-20 crystal-section-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Product Media */}
             <div data-reveal="card" className="lg:col-span-7 space-y-4">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-900 border border-white/20 shadow-lg">
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-100 border border-[#D4E4F2] shadow-lg">
                 <Image
                   src={product.image}
                   alt={product.name}
@@ -129,8 +129,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               {/* Verified Preparation Note */}
-              <div className="p-4 rounded-xl bg-[#1d4d75] border border-white/20 text-xs text-blue-100/90 flex items-start gap-3">
-                <Sparkles className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[#EFF6FB] border border-[#CFE2F0] text-xs text-slate-700 flex items-start gap-3">
+                <Sparkles className="w-4 h-4 text-[#1E7E72] shrink-0 mt-0.5" />
                 <p>
                   Every panel is custom prepared, precision-cut, and tested at our specialized
                   preparation and quality facility according to confirmed architectural
@@ -140,22 +140,22 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Right: Product Details & CTAs */}
-            <div data-reveal="fade-up" data-reveal-delay="70" className="lg:col-span-5 flex flex-col items-start">
+            <div data-reveal="fade-up" data-reveal-delay="50" className="lg:col-span-5 flex flex-col items-start">
               <div className="mb-2">
                 <Badge variant="blue" size="sm">
                   {product.categoryLabel}
                 </Badge>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F2740] tracking-tight leading-tight">
                 {product.name}
               </h1>
 
-              <p className="mt-2 text-sm font-semibold text-[#66BEAE]">
+              <p className="mt-2 text-sm font-semibold text-[#1A786B]">
                 {product.tagline}
               </p>
 
-              <p className="mt-5 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              <p className="mt-5 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {product.fullDescription}
               </p>
 
@@ -184,14 +184,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               {/* Features List */}
-              <div className="mt-10 w-full pt-8 border-t border-white/15">
-                <h3 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-4">
+              <div className="mt-10 w-full pt-8 border-t border-[#E1EEF7]">
+                <h3 className="text-xs font-bold text-[#286497] uppercase tracking-wider mb-4">
                   Key Product Capabilities
                 </h3>
-                <ul className="space-y-2.5 text-xs text-blue-100/90">
+                <ul className="space-y-2.5 text-xs text-slate-700">
                   {product.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#66BEAE] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#1E7E72] shrink-0 mt-0.5" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -199,8 +199,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
 
               {/* Suitable Applications */}
-              <div className="mt-8 w-full pt-6 border-t border-white/15">
-                <h3 className="text-xs font-bold text-[#66BEAE] uppercase tracking-wider mb-3">
+              <div className="mt-8 w-full pt-6 border-t border-[#E1EEF7]">
+                <h3 className="text-xs font-bold text-[#286497] uppercase tracking-wider mb-3">
                   Recommended Architectural Applications
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -217,28 +217,28 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </section>
 
       {/* Approved Technical Specifications Table */}
-      <section className="py-16 bg-[#286497] border-y border-white/15">
+      <section className="py-16 crystal-section-ice border-y border-[#D6E6F2]">
         <Container>
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-3 mb-6">
-              <FileText className="w-5 h-5 text-white" />
-              <h2 className="text-xl sm:text-2xl font-bold text-[#66BEAE]">
+              <FileText className="w-5 h-5 text-[#286497]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F2740]">
                 Approved Technical Specifications
               </h2>
             </div>
 
-            <div className="rounded-2xl overflow-hidden bg-[#1d4d75] border border-white/20 shadow-xs">
+            <div className="rounded-2xl overflow-hidden bg-white border border-[#D4E4F2] shadow-sm">
               <table className="w-full text-left text-sm">
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-[#E6F0F7]">
                   {product.approvedSpecs.map((spec, idx) => (
                     <tr
                       key={idx}
-                      className={idx % 2 === 0 ? "bg-[#1d4d75]" : "bg-[#173e5f]"}
+                      className={idx % 2 === 0 ? "bg-white" : "bg-[#F6FAFD]"}
                     >
-                      <td className="py-3.5 px-6 font-semibold text-white w-1/3">
+                      <td className="py-3.5 px-6 font-semibold text-[#0F2740] w-1/3">
                         {spec.label}
                       </td>
-                      <td className="py-3.5 px-6 text-blue-100/90">{spec.value}</td>
+                      <td className="py-3.5 px-6 text-slate-600">{spec.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -249,8 +249,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {product.featuresAndAdvantages && (
               <div className="mt-12">
                 <div className="flex items-center gap-3 mb-6">
-                  <FileText className="w-5 h-5 text-white" />
-                  <h3 className="text-lg sm:text-xl font-bold text-[#66BEAE]">
+                  <FileText className="w-5 h-5 text-[#286497]" />
+                  <h3 className="text-lg sm:text-xl font-bold text-[#0F2740]">
                     Engineering Features & Advantages (Technical Data)
                   </h3>
                 </div>
@@ -258,8 +258,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   {/* Left: Architectural Assembly Cross Section Diagram */}
                   {product.diagramImage && (
-                    <div className="lg:col-span-4 rounded-2xl overflow-hidden bg-[#1d4d75] border border-white/20 p-4 shadow-xs flex flex-col items-center">
-                      <span className="text-[11px] font-bold text-white uppercase tracking-wider mb-2">
+                    <div className="lg:col-span-4 rounded-2xl overflow-hidden bg-white border border-[#D4E4F2] p-4 shadow-sm flex flex-col items-center">
+                      <span className="text-[11px] font-bold text-[#286497] uppercase tracking-wider mb-2">
                         Cross-Section Profile Diagram
                       </span>
                       <div className="relative w-full aspect-[9/16] max-h-[460px]">
@@ -271,7 +271,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                           sizes="(max-width: 1024px) 100vw, 300px"
                         />
                       </div>
-                      <span className="text-[10px] text-blue-200/80 mt-2 text-center">
+                      <span className="text-[10px] text-slate-500 mt-2 text-center">
                         U-PRO Top Track & TWIN PRO Bottom Track with EPDM Gaskets
                       </span>
                     </div>
@@ -279,9 +279,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
                   {/* Right: Technical Features & Advantages Table */}
                   <div className={product.diagramImage ? "lg:col-span-8" : "lg:col-span-12"}>
-                    <div className="rounded-2xl overflow-hidden bg-[#1d4d75] border border-white/20 shadow-xs">
+                    <div className="rounded-2xl overflow-hidden bg-white border border-[#D4E4F2] shadow-sm">
                       <table className="w-full text-left text-xs sm:text-sm">
-                        <thead className="bg-white text-[#286497]">
+                        <thead className="bg-[#286497] text-white">
                           <tr>
                             <th className="py-3 px-5 font-bold tracking-wider uppercase text-xs w-2/5">
                               Features
@@ -291,16 +291,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/10">
+                        <tbody className="divide-y divide-[#E6F0F7]">
                           {product.featuresAndAdvantages.map((row, idx) => (
                             <tr
                               key={idx}
-                              className={idx % 2 === 0 ? "bg-[#1d4d75]" : "bg-[#173e5f]"}
+                              className={idx % 2 === 0 ? "bg-white" : "bg-[#F6FAFD]"}
                             >
-                              <td className="py-3.5 px-5 font-bold text-[#66BEAE] align-top">
+                              <td className="py-3.5 px-5 font-bold text-[#286497] align-top">
                                 {row.feature}
                               </td>
-                              <td className="py-3.5 px-5 text-blue-100/90 leading-relaxed align-top">
+                              <td className="py-3.5 px-5 text-slate-600 leading-relaxed align-top">
                                 {row.advantage}
                               </td>
                             </tr>
@@ -314,7 +314,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             )}
 
             {product.clearViewNote && (
-              <p className="mt-4 text-xs text-blue-200/80 italic">
+              <p className="mt-4 text-xs text-slate-500 italic">
                 * {product.clearViewNote}
               </p>
             )}
@@ -323,29 +323,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </section>
 
       {/* Related Products */}
-      <section className="py-16 bg-[#286497]">
+      <section className="py-16 crystal-section-white">
         <Container>
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#66BEAE]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F2740]">
               Related Solutions
             </h2>
             <Link
               href="/products"
-              className="text-xs font-semibold text-white hover:text-[#66BEAE] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#286497] hover:underline flex items-center gap-1"
             >
               Back to All Products <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div data-reveal-group data-reveal-stagger="90" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-reveal-group data-reveal-stagger="45" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {related.map((rel) => (
               <Link
                 key={rel.id}
                 href={`/products/${rel.slug}`}
                 data-reveal="card"
-                className="group p-5 rounded-2xl bg-[#1d4d75] border border-white/20 hover:border-white/40 hover:shadow-lg transition-luxury"
+                className="group p-5 rounded-2xl light-card-highlight hover:border-[#66BEAE] hover:shadow-lg transition-luxury"
               >
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 mb-4">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 mb-4">
                   <Image
                     src={rel.image}
                     alt={rel.name}
@@ -354,13 +354,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     sizes="350px"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-blue-200 uppercase tracking-wider block mb-1">
+                <span className="text-[11px] font-bold text-[#286497] uppercase tracking-wider block mb-1">
                   {rel.categoryLabel}
                 </span>
-                <h3 className="text-base font-bold text-[#66BEAE] group-hover:text-white transition-colors">
+                <h3 className="text-base font-bold text-[#0F2740] group-hover:text-[#286497] transition-colors">
                   {rel.name}
                 </h3>
-                <p className="mt-1 text-xs text-blue-100/90 line-clamp-2">
+                <p className="mt-1 text-xs text-slate-600 line-clamp-2">
                   {rel.description}
                 </p>
               </Link>

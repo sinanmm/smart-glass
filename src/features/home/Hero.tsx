@@ -9,20 +9,23 @@ const HERO_VIDEOS = ["/hero1.mp4", "/hero2.mp4", "/hero3.mp4"];
 
 export function Hero() {
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [warmNext, setWarmNext] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const handleVideoEnded = useCallback((endedIdx: number) => {
     setCurrentIdx((prevIdx) => {
-      // Only advance if the ended event corresponds to the currently active video
       if (endedIdx !== prevIdx) return prevIdx;
 
       const nextIdx = (prevIdx + 1) % HERO_VIDEOS.length;
+      const curVid = videoRefs.current[prevIdx];
+      if (curVid) curVid.pause();
+
       const nextVid = videoRefs.current[nextIdx];
       if (nextVid) {
         nextVid.defaultMuted = true;
         nextVid.muted = true;
         nextVid.currentTime = 0;
-        nextVid.play().catch(() => { });
+        nextVid.play().catch(() => {});
       }
       return nextIdx;
     });
@@ -30,28 +33,29 @@ export function Hero() {
 
   const handleTimeUpdate = useCallback(
     (e: React.SyntheticEvent<HTMLVideoElement>, idx: number) => {
-      if (idx === currentIdx) {
-        const vid = e.currentTarget;
-        if (vid.duration && (vid.currentTime >= vid.duration - 0.15 || vid.ended)) {
-          handleVideoEnded(idx);
-        }
+      if (idx !== currentIdx) return;
+      const vid = e.currentTarget;
+      if (!warmNext && vid.currentTime > 1.0) {
+        setWarmNext(true);
+      }
+      if (vid.duration && (vid.currentTime >= vid.duration - 0.15 || vid.ended)) {
+        handleVideoEnded(idx);
       }
     },
-    [currentIdx, handleVideoEnded]
+    [currentIdx, warmNext, handleVideoEnded]
   );
 
-  // Ensure initial play and muted state on mount
+  // Ensure initial play and muted state on mount; warm subsequent clips only after first frame starts
   useEffect(() => {
-    videoRefs.current.forEach((vid, i) => {
-      if (vid) {
-        vid.defaultMuted = true;
-        vid.muted = true;
-        if (i === 0) {
-          vid.currentTime = 0;
-          vid.play().catch(() => { });
-        }
-      }
-    });
+    const firstVid = videoRefs.current[0];
+    if (firstVid) {
+      firstVid.defaultMuted = true;
+      firstVid.muted = true;
+      firstVid.currentTime = 0;
+      firstVid.play().catch(() => {});
+    }
+    const timer = setTimeout(() => setWarmNext(true), 2200);
+    return () => clearTimeout(timer);
   }, []);
 
   // Resume playback if tab becomes visible
@@ -68,34 +72,44 @@ export function Hero() {
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, [currentIdx]);
 
+  const nextToWarm = (currentIdx + 1) % HERO_VIDEOS.length;
+
   return (
-    <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center bg-[#07131F] text-white">
-      {/* Background Video Layer with Smooth Crossfade */}
+    <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center bg-[#0c1e30] text-white">
+      {/* Background Video Layer with Smooth Crossfade & Progressive Preloading */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
-        {HERO_VIDEOS.map((src, idx) => (
-          <video
-            key={src}
-            ref={(el) => {
-              videoRefs.current[idx] = el;
-            }}
-            muted
-            playsInline
-            preload="auto"
-            onEnded={() => handleVideoEnded(idx)}
-            onTimeUpdate={(e) => handleTimeUpdate(e, idx)}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-in-out ${
-              currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"
-            }`}
-          >
-            <source src={src} type="video/mp4" />
-          </video>
-        ))}
+        {HERO_VIDEOS.map((src, idx) => {
+          const shouldPreload =
+            idx === 0 || idx === currentIdx ? "auto" : warmNext && idx === nextToWarm ? "metadata" : "none";
 
-        {/* Lighter, softer directional scrim so the video remains bright and clearly visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent pointer-events-none z-2" />
+          return (
+            <video
+              key={src}
+              ref={(el) => {
+                videoRefs.current[idx] = el;
+              }}
+              src={src}
+              poster={idx === 0 ? "/images/hero/hero-smart-glass-clear.jpg" : undefined}
+              muted
+              playsInline
+              preload={shouldPreload}
+              onCanPlay={() => {
+                if (idx === 0 && !warmNext) setWarmNext(true);
+              }}
+              onEnded={() => handleVideoEnded(idx)}
+              onTimeUpdate={(e) => handleTimeUpdate(e, idx)}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
+                currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"
+              }`}
+            />
+          );
+        })}
 
-        {/* Subtle vertical vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/40 pointer-events-none z-2" />
+        {/* Directional frosted scrim keeping video luminous while ensuring sharp readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#08192a]/72 via-[#0d253d]/35 to-transparent pointer-events-none z-2" />
+
+        {/* Subtle vertical crystal edge */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#08192a]/30 via-transparent to-[#08192a]/35 pointer-events-none z-2" />
       </div>
 
       {/* Main Content Container - Compact & Tight Vertical Rhythm */}

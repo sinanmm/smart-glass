@@ -31,33 +31,33 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? "py-1.5 sm:py-2 bg-[#286497]/95 backdrop-blur-md border-b border-white/15 shadow-md"
-            : "py-2 sm:py-2.5 lg:py-3 bg-[#286497]/90 backdrop-blur-md border-b border-white/10 shadow-sm"
+            ? "py-1.5 sm:py-2 bg-white/95 backdrop-blur-lg border-b border-[#D2E3F0] shadow-[0_6px_24px_-6px_rgba(40,100,151,0.12)]"
+            : "py-2 sm:py-2.5 lg:py-3 bg-white/85 backdrop-blur-lg border-b border-[#DCEBF5] shadow-[0_2px_16px_-4px_rgba(40,100,151,0.08)]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between min-h-[48px] sm:min-h-[58px] lg:min-h-[64px]">
-            {/* Logo: Brand emblem + typography for high visibility */}
+            {/* Logo: Brand emblem + typography crisp against luminous frosted white crystal */}
             <Link
               href="/"
-              className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md shrink-0 min-w-0"
+              className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286497] rounded-md shrink-0 min-w-0"
               aria-label="SG Smart Glass Home"
             >
-              <div className="relative w-[36px] sm:w-[48px] lg:w-[58px] h-[30px] sm:h-[40px] lg:h-[48px] transition-transform duration-200 group-hover:scale-[1.03] shrink-0">
+              <div className="relative w-[38px] sm:w-[48px] lg:w-[58px] h-[32px] sm:h-[40px] lg:h-[48px] transition-transform duration-200 group-hover:scale-[1.03] shrink-0">
                 <Image
                   src={siteConfig.logo.primary}
                   alt={siteConfig.logo.alt}
                   fill
                   priority
-                  className="object-contain object-left"
-                  sizes="(max-width: 640px) 36px, (max-width: 1024px) 48px, 58px"
+                  className="object-contain object-left drop-shadow-[0_1px_2px_rgba(40,100,151,0.15)]"
+                  sizes="(max-width: 640px) 38px, (max-width: 1024px) 48px, 58px"
                 />
               </div>
               <div className="flex flex-col justify-center min-w-0">
-                <span className="text-[14px] sm:text-base lg:text-xl font-bold sm:font-extrabold tracking-tight text-[#66BEAE] group-hover:text-white transition-colors leading-none whitespace-nowrap">
+                <span className="text-[14px] sm:text-base lg:text-xl font-bold sm:font-extrabold tracking-tight text-[#0F2740] group-hover:text-[#286497] transition-colors leading-none whitespace-nowrap">
                   SG Smart Glass
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold text-blue-200 tracking-wider uppercase mt-1 hidden sm:block">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#1E7E72] tracking-wider uppercase mt-1 hidden sm:block">
                   Smart Privacy
                 </span>
               </div>
@@ -65,7 +65,7 @@ export function Navbar() {
 
             {/* Desktop Navigation Links */}
             <nav
-              className="hidden lg:flex items-center gap-1 xl:gap-2 px-3 py-1.5 rounded-full bg-[#1d4d75]/90 border border-white/20 shadow-inner"
+              className="hidden lg:flex items-center gap-1 xl:gap-1.5 px-2.5 py-1.5 rounded-full bg-[#F1F7FB]/90 border border-[#D4E5F2] shadow-[inset_0_1px_0_#ffffff]"
               aria-label="Main Navigation"
             >
               {navItems.map((item) => {
@@ -79,8 +79,8 @@ export function Navbar() {
                     href={item.href}
                     className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                       isActive
-                        ? "text-[#286497] font-bold bg-white shadow-sm"
-                        : "text-white/90 hover:text-[#66BEAE] hover:bg-white/10"
+                        ? "text-white font-semibold bg-[#286497] shadow-sm"
+                        : "text-slate-600 hover:text-[#286497] hover:bg-white/90"
                     }`}
                   >
                     {item.label}
@@ -105,7 +105,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="lg:hidden p-1.5 sm:p-2 rounded-lg text-white hover:text-[#66BEAE] hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors shrink-0 flex items-center justify-center"
+                className="lg:hidden p-1.5 sm:p-2 rounded-lg text-[#1D4D75] hover:text-[#286497] hover:bg-[#EAF3FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#286497] transition-colors shrink-0 flex items-center justify-center"
                 aria-label="Open navigation menu"
                 aria-expanded={isMobileMenuOpen}
               >

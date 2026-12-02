@@ -20,11 +20,11 @@
 }
 
 :root {
-  --background: #286497;
-  --foreground: #FFFFFF;
+  --background: #F6FAFD;
+  --foreground: #0F2740;
   --brand-blue: #286497;
   --glass-teal: #66BEAE;
-  --cool-bg: #1d4d75;
+  --cool-bg: #EEF6FB;
 }
 
 html {
@@ -34,8 +34,12 @@ html {
 }
 
 body {
-  background-color: #286497;
-  color: #FFFFFF;
+  background-color: #F6FAFD;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(102, 190, 174, 0.09) 0px, transparent 50%),
+    radial-gradient(at 100% 8%, rgba(40, 100, 151, 0.07) 0px, transparent 48%),
+    linear-gradient(180deg, #FBFEFF 0%, #F1F8FC 100%);
+  color: #162B3D;
   font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   max-width: 100vw;
@@ -48,44 +52,72 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Glassmorphism restrained styles */
+/* Luminous Light Crystal / Frosted Glass Surfaces */
+.crystal-section-white {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 252, 255, 0.92) 100%);
+}
+
+.crystal-section-ice {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(102, 190, 174, 0.08), transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(40, 100, 151, 0.07), transparent 45%),
+    linear-gradient(180deg, #EEF6FB 0%, #F6FAFD 50%, #EDF5FA 100%);
+}
+
+.crystal-hero-light {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(102, 190, 174, 0.14), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(40, 100, 151, 0.09), transparent 50%),
+    linear-gradient(135deg, #FFFFFF 0%, #F2F8FC 55%, #E8F4F8 100%);
+}
+
 .glass-panel {
-  background: rgba(29, 77, 117, 0.90);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.25);
-  color: #ffffff;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(242, 248, 253, 0.85));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 30px -6px rgba(40, 100, 151, 0.10),
+    0 2px 8px -2px rgba(15, 39, 64, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  color: #162B3D;
 }
 
 .glass-panel-subtle {
-  background: rgba(29, 77, 117, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(203, 224, 240, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #162B3D;
 }
 
-/* Highlighted Cards on Brand Blue Theme */
+/* Highlighted Crystal Cards on Light Architectural Theme */
 .light-card-highlight {
-  background-color: #1d4d75;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 6px 22px -3px rgba(0, 0, 0, 0.22);
-  color: #ffffff;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 249, 254, 0.92) 100%);
+  border: 1px solid #D3E4F0;
+  box-shadow:
+    0 6px 24px -4px rgba(40, 100, 151, 0.08),
+    0 1px 3px rgba(15, 39, 64, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  color: #162B3D;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
 }
 
 .light-card-highlight:hover {
   border-color: #66BEAE;
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.35);
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 36px -6px rgba(40, 100, 151, 0.14),
+    0 0 0 1px rgba(102, 190, 174, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .text-card-elevated {
-  background: linear-gradient(180deg, #1d4d75 0%, #173e5f 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.22);
-  color: #ffffff;
+  background: linear-gradient(175deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 250, 254, 0.92) 100%);
+  border: 1px solid #D2E3F0;
+  box-shadow:
+    0 6px 22px -4px rgba(40, 100, 151, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  color: #162B3D;
   position: relative;
   overflow: hidden;
 }
@@ -97,45 +129,46 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #FFFFFF, #66BEAE);
+  background: linear-gradient(90deg, #286497, #66BEAE);
   opacity: 0.9;
 }
 
 /* Custom smooth transitions */
 .transition-luxury {
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 /* ============================================================
    Scroll Reveal Animation & Motion System
-   Fluid, professional, GPU-accelerated scroll reveal transitions
+   Snappy, GPU-light scroll reveal transitions
    ============================================================ */
 
 /* Hide unrevealed elements only once client script is initialized */
 .js-reveal [data-reveal]:not(.is-revealed) {
   opacity: 0;
   pointer-events: none;
+  will-change: opacity, transform;
 }
 
 /* Fade up (standard text and sections) */
 .js-reveal [data-reveal="fade-up"]:not(.is-revealed),
 .js-reveal [data-reveal]:not([data-reveal="card"]):not([data-reveal="fade-in"]):not([data-reveal="slide-left"]):not([data-reveal="slide-right"]):not([data-reveal="scale"]):not(.is-revealed) {
-  transform: translateY(22px);
+  transform: translateY(14px);
 }
 
-/* Card variant (luxurious subtle lift & scale) */
+/* Card variant */
 .js-reveal [data-reveal="card"]:not(.is-revealed) {
-  transform: translateY(26px) scale(0.985);
+  transform: translateY(16px) scale(0.988);
 }
 
 /* Slide from right to left */
 .js-reveal [data-reveal="slide-left"]:not(.is-revealed) {
-  transform: translateX(28px);
+  transform: translateX(18px);
 }
 
 /* Slide from left to right */
 .js-reveal [data-reveal="slide-right"]:not(.is-revealed) {
-  transform: translateX(-28px);
+  transform: translateX(-18px);
 }
 
 /* Fade in with no translation */
@@ -145,15 +178,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Gentle scale up */
 .js-reveal [data-reveal="scale"]:not(.is-revealed) {
-  transform: scale(0.94);
+  transform: scale(0.96);
 }
 
 /* Base transition physics */
 .js-reveal [data-reveal] {
   transition-property: opacity, transform;
-  transition-duration: 0.75s;
+  transition-duration: 0.42s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 /* Active revealed state */
@@ -161,6 +193,7 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 /* Seamless hover support for cards after reveal */

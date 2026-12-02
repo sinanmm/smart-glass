@@ -56,26 +56,30 @@ export function ScrollRevealProvider() {
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    // Flag to enable CSS-based reveal styles safely once JS is ready
     document.documentElement.classList.add("js-reveal");
+
+    const applyReveal = (target: HTMLElement) => {
+      if (target.classList.contains("is-revealed")) return;
+
+      const group = target.closest<HTMLElement>("[data-reveal-group]");
+      if (group && !target.dataset.revealDelay) {
+        const siblings = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]"));
+        const index = siblings.indexOf(target);
+        if (index > 0) {
+          const stagger = parseInt(group.dataset.revealStagger || "40", 10);
+          const cappedDelay = Math.min(index * Math.min(stagger, 45), 180);
+          target.style.transitionDelay = `${cappedDelay}ms`;
+        }
+      }
+
+      target.classList.add("is-revealed");
+    };
 
     const handleIntersect: IntersectionObserverCallback = (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const target = entry.target as HTMLElement;
-
-          // If child inside a group without explicit delay, check for group stagger
-          const group = target.closest<HTMLElement>("[data-reveal-group]");
-          if (group && !target.dataset.revealDelay) {
-            const siblings = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]"));
-            const index = siblings.indexOf(target);
-            if (index > 0) {
-              const stagger = parseInt(group.dataset.revealStagger || "80", 10);
-              target.style.transitionDelay = `${index * stagger}ms`;
-            }
-          }
-
-          target.classList.add("is-revealed");
+          applyReveal(target);
           obs.unobserve(target);
         }
       });
@@ -83,45 +87,44 @@ export function ScrollRevealProvider() {
 
     observerRef.current = new IntersectionObserver(handleIntersect, {
       root: null,
-      rootMargin: "0px 0px -50px 0px",
-      threshold: 0.08,
+      rootMargin: "80px 0px 40px 0px",
+      threshold: 0.02,
     });
 
-    const observeAll = () => {
-      const elements = document.querySelectorAll<HTMLElement>(
+    const observeElements = (root: ParentNode = document) => {
+      const elements = root.querySelectorAll<HTMLElement>(
         "[data-reveal]:not(.is-revealed)"
       );
-      elements.forEach((el) => {
-        // Immediate reveal if already clearly in viewport on load
-        const rect = el.getBoundingClientRect();
-        const isInViewport =
-          rect.top < window.innerHeight - 30 && rect.bottom > 0;
+      if (elements.length === 0) return;
 
-        if (isInViewport) {
-          // If in viewport, give slight stagger or immediate reveal
-          const group = el.closest<HTMLElement>("[data-reveal-group]");
-          if (group && !el.dataset.revealDelay) {
-            const siblings = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]"));
-            const index = siblings.indexOf(el);
-            if (index > 0) {
-              const stagger = parseInt(group.dataset.revealStagger || "80", 10);
-              el.style.transitionDelay = `${index * stagger}ms`;
-            }
-          }
-          requestAnimationFrame(() => {
-            el.classList.add("is-revealed");
-          });
+      const vh = window.innerHeight;
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 40 && rect.bottom > 0) {
+          applyReveal(el);
         } else {
           observerRef.current?.observe(el);
         }
       });
     };
 
-    observeAll();
+    observeElements();
 
-    // Observe dynamic elements added after client-side transitions
-    const mutationObserver = new MutationObserver(() => {
-      observeAll();
+    let rafId: number | null = null;
+    const mutationObserver = new MutationObserver((mutations) => {
+      let hasNewNodes = false;
+      for (const m of mutations) {
+        if (m.addedNodes.length > 0) {
+          hasNewNodes = true;
+          break;
+        }
+      }
+      if (!hasNewNodes || rafId !== null) return;
+
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        observeElements();
+      });
     });
 
     mutationObserver.observe(document.body, {
@@ -130,6 +133,7 @@ export function ScrollRevealProvider() {
     });
 
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       observerRef.current?.disconnect();
       mutationObserver.disconnect();
     };

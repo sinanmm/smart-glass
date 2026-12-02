@@ -23,94 +23,9 @@ export interface ProjectItem {
 }
 
 export const projects: ProjectItem[] = [
-  {
-    id: "malabar-gold-diamonds",
-    slug: "malabar-gold-diamonds",
-    title: "Malabar Gold & Diamonds Director's Luxury Residence",
-    clientName: "Malabar Gold & Diamonds",
-    category: "Residential",
-    location: "Kozhikode (Calicut), Kerala",
-    clientRequirement:
-      "The private residence of Malabar Gold & Diamonds' Director required an architectural switchable privacy glass system connecting the master bedroom suite and luxury bathroom overlooking private greenery, delivering total privacy on demand without blocking daylight.",
-    sgSolution:
-      "Engineered custom-prepared SG 95% Clear View smart glass partition panels with concealed perimeter wiring channels and multi-zone remote control integration.",
-    result:
-      "Instantaneous switch between crystal-clear daylight transmission and sound-buffered frosted privacy. Completely eliminates traditional dusty blinds while matching the director's luxurious residence aesthetic.",
-    image: "/images/projects/malabar-gold.jpg",
-    clearImage: "/images/projects/malabar-gold-clear.jpg",
-    privateImage: "/images/projects/malabar-gold-private.jpg",
-    isVerifiedSGInstallation: true,
-    testimonial: {
-      author: "Nishad AK",
-      role: "Co-founder and Executive Director",
-      company: "Malabar Gold and Diamonds",
-      quote:
-        "Exceptional service, professional support, and a seamless experience. Thank you, SG Smart Glass.",
-      avatar: "/images/testimonials/nishad-ak.jpg",
-    },
-    highlights: [
-      "Director's luxury private master suite & bathroom",
-      "SG 95% Clear View Ultra-High Clarity",
-      "Concealed electrical wire routing",
-      "Wireless remote control & touch switch operation",
-    ],
-  },
-  {
-    id: "meralda-jewels",
-    slug: "meralda-jewels",
-    title: "Meralda Jewels Corporate Office & VIP Diamond Lounge",
-    clientName: "Meralda Jewels",
-    category: "Special Projects",
-    location: "Kochi, Kerala",
-    clientRequirement:
-      "Following the successful residential installation, Meralda Jewels required custom switchable partitions for their corporate office and flagship diamond viewing salon, integrating harmoniously with bespoke gold decorative lattice metalwork.",
-    sgSolution:
-      "Custom-fabricated SG switchable smart glass precision-fitted behind ornamental brass-finish latticework, connected to discreet wireless remote controls.",
-    result:
-      "Enables instant transformation from an open showroom daylight aesthetic to an exclusive private consultation salon for high-net-worth diamond clientele.",
-    image: "/images/projects/meralda-jewels-vip-lounge.jpg",
-    clearImage: "/images/projects/meralda-jewels-vip-lounge-clear.jpg",
-    privateImage: "/images/projects/meralda-jewels-vip-lounge-private.jpg",
-    isVerifiedSGInstallation: true,
-    testimonial: {
-      author: "Abdul Jaleel Edathil",
-      role: "Chairman & MD",
-      company: "Meralda Jewels",
-      quote:
-        "The comfort and convenience of SG Smart Glass impressed me so much at home that I chose to install it in my office as well.",
-      avatar: "/images/testimonials/abdul-jaleel.jpg",
-    },
-    highlights: [
-      "Integrated behind custom brass/gold lattice",
-      "Instant privacy for VIP diamond viewings",
-      "Millimeter precision custom cutting",
-      "Architectural luxury retail application",
-    ],
-  },
-  {
-    id: "nura-health",
-    slug: "nura-health",
-    title: "NURA AI Health Screening Center",
-    clientName: "NURA Health",
-    category: "Healthcare",
-    location: "Healthcare Hub",
-    clientRequirement:
-      "Modern AI medical diagnosis center required hygienic, curtain-free privacy partitions and double-door enclosures between screening suites that can be easily sanitized according to sterile healthcare protocols.",
-    sgSolution:
-      "Precision-fitted smart glass double doors and partition panels framed in custom matte black architectural profiles, wired with touchless medical sensor switches.",
-    result:
-      "Maintains medical-grade infection control with zero dust retention, giving physicians transparent visual supervision or instant patient privacy at a touch.",
-    image: "/images/projects/nura-health.jpg",
-    clearImage: "/images/projects/nura-health-clear.jpg",
-    privateImage: "/images/projects/nura-health-private.jpg",
-    isVerifiedSGInstallation: true,
-    highlights: [
-      "Black-framed architectural double doors",
-      "Hygienic curtain-free clinical environment",
-      "Instantaneous patient dignity switch",
-      "Touchless medical sensor activation",
-    ],
-  },
+  // ==========================================
+  // SECTOR 01: COMMERCIAL INSTALLATIONS
+  // ==========================================
   {
     id: "unimoni-wizzconnect",
     slug: "unimoni-wizzconnect",
@@ -141,62 +56,6 @@ export const projects: ProjectItem[] = [
       "Eliminated static frosted vinyl stickers",
       "Integrated WizzConnect 74 corporate branding",
       "Automated meeting room wall switch controls",
-    ],
-  },
-  {
-    id: "meralda-jewels-chairman-residence",
-    slug: "meralda-jewels-chairman-residence",
-    title: "Meralda Jewels Chairman's Luxury Residence",
-    clientName: "Meralda Jewels",
-    category: "Residential",
-    location: "Kochi, Kerala",
-    clientRequirement:
-      "The Chairman of Meralda Jewels required switchable privacy smart glass for his private luxury residence, providing instant privacy control for master living and ensuite spaces while maintaining an expansive modern interior feeling.",
-    sgSolution:
-      "Installed custom SG smart glass panels with tailored moisture-resistant edge sealing and synchronized remote controls.",
-    result:
-      "Seamless switch between pristine transparent daylight connection and complete frosted privacy, setting a benchmark for luxury residential automation in Kerala.",
-    image: "/images/projects/meralda-jewels-chairman-residence.jpg",
-    clearImage: "/images/projects/meralda-jewels-chairman-residence-clear.jpg",
-    privateImage: "/images/projects/meralda-jewels-chairman-residence-private.jpg",
-    isVerifiedSGInstallation: true,
-    testimonial: {
-      author: "Abdul Jaleel Edathil",
-      role: "Chairman & MD",
-      company: "Meralda Jewels",
-      quote:
-        "The comfort and convenience of SG Smart Glass impressed me so much at home that I chose to install it in my office as well.",
-      avatar: "/images/testimonials/abdul-jaleel.jpg",
-    },
-    highlights: [
-      "Chairman's luxury residence installation",
-      "Moisture-sealed smart glass panels",
-      "Instant remote control operation",
-      "Seamless residential space transition",
-    ],
-  },
-  {
-    id: "mod-jewellery",
-    slug: "mod-jewellery",
-    title: "M.O.D Signature Jewellery Flagship Atelier",
-    clientName: "M.O.D Signature Jewellery",
-    category: "Special Projects",
-    location: "Kochi, Kerala",
-    clientRequirement:
-      "High-end artisanal jewellery atelier required curved architectural switchable glass partitions for exclusive bespoke design consultations, ensuring client confidentiality while preserving an open, illuminated salon.",
-    sgSolution:
-      "Custom-engineered curved SG switchable smart glass panels tailored to precise radius curves with concealed edge power connections.",
-    result:
-      "A breathtaking curved architectural statement that flips from glass-walled elegance to full frosted opacity during high-value gem showcases.",
-    image: "/images/projects/mod-jewellery.jpg",
-    clearImage: "/images/projects/mod-jewellery-clear.jpg",
-    privateImage: "/images/projects/mod-jewellery-private.jpg",
-    isVerifiedSGInstallation: true,
-    highlights: [
-      "Bespoke curved smart glass engineering",
-      "High-security VIP gem consultation booth",
-      "Concealed architectural wiring channels",
-      "Luxury jewellery showroom design",
     ],
   },
   {
@@ -245,6 +104,162 @@ export const projects: ProjectItem[] = [
       "Large-format switchable glass panels",
       "Daylight preservation with instant privacy",
       "Centralized electrical switch controls",
+    ],
+  },
+
+  // ==========================================
+  // SECTOR 02: SPECIAL PROJECTS
+  // ==========================================
+  {
+    id: "meralda-jewels",
+    slug: "meralda-jewels",
+    title: "Meralda Jewels Corporate Office & VIP Diamond Lounge",
+    clientName: "Meralda Jewels",
+    category: "Special Projects",
+    location: "Kochi, Kerala",
+    clientRequirement:
+      "Following the successful residential installation, Meralda Jewels required custom switchable partitions for their corporate office and flagship diamond viewing salon, integrating harmoniously with bespoke gold decorative lattice metalwork.",
+    sgSolution:
+      "Custom-fabricated SG switchable smart glass precision-fitted behind ornamental brass-finish latticework, connected to discreet wireless remote controls.",
+    result:
+      "Enables instant transformation from an open showroom daylight aesthetic to an exclusive private consultation salon for high-net-worth diamond clientele.",
+    image: "/images/projects/meralda-jewels-vip-lounge.jpg",
+    clearImage: "/images/projects/meralda-jewels-vip-lounge-clear.jpg",
+    privateImage: "/images/projects/meralda-jewels-vip-lounge-private.jpg",
+    isVerifiedSGInstallation: true,
+    testimonial: {
+      author: "Abdul Jaleel Edathil",
+      role: "Chairman & MD",
+      company: "Meralda Jewels",
+      quote:
+        "The comfort and convenience of SG Smart Glass impressed me so much at home that I chose to install it in my office as well.",
+      avatar: "/images/testimonials/abdul-jaleel.jpg",
+    },
+    highlights: [
+      "Integrated behind custom brass/gold lattice",
+      "Instant privacy for VIP diamond viewings",
+      "Millimeter precision custom cutting",
+      "Architectural luxury retail application",
+    ],
+  },
+  {
+    id: "mod-jewellery",
+    slug: "mod-jewellery",
+    title: "M.O.D Signature Jewellery Flagship Atelier",
+    clientName: "M.O.D Signature Jewellery",
+    category: "Special Projects",
+    location: "Kochi, Kerala",
+    clientRequirement:
+      "High-end artisanal jewellery atelier required curved architectural switchable glass partitions for exclusive bespoke design consultations, ensuring client confidentiality while preserving an open, illuminated salon.",
+    sgSolution:
+      "Custom-engineered curved SG switchable smart glass panels tailored to precise radius curves with concealed edge power connections.",
+    result:
+      "A breathtaking curved architectural statement that flips from glass-walled elegance to full frosted opacity during high-value gem showcases.",
+    image: "/images/projects/mod-jewellery.jpg",
+    clearImage: "/images/projects/mod-jewellery-clear.jpg",
+    privateImage: "/images/projects/mod-jewellery-private.jpg",
+    isVerifiedSGInstallation: true,
+    highlights: [
+      "Bespoke curved smart glass engineering",
+      "High-security VIP gem consultation booth",
+      "Concealed architectural wiring channels",
+      "Luxury jewellery showroom design",
+    ],
+  },
+
+  // ==========================================
+  // SECTOR 03: RESIDENTIAL LUXURY
+  // ==========================================
+  {
+    id: "malabar-gold-diamonds",
+    slug: "malabar-gold-diamonds",
+    title: "Malabar Gold & Diamonds Director's Luxury Residence",
+    clientName: "Malabar Gold & Diamonds",
+    category: "Residential",
+    location: "Kozhikode (Calicut), Kerala",
+    clientRequirement:
+      "The private residence of Malabar Gold & Diamonds' Director required an architectural switchable privacy glass system connecting the master bedroom suite and luxury bathroom overlooking private greenery, delivering total privacy on demand without blocking daylight.",
+    sgSolution:
+      "Engineered custom-prepared SG 95% Clear View smart glass partition panels with concealed perimeter wiring channels and multi-zone remote control integration.",
+    result:
+      "Instantaneous switch between crystal-clear daylight transmission and sound-buffered frosted privacy. Completely eliminates traditional dusty blinds while matching the director's luxurious residence aesthetic.",
+    image: "/images/projects/malabar-gold.jpg",
+    clearImage: "/images/projects/malabar-gold-clear.jpg",
+    privateImage: "/images/projects/malabar-gold-private.jpg",
+    isVerifiedSGInstallation: true,
+    testimonial: {
+      author: "Nishad AK",
+      role: "Co-founder and Executive Director",
+      company: "Malabar Gold and Diamonds",
+      quote:
+        "Exceptional service, professional support, and a seamless experience. Thank you, SG Smart Glass.",
+      avatar: "/images/testimonials/nishad-ak.jpg",
+    },
+    highlights: [
+      "Director's luxury private master suite & bathroom",
+      "SG 95% Clear View Ultra-High Clarity",
+      "Concealed electrical wire routing",
+      "Wireless remote control & touch switch operation",
+    ],
+  },
+  {
+    id: "meralda-jewels-chairman-residence",
+    slug: "meralda-jewels-chairman-residence",
+    title: "Meralda Jewels Chairman's Luxury Residence",
+    clientName: "Meralda Jewels",
+    category: "Residential",
+    location: "Kochi, Kerala",
+    clientRequirement:
+      "The Chairman of Meralda Jewels required switchable privacy smart glass for his private luxury residence, providing instant privacy control for master living and ensuite spaces while maintaining an expansive modern interior feeling.",
+    sgSolution:
+      "Installed custom SG smart glass panels with tailored moisture-resistant edge sealing and synchronized remote controls.",
+    result:
+      "Seamless switch between pristine transparent daylight connection and complete frosted privacy, setting a benchmark for luxury residential automation in Kerala.",
+    image: "/images/projects/meralda-jewels-chairman-residence.jpg",
+    clearImage: "/images/projects/meralda-jewels-chairman-residence-clear.jpg",
+    privateImage: "/images/projects/meralda-jewels-chairman-residence-private.jpg",
+    isVerifiedSGInstallation: true,
+    testimonial: {
+      author: "Abdul Jaleel Edathil",
+      role: "Chairman & MD",
+      company: "Meralda Jewels",
+      quote:
+        "The comfort and convenience of SG Smart Glass impressed me so much at home that I chose to install it in my office as well.",
+      avatar: "/images/testimonials/abdul-jaleel.jpg",
+    },
+    highlights: [
+      "Chairman's luxury residence installation",
+      "Moisture-sealed smart glass panels",
+      "Instant remote control operation",
+      "Seamless residential space transition",
+    ],
+  },
+
+  // ==========================================
+  // SECTOR 04: HEALTHCARE
+  // ==========================================
+  {
+    id: "nura-health",
+    slug: "nura-health",
+    title: "NURA AI Health Screening Center",
+    clientName: "NURA Health",
+    category: "Healthcare",
+    location: "Healthcare Hub",
+    clientRequirement:
+      "Modern AI medical diagnosis center required hygienic, curtain-free privacy partitions and double-door enclosures between screening suites that can be easily sanitized according to sterile healthcare protocols.",
+    sgSolution:
+      "Precision-fitted smart glass double doors and partition panels framed in custom matte black architectural profiles, wired with touchless medical sensor switches.",
+    result:
+      "Maintains medical-grade infection control with zero dust retention, giving physicians transparent visual supervision or instant patient privacy at a touch.",
+    image: "/images/projects/nura-health.jpg",
+    clearImage: "/images/projects/nura-health-clear.jpg",
+    privateImage: "/images/projects/nura-health-private.jpg",
+    isVerifiedSGInstallation: true,
+    highlights: [
+      "Black-framed architectural double doors",
+      "Hygienic curtain-free clinical environment",
+      "Instantaneous patient dignity switch",
+      "Touchless medical sensor activation",
     ],
   },
 ];

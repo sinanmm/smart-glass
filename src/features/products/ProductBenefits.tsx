@@ -50,7 +50,7 @@ export function ProductBenefits() {
   ];
 
   return (
-    <section className="py-20 lg:py-24 bg-[#286497] border-b border-white/15">
+    <section className="py-20 lg:py-24 crystal-section-ice border-b border-[#D6E6F2]">
       <Container>
         <SectionHeading
           badge="Core Advantages"
@@ -61,22 +61,22 @@ export function ProductBenefits() {
           className="mb-14"
         />
 
-        <div data-reveal-group data-reveal-stagger="80" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-reveal-group data-reveal-stagger="45" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {benefits.map((benefit) => {
             const Icon = benefit.icon;
             return (
               <div
                 key={benefit.title}
                 data-reveal="card"
-                className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated hover:border-white/40 hover:shadow-xl transition-luxury"
+                className="p-6 rounded-2xl text-card-elevated hover:border-[#66BEAE] hover:shadow-xl transition-luxury"
               >
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white mb-5">
+                <div className="w-12 h-12 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] flex items-center justify-center text-[#286497] mb-5">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-[#66BEAE] mb-2">
+                <h3 className="text-base font-bold text-[#0F2740] mb-2">
                   {benefit.title}
                 </h3>
-                <p className="text-xs text-blue-100/90 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   {benefit.description}
                 </p>
               </div>

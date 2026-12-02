@@ -48,17 +48,17 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     const variantStyles = {
       primary:
-        "bg-white hover:bg-slate-100 text-[#286497] font-bold shadow-md hover:shadow-lg focus-visible:ring-white",
+        "bg-[#286497] hover:bg-[#1D4D75] text-white font-semibold shadow-sm hover:shadow-md focus-visible:ring-[#286497]",
       secondary:
-        "bg-white/10 hover:bg-white/20 text-white border border-white/40 shadow-xs focus-visible:ring-white",
+        "bg-white/90 hover:bg-white text-[#286497] border border-[#C8DCEB] hover:border-[#286497]/40 font-semibold shadow-xs focus-visible:ring-[#286497]",
       teal:
-        "bg-[#66BEAE] hover:bg-[#52ab9a] text-slate-900 font-bold shadow-md hover:shadow-lg focus-visible:ring-[#66BEAE]",
+        "bg-[#66BEAE] hover:bg-[#52ab9a] text-slate-950 font-bold shadow-sm hover:shadow-md focus-visible:ring-[#66BEAE]",
       outline:
-        "bg-transparent hover:bg-white/10 text-white border border-white/35 hover:border-white focus-visible:ring-white",
+        "bg-white/75 hover:bg-[#286497] text-[#286497] hover:text-white border border-[#B9D3E6] hover:border-[#286497] font-semibold focus-visible:ring-[#286497]",
       glass:
-        "bg-[#1d4d75]/80 backdrop-blur-md text-white hover:bg-[#1d4d75] border border-white/20 shadow-xs hover:shadow-sm focus-visible:ring-white",
+        "bg-white/85 backdrop-blur-md text-[#1D4D75] hover:bg-white border border-white/95 shadow-sm hover:shadow-md font-semibold focus-visible:ring-[#286497]",
       ghost:
-        "bg-transparent hover:bg-white/10 text-white hover:text-[#66BEAE] focus-visible:ring-white",
+        "bg-transparent hover:bg-[#EAF3FA] text-slate-700 hover:text-[#286497] focus-visible:ring-[#286497]",
     };
 
     const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

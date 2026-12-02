@@ -112,7 +112,7 @@ export default function AboutPage() {
   return (
     <>
       {/* About Hero Banner */}
-      <section className="bg-gradient-to-b from-[#1b4569] to-[#286497] py-14 lg:py-20 border-b border-white/15">
+      <section className="crystal-hero-light py-14 lg:py-20 border-b border-[#D6E6F2]">
         <Container>
           <div className="max-w-3xl">
             <div data-reveal="fade-up" data-reveal-delay="0" className="mb-4 inline-block">
@@ -122,27 +122,27 @@ export default function AboutPage() {
             </div>
             <h1
               data-reveal="fade-up"
-              data-reveal-delay="70"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight"
+              data-reveal-delay="50"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2740] tracking-tight leading-tight"
             >
               About Technical Glass and Glazing India Private Limited
             </h1>
             <p
               data-reveal="fade-up"
-              data-reveal-delay="140"
-              className="mt-5 text-base sm:text-lg text-blue-100/90 leading-relaxed font-medium"
+              data-reveal-delay="100"
+              className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-medium"
             >
               Technical Glass and Glazing India Private Limited is a trusted name in advanced architectural glazing and smart glass solutions.
               Our parent company is based in Dubai, where we successfully established the renowned{" "}
-              <strong className="text-[#66BEAE] font-bold">Century Toughened Glass Plant</strong> and the{" "}
-              <strong className="text-[#66BEAE] font-bold">Broadway Group</strong> for architectural glass and hardware
+              <strong className="text-[#286497] font-bold">Century Toughened Glass Plant</strong> and the{" "}
+              <strong className="text-[#286497] font-bold">Broadway Group</strong> for architectural glass and hardware
               engineering, with over 35 years of expertise and innovation in the glass industry.
             </p>
 
             {/* Quick Hero Actions */}
             <div
               data-reveal="fade-up"
-              data-reveal-delay="210"
+              data-reveal-delay="140"
               className="mt-8 flex flex-wrap items-center gap-4"
             >
               <Button
@@ -169,14 +169,14 @@ export default function AboutPage() {
       </section>
 
       {/* Official Company Story Section */}
-      <section className="py-16 lg:py-24 bg-[#286497]">
+      <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual Column */}
             <div className="lg:col-span-6 relative">
               <div
                 data-reveal="card"
-                className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-900 border border-white/20 shadow-xl"
+                className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-100 border border-[#D4E4F2] shadow-xl"
               >
                 <Image
                   src="/images/about/facility.jpg"
@@ -189,29 +189,29 @@ export default function AboutPage() {
               </div>
 
               {/* Stat Cards Row */}
-              <div data-reveal-group data-reveal-stagger="90" className="grid grid-cols-2 gap-4 mt-6">
+              <div data-reveal-group data-reveal-stagger="45" className="grid grid-cols-2 gap-4 mt-6">
                 <div
                   data-reveal="card"
-                  className="p-5 rounded-2xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated"
+                  className="p-5 rounded-2xl text-card-elevated"
                 >
-                  <div className="text-2xl lg:text-3xl font-extrabold text-white">35+</div>
-                  <h4 className="text-xs font-bold text-[#66BEAE] mt-1">
+                  <div className="text-2xl lg:text-3xl font-extrabold text-[#286497]">35+</div>
+                  <h4 className="text-xs font-bold text-[#0F2740] mt-1">
                     Years Industry Expertise
                   </h4>
-                  <p className="text-[11px] text-blue-200/80 mt-0.5">
+                  <p className="text-[11px] text-slate-600 mt-0.5">
                     Parent Century Toughened Glass & Broadway Group Dubai
                   </p>
                 </div>
 
                 <div
                   data-reveal="card"
-                  className="p-5 rounded-2xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated"
+                  className="p-5 rounded-2xl text-card-elevated"
                 >
-                  <div className="text-2xl lg:text-3xl font-extrabold text-[#66BEAE]">Since 2010</div>
-                  <h4 className="text-xs font-bold text-[#66BEAE] mt-1">
+                  <div className="text-2xl lg:text-3xl font-extrabold text-[#1A786B]">Since 2010</div>
+                  <h4 className="text-xs font-bold text-[#0F2740] mt-1">
                     Smart Glass Under HD
                   </h4>
-                  <p className="text-[11px] text-blue-200/80 mt-0.5">
+                  <p className="text-[11px] text-slate-600 mt-0.5">
                     Delivered across UAE, Middle East & International markets
                   </p>
                 </div>
@@ -228,23 +228,23 @@ export default function AboutPage() {
 
               <h2
                 data-reveal="fade-up"
-                data-reveal-delay="70"
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#66BEAE] tracking-tight leading-snug"
+                data-reveal-delay="50"
+                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2740] tracking-tight leading-snug"
               >
                 Pioneering Smart Glass Technology Across the Globe
               </h2>
 
               <div
                 data-reveal="fade-up"
-                data-reveal-delay="140"
-                className="space-y-4 text-sm sm:text-base text-blue-100/90 leading-relaxed font-normal"
+                data-reveal-delay="100"
+                className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
               >
                 <p>
-                  Since 2010, we have been delivering advanced Smart Glass Solutions across the globe under the <strong className="text-[#66BEAE] font-bold">HD</strong> brand, combining cutting-edge PDLC technology, international engineering standards, and modern architectural design.
+                  Since 2010, we have been delivering advanced Smart Glass Solutions across the globe under the <strong className="text-[#286497] font-bold">HD</strong> brand, combining cutting-edge PDLC technology, international engineering standards, and modern architectural design.
                 </p>
 
                 <p>
-                  Building on this proven global legacy, the prestigious HD brand was introduced to India under <strong className="text-[#66BEAE] font-bold">Technical Glass and Glazing India Private Limited</strong>. Today, we deliver these specialized switchable privacy solutions under the premier brand <strong className="text-white font-bold">SG Smart Glass</strong>, pairing world-class smart glass engineering with direct localized technical support.
+                  Building on this proven global legacy, the prestigious HD brand was introduced to India under <strong className="text-[#286497] font-bold">Technical Glass and Glazing India Private Limited</strong>. Today, we deliver these specialized switchable privacy solutions under the premier brand <strong className="text-[#0F2740] font-bold">SG Smart Glass</strong>, pairing world-class smart glass engineering with direct localized technical support.
                 </p>
 
                 <p>
@@ -257,19 +257,19 @@ export default function AboutPage() {
 
               <div
                 data-reveal="fade-up"
-                data-reveal-delay="200"
-                className="pt-4 border-t border-white/15 flex flex-wrap gap-4 text-xs font-semibold text-white"
+                data-reveal-delay="140"
+                className="pt-4 border-t border-[#DCEBF5] flex flex-wrap gap-4 text-xs font-semibold text-[#0F2740]"
               >
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#66BEAE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7E72]" />
                   In-House Customization Facility
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#66BEAE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7E72]" />
                   All-India Turnkey Installation
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#66BEAE]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7E72]" />
                   Up to 5-Year Warranty
                 </span>
               </div>
@@ -279,7 +279,7 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline / Heritage Milestones */}
-      <section className="py-16 lg:py-24 bg-[#286497] border-y border-white/15">
+      <section className="py-16 lg:py-24 crystal-section-ice border-y border-[#D6E6F2]">
         <Container>
           <SectionHeading
             badge="Our Journey"
@@ -290,26 +290,26 @@ export default function AboutPage() {
             className="mb-14"
           />
 
-          <div data-reveal-group data-reveal-stagger="100" className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div data-reveal-group data-reveal-stagger="50" className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {milestones.map((m, idx) => (
               <div
                 key={idx}
                 data-reveal="card"
-                className="p-8 rounded-3xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated hover:shadow-lg transition-luxury flex flex-col justify-between"
+                className="p-8 rounded-3xl text-card-elevated hover:shadow-lg transition-luxury flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xl font-extrabold text-white tracking-tight">
+                    <span className="text-xl font-extrabold text-[#286497] tracking-tight">
                       {m.year}
                     </span>
                     <Badge variant="teal" size="sm">
                       {m.tag}
                     </Badge>
                   </div>
-                  <h3 className="text-base font-bold text-[#66BEAE] mb-2">
+                  <h3 className="text-base font-bold text-[#0F2740] mb-2">
                     {m.title}
                   </h3>
-                  <p className="text-xs text-blue-100/90 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {m.desc}
                   </p>
                 </div>
@@ -320,7 +320,7 @@ export default function AboutPage() {
       </section>
 
       {/* 10 Core Reasons to Choose SG Smart Glass (From Brochure) */}
-      <section className="py-16 lg:py-24 bg-[#286497]">
+      <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
           <SectionHeading
             badge="Why Choose Us"
@@ -331,20 +331,20 @@ export default function AboutPage() {
             className="mb-14"
           />
 
-          <div data-reveal-group data-reveal-stagger="55" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div data-reveal-group data-reveal-stagger="30" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {pillars.map((item) => (
               <div
                 key={item.num}
                 data-reveal="card"
-                className="p-6 rounded-2xl bg-[#1d4d75] border border-white/20 light-card-highlight text-card-elevated hover:border-white/40 hover:shadow-md transition-luxury flex flex-col"
+                className="p-6 rounded-2xl text-card-elevated hover:border-[#66BEAE] hover:shadow-md transition-luxury flex flex-col"
               >
-                <div className="w-10 h-10 rounded-xl bg-white text-[#286497] flex items-center justify-center font-bold text-sm mb-4 shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF3FA] border border-[#CBE0F0] text-[#286497] flex items-center justify-center font-bold text-sm mb-4 shrink-0 shadow-2xs">
                   {item.num}
                 </div>
-                <h4 className="text-sm font-bold text-[#66BEAE] mb-2 leading-snug">
+                <h4 className="text-sm font-bold text-[#0F2740] mb-2 leading-snug">
                   {item.title}
                 </h4>
-                <p className="text-xs text-blue-100/90 leading-relaxed mt-auto">
+                <p className="text-xs text-slate-600 leading-relaxed mt-auto">
                   {item.desc}
                 </p>
               </div>
@@ -354,41 +354,41 @@ export default function AboutPage() {
       </section>
 
       {/* Official Brochure Download Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-[#1b4366] via-[#286497] to-[#20527d] text-white relative overflow-hidden">
-        {/* Subtle background pattern */}
+      <section className="py-16 lg:py-24 crystal-hero-light text-[#0F2740] relative overflow-hidden border-t border-[#D6E6F2]">
+        {/* Subtle crystal dot pattern */}
         <div
-          className="absolute inset-0 opacity-10 pointer-events-none"
+          className="absolute inset-0 opacity-30 pointer-events-none"
           style={{
             backgroundImage:
-              "radial-gradient(#66BEAE 1px, transparent 1px), radial-gradient(#ffffff 1px, #286497 1px)",
+              "radial-gradient(#66BEAE 1px, transparent 1px), radial-gradient(#286497 0.75px, transparent 0.75px)",
             backgroundSize: "32px 32px",
             backgroundPosition: "0 0, 16px 16px",
           }}
         />
 
         <Container className="relative z-10">
-          <div className="max-w-5xl mx-auto rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-8 sm:p-12 shadow-2xl">
+          <div className="max-w-5xl mx-auto rounded-3xl glass-panel border border-[#CFE2F0] p-8 sm:p-12 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Document Visual Card */}
               <div className="lg:col-span-5 flex justify-center">
                 <div
                   data-reveal="card"
-                  className="w-full max-w-sm rounded-2xl bg-gradient-to-b from-white via-slate-50 to-slate-100 p-6 sm:p-7 text-slate-900 border border-white/40 shadow-xl flex flex-col justify-between relative group"
+                  className="w-full max-w-sm rounded-2xl bg-gradient-to-b from-white via-[#F9FCFE] to-[#F1F8FC] p-6 sm:p-7 text-[#0F2740] border border-[#CEE0EE] shadow-lg flex flex-col justify-between relative group"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+                  <div className="flex items-center justify-between border-b border-[#DCEAF4] pb-4 mb-5">
                     <div className="flex items-center gap-2">
                       <FileText className="w-6 h-6 text-[#286497]" />
                       <span className="text-xs font-bold uppercase tracking-wider text-[#286497]">
                         Company Brochure
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#eaf2f8] text-[#286497]">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF3FA] text-[#286497]">
                       PDF • 28 MB
                     </span>
                   </div>
 
                   <div className="space-y-2 mb-6">
-                    <h4 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                    <h4 className="text-base sm:text-lg font-extrabold text-[#0F2740] leading-snug">
                       Technical Glass and Glazing India Private Limited
                     </h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -396,21 +396,21 @@ export default function AboutPage() {
                     </p>
                   </div>
 
-                  <div className="space-y-2 text-xs text-slate-700 border-t border-slate-200/80 pt-4 mb-6">
+                  <div className="space-y-2 text-xs text-slate-700 border-t border-[#DCEAF4] pt-4 mb-6">
                     <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#1E7E72] shrink-0" />
                       <span>35+ Years Parent Heritage & Dubai Plants</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#1E7E72] shrink-0" />
                       <span>PDLC Smart Film Technical Parameters</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#1E7E72] shrink-0" />
                       <span>10 Reasons to Choose SG Smart Glass</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#2a8575] shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#1E7E72] shrink-0" />
                       <span>Turnkey Installation & Warranty Terms</span>
                     </div>
                   </div>
@@ -431,35 +431,31 @@ export default function AboutPage() {
               {/* Explanatory Content & Actions */}
               <div className="lg:col-span-7 space-y-6">
                 <div data-reveal="fade-up" data-reveal-delay="0">
-                  <Badge
-                    variant="teal"
-                    size="sm"
-                    className="bg-white/15 text-white border-white/20 backdrop-blur-xs"
-                  >
-                    <Sparkles className="w-3 h-3 text-[#66BEAE]" />
+                  <Badge variant="teal" size="sm">
+                    <Sparkles className="w-3 h-3 text-[#1A786B]" />
                     Official Documentation
                   </Badge>
                 </div>
 
                 <h2
                   data-reveal="fade-up"
-                  data-reveal-delay="70"
-                  className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white"
+                  data-reveal-delay="50"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#0F2740]"
                 >
                   Download Our Official Company Brochure
                 </h2>
 
                 <p
                   data-reveal="fade-up"
-                  data-reveal-delay="140"
-                  className="text-sm sm:text-base text-blue-100/90 leading-relaxed font-normal"
+                  data-reveal-delay="100"
+                  className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
                 >
                   Access comprehensive documentation of our company background, international Dubai heritage (Century Toughened Glass & Broadway Group), PDLC smart film technology specifications, and project portfolios in one complete guide.
                 </p>
 
                 <div
                   data-reveal="fade-up"
-                  data-reveal-delay="210"
+                  data-reveal-delay="140"
                   className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2"
                 >
                   <Button
@@ -468,7 +464,7 @@ export default function AboutPage() {
                     variant="teal"
                     size="lg"
                     icon={<Download className="w-4 h-4" />}
-                    className="shadow-lg"
+                    className="shadow-md"
                   >
                     Download Brochure (PDF)
                   </Button>
@@ -477,7 +473,7 @@ export default function AboutPage() {
                     href={siteConfig.brochure.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-xs transition-all active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-[#286497] bg-white hover:bg-[#EAF3FA] border border-[#C6DDF0] shadow-xs transition-all active:scale-[0.98]"
                   >
                     <span>View in Browser</span>
                     <ArrowRight className="w-4 h-4" />
@@ -486,11 +482,11 @@ export default function AboutPage() {
 
                 <p
                   data-reveal="fade-up"
-                  data-reveal-delay="280"
-                  className="text-xs text-blue-200/80 pt-1"
+                  data-reveal-delay="180"
+                  className="text-xs text-slate-500 pt-1"
                 >
                   Need customized architectural CAD drawings, wiring diagrams, or physical smart glass sample kits?{" "}
-                  <Link href="/contact" className="underline text-white font-semibold hover:text-[#66BEAE]">
+                  <Link href="/contact" className="underline text-[#286497] font-semibold hover:text-[#1D4D75]">
                     Contact our engineering team
                   </Link>
                   .
@@ -502,18 +498,18 @@ export default function AboutPage() {
       </section>
 
       {/* Official Headquarters Card */}
-      <section className="py-16 bg-[#286497] border-t border-white/15">
+      <section className="py-16 crystal-section-white border-t border-[#D6E6F2]">
         <Container>
-          <div data-reveal="card" className="max-w-4xl mx-auto rounded-3xl bg-[#1d4d75] p-8 sm:p-10 border border-white/20 shadow-sm light-card-highlight text-card-elevated">
+          <div data-reveal="card" className="max-w-4xl mx-auto rounded-3xl p-8 sm:p-10 text-card-elevated">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
               <div>
                 <Badge variant="blue" size="sm" className="mb-3">
                   Operations & Experience Centre
                 </Badge>
-                <h3 className="text-xl font-bold text-[#66BEAE] mb-2">
+                <h3 className="text-xl font-bold text-[#0F2740] mb-2">
                   Technical Glass and Glazing India Private Limited
                 </h3>
-                <p className="text-xs text-blue-100/90 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Palaprassery Juma Masjid Complex, Chengamanad P.O, Nedumbassery,
                   Ernakulam District, Kerala — Pin: 683578
                 </p>
@@ -522,27 +518,27 @@ export default function AboutPage() {
                     href={siteConfig.contact.address.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#66BEAE] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#286497] hover:underline"
                   >
-                    <MapPin className="w-3.5 h-3.5" />
+                    <MapPin className="w-3.5 h-3.5 text-[#1E7E72]" />
                     <span>View Location on Google Maps</span>
                     <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
-                <div className="mt-4 space-y-1.5 text-xs text-blue-100/90">
+                <div className="mt-4 space-y-1.5 text-xs text-slate-600">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-white">Phone:</span>
-                    <a href="tel:+918714933307" className="hover:text-white font-medium">+91 8714 933 307</a>,{" "}
-                    <a href="tel:+918714744407" className="hover:text-white font-medium">+91 8714 744 407</a>
+                    <span className="font-semibold text-[#0F2740]">Phone:</span>
+                    <a href="tel:+918714933307" className="hover:text-[#286497] font-medium">+91 8714 933 307</a>,{" "}
+                    <a href="tel:+918714744407" className="hover:text-[#286497] font-medium">+91 8714 744 407</a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-white">Direct:</span>
-                    <a href="tel:+918714799907" className="hover:text-white font-medium">+91 8714 799 907</a>,{" "}
-                    <a href="tel:+918714922207" className="hover:text-white font-medium">+91 8714 922 207</a>
+                    <span className="font-semibold text-[#0F2740]">Direct:</span>
+                    <a href="tel:+918714799907" className="hover:text-[#286497] font-medium">+91 8714 799 907</a>,{" "}
+                    <a href="tel:+918714922207" className="hover:text-[#286497] font-medium">+91 8714 922 207</a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-white">Email:</span>
-                    <a href="mailto:info@sgsmartglass.com" className="hover:text-white font-medium">info@sgsmartglass.com</a>
+                    <span className="font-semibold text-[#0F2740]">Email:</span>
+                    <a href="mailto:info@sgsmartglass.com" className="hover:text-[#286497] font-medium">info@sgsmartglass.com</a>
                   </div>
                 </div>
               </div>
