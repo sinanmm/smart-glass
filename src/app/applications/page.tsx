@@ -171,14 +171,14 @@ export default function ApplicationsPage() {
                 <div
                   key={step.step}
                   data-reveal="card"
-                  className="p-8 rounded-3xl text-card-elevated hover:shadow-xl hover:border-[#59AA85] transition-luxury flex flex-col justify-between"
+                  className="group p-8 rounded-3xl text-card-elevated flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="text-3xl font-extrabold text-[#1B6B4F]/35 font-mono">
+                      <span className="text-3xl font-extrabold text-[#1B6B4F]/35 group-hover:text-[#1B6B4F] transition-colors font-mono">
                         0{step.step}
                       </span>
-                      <div className="w-12 h-12 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E]">
+                      <div className="w-12 h-12 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent group-hover:scale-105 transition-all duration-300">
                         <Icon className="w-6 h-6" />
                       </div>
                     </div>

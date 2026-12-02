@@ -295,7 +295,7 @@ export default function AboutPage() {
               <div
                 key={idx}
                 data-reveal="card"
-                className="p-8 rounded-3xl text-card-elevated hover:shadow-lg transition-luxury flex flex-col justify-between"
+                className="group p-8 rounded-3xl text-card-elevated flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -336,9 +336,9 @@ export default function AboutPage() {
               <div
                 key={item.num}
                 data-reveal="card"
-                className="p-6 rounded-2xl text-card-elevated hover:border-[#59AA85] hover:shadow-md transition-luxury flex flex-col"
+                className="group p-6 rounded-2xl text-card-elevated flex flex-col"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 text-[#14533E] flex items-center justify-center font-bold text-sm mb-4 shrink-0 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 text-[#14533E] flex items-center justify-center font-bold text-sm mb-4 shrink-0 shadow-2xs group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent group-hover:scale-105 transition-all duration-300">
                   {item.num}
                 </div>
                 <h4 className="text-sm font-bold text-[#0D3328] mb-2 leading-snug">

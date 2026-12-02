@@ -59,7 +59,7 @@ export function ScrollRevealProvider() {
     document.documentElement.classList.add("js-reveal");
 
     const applyReveal = (target: HTMLElement) => {
-      if (target.dataset.revealed === "true") return;
+      if (target.classList.contains("is-revealed")) return;
 
       const group = target.closest<HTMLElement>("[data-reveal-group]");
       if (group && !target.dataset.revealDelay) {
@@ -72,7 +72,6 @@ export function ScrollRevealProvider() {
         }
       }
 
-      target.dataset.revealed = "true";
       target.classList.add("is-revealed");
     };
 
@@ -94,7 +93,7 @@ export function ScrollRevealProvider() {
 
     const observeElements = (root: ParentNode = document) => {
       const elements = root.querySelectorAll<HTMLElement>(
-        '[data-reveal]:not([data-revealed="true"])'
+        "[data-reveal]:not(.is-revealed)"
       );
       if (elements.length === 0) return;
 

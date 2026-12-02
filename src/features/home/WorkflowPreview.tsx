@@ -61,7 +61,7 @@ export function WorkflowPreview() {
               return (
                 <div
                   key={step.num}
-                  className="p-6 rounded-2xl text-card-elevated hover:shadow-xl hover:border-[#59AA85] transition-luxury flex flex-col justify-between group"
+                  className="p-6 rounded-2xl text-card-elevated flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">

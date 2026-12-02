@@ -45,7 +45,7 @@ export function ClientLogos() {
     },
     {
       name: "Lakshmikanth P",
-      role: "Administration Head, Wizzmoni (formerly Unimoni)",
+      role: "Administration Head, Wizzmoni",
       company: "A WIZZ FINANCIAL GROUP",
       image: "/images/testimonials/lakshmikanth.jpg",
       quote:
@@ -82,16 +82,16 @@ export function ClientLogos() {
           </p>
         </div>
 
-        {/* Unified Client Logos Grid on frosted green crystal plates */}
+        {/* Unified Client Logos Grid on bright frosted crystal plates for maximum logo clarity */}
         <div data-reveal-group data-reveal-stagger="20" className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center mb-16 w-full max-w-full">
           {clientLogos.map((client) => {
             const logoContent = (
-              <div className="relative w-full h-11 sm:h-12 max-w-[170px]">
+              <div className="relative w-full h-12 sm:h-14 max-w-[180px]">
                 <Image
                   src={client.file}
                   alt={`${client.name} logo`}
                   fill
-                  unoptimized={client.file.endsWith(".svg")}
+                  unoptimized
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                 />
@@ -104,7 +104,7 @@ export function ClientLogos() {
                   key={client.name}
                   href={`/projects/${client.slug}`}
                   data-reveal="scale"
-                  className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-[#EBF7F2]/85 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10)] hover:border-[#59AA85] hover:shadow-xl hover:scale-[1.02] transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                  className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85] hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(20,83,62,0.18)] transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
                   title={`View ${client.name} Project Case Study`}
                 >
                   {logoContent}
@@ -116,7 +116,7 @@ export function ClientLogos() {
               <div
                 key={client.name}
                 data-reveal="scale"
-                className="group flex items-center justify-center p-3.5 sm:p-5 h-20 sm:h-24 rounded-2xl bg-[#EBF7F2]/85 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10)] hover:border-[#59AA85]/70 hover:shadow-md hover:scale-[1.02] transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85]/80 hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_12px_24px_-6px_rgba(20,83,62,0.15)] transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
               >
                 {logoContent}
               </div>
@@ -148,10 +148,10 @@ export function ClientLogos() {
               <div
                 key={t.name}
                 data-reveal="card"
-                className="p-7 rounded-3xl text-card-elevated flex flex-col justify-between hover:shadow-xl transition-luxury group"
+                className="p-7 rounded-3xl text-card-elevated flex flex-col justify-between group"
               >
                 <div>
-                  <Quote className="w-8 h-8 text-[#59AA85] mb-4" />
+                  <Quote className="w-8 h-8 text-[#59AA85] group-hover:text-[#286497] group-hover:scale-110 transition-all duration-300 mb-4" />
                   <p className="text-sm sm:text-base text-[#1A4337] font-medium leading-relaxed italic">
                     &ldquo;{t.quote}&rdquo;
                   </p>

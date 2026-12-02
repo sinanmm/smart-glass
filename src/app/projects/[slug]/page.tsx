@@ -248,8 +248,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           {/* Deep Dive: Client Requirement, SG Solution & Results */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto py-12 border-t border-[#59AA85]/25">
-            <div className="p-7 rounded-2xl text-card-elevated">
-              <div className="w-10 h-10 rounded-lg bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] mb-4">
+            <div className="group p-7 rounded-2xl text-card-elevated">
+              <div className="w-10 h-10 rounded-lg bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent transition-all duration-300 mb-4">
                 <Building className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-[#0D3328] mb-2">
@@ -260,8 +260,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </p>
             </div>
 
-            <div className="p-7 rounded-2xl text-card-elevated border-[#59AA85]">
-              <div className="w-10 h-10 rounded-lg bg-[#CBE8DC] border border-[#59AA85]/50 flex items-center justify-center text-[#1B6B4F] mb-4 shadow-2xs">
+            <div className="group p-7 rounded-2xl text-card-elevated border-[#59AA85]">
+              <div className="w-10 h-10 rounded-lg bg-[#CBE8DC] border border-[#59AA85]/50 flex items-center justify-center text-[#1B6B4F] group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent transition-all duration-300 mb-4 shadow-2xs">
                 <Wrench className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-[#0D3328] mb-2">
@@ -272,8 +272,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </p>
             </div>
 
-            <div className="p-7 rounded-2xl text-card-elevated">
-              <div className="w-10 h-10 rounded-lg bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] mb-4">
+            <div className="group p-7 rounded-2xl text-card-elevated">
+              <div className="w-10 h-10 rounded-lg bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent transition-all duration-300 mb-4">
                 <Sparkles className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-[#0D3328] mb-2">

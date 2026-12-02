@@ -120,19 +120,19 @@ export function WhyChooseUs() {
                   <div
                     key={item.num}
                     data-reveal="card"
-                    className="p-5 rounded-2xl text-card-elevated hover:shadow-lg hover:border-[#59AA85] transition-luxury flex flex-col justify-between"
+                    className="group p-5 rounded-2xl text-card-elevated flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-lg font-mono font-extrabold text-[#1B6B4F]">
+                        <span className="text-lg font-mono font-extrabold text-[#1B6B4F] group-hover:text-[#286497] transition-colors">
                           {item.num}
                         </span>
-                        <div className="w-9 h-9 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E]">
+                        <div className="w-9 h-9 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent group-hover:scale-105 transition-all duration-300">
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
 
-                      <h3 className="text-sm font-bold text-[#0D3328] leading-snug">
+                      <h3 className="text-sm font-bold text-[#0D3328] group-hover:text-[#14533E] transition-colors leading-snug">
                         {item.title}
                       </h3>
                       <p className="mt-1.5 text-xs text-[#244F42] leading-relaxed">

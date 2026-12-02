@@ -65,17 +65,17 @@ export function ProductFeatures() {
               <div
                 key={item.claim}
                 data-reveal="card"
-                className="group p-8 rounded-3xl text-card-elevated flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px] transition-luxury"
+                className="group p-8 rounded-3xl text-card-elevated flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div
-                      className={`w-14 h-14 rounded-2xl ${item.bgColor} flex items-center justify-center ${item.highlightColor} transition-transform group-hover:scale-110 duration-300 shadow-2xs`}
+                      className={`w-14 h-14 rounded-2xl ${item.bgColor} flex items-center justify-center ${item.highlightColor} transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent shadow-2xs`}
                     >
                       <Icon className="w-7 h-7" />
                     </div>
 
-                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#D8EFE5] text-[#14533E] border border-[#59AA85]/40">
+                    <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#D8EFE5] text-[#14533E] border border-[#59AA85]/40 group-hover:border-[#59AA85] group-hover:bg-white/75 transition-colors">
                       {item.badge}
                     </span>
                   </div>
@@ -84,7 +84,7 @@ export function ProductFeatures() {
                     {item.qualifier}
                   </span>
 
-                  <h3 className="text-xl font-bold text-[#0D3328] transition-colors">
+                  <h3 className="text-xl font-bold text-[#0D3328] group-hover:text-[#14533E] transition-colors">
                     {item.claim}
                   </h3>
 
@@ -95,7 +95,7 @@ export function ProductFeatures() {
 
                 <div className="mt-7 pt-4 border-t border-[#59AA85]/25 flex items-center justify-between text-xs font-semibold text-[#14533E]">
                   <span>Approved Specification</span>
-                  <span className="w-2 h-2 rounded-full bg-[#59AA85]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#59AA85] group-hover:scale-125 group-hover:bg-[#286497] transition-all duration-300" />
                 </div>
               </div>
             );

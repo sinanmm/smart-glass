@@ -68,12 +68,12 @@ export function ProductBenefits() {
               <div
                 key={benefit.title}
                 data-reveal="card"
-                className="p-6 rounded-2xl text-card-elevated hover:border-[#59AA85] hover:shadow-xl transition-luxury"
+                className="group p-6 rounded-2xl text-card-elevated"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] mb-5">
+                <div className="w-12 h-12 rounded-xl bg-[#CFEADF] border border-[#59AA85]/45 flex items-center justify-center text-[#14533E] mb-5 group-hover:bg-gradient-to-br group-hover:from-[#3C9A73] group-hover:to-[#286497] group-hover:text-white group-hover:border-transparent group-hover:scale-105 transition-all duration-300">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-[#0D3328] mb-2">
+                <h3 className="text-base font-bold text-[#0D3328] group-hover:text-[#14533E] transition-colors mb-2">
                   {benefit.title}
                 </h3>
                 <p className="text-xs text-[#244F42] leading-relaxed">
