@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Shield,
   Clock,
-  Download,
 } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
 import { navItems } from "@/content/navigation";
@@ -95,18 +94,6 @@ export function Footer() {
                 . We provide custom PDLC smart film preparation, site coordination,
                 All-India installation, and dedicated after-sales support across India and the UAE.
               </p>
-
-              {/* Company Brochure Download Pill */}
-              <div className="pt-1">
-                <a
-                  href={siteConfig.brochure.url}
-                  download={siteConfig.brochure.filename}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E8F6F0]/85 border border-[#59AA85]/45 text-xs font-semibold text-[#14533E] hover:bg-gradient-to-r hover:from-[#3C9A73] hover:to-[#286497] hover:text-white hover:border-transparent shadow-xs transition-all group"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#1B6B4F] group-hover:text-white group-hover:translate-y-0.5 transition-transform" />
-                  <span>Download Company Brochure (PDF)</span>
-                </a>
-              </div>
 
               {/* Social Media Links */}
               <div className="pt-2">
@@ -304,14 +291,6 @@ export function Footer() {
               <Link href="/contact" className="hover:text-[#0D3328]">
                 Get a Quote
               </Link>
-              <a
-                href={siteConfig.brochure.url}
-                download={siteConfig.brochure.filename}
-                className="hover:text-[#286497] flex items-center gap-1.5 font-semibold text-[#14533E]"
-              >
-                <Download className="w-3.5 h-3.5 text-[#1B6B4F]" />
-                Brochure
-              </a>
               <span className="text-[#3C7060]">
                 Official Brand: SG Smart Glass
               </span>

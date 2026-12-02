@@ -29,8 +29,8 @@ export const projects: ProjectItem[] = [
   {
     id: "unimoni-wizzconnect",
     slug: "unimoni-wizzconnect",
-    title: "Unimoni - WizzConnect 74 Meeting Suites",
-    clientName: "Unimoni (A Wizz Financial Group Company)",
+    title: "Wizzmoni (formerly Unimoni) - WizzConnect 74 Meeting Suites",
+    clientName: "Wizzmoni Financial Services Ltd (formerly Unimoni)",
     category: "Commercial",
     location: "Kochi Office, Kerala",
     clientRequirement:
@@ -45,7 +45,7 @@ export const projects: ProjectItem[] = [
     isVerifiedSGInstallation: true,
     testimonial: {
       author: "Lakshmikanth P",
-      role: "Administration Head, Unimoni",
+      role: "Administration Head, Wizzmoni (formerly Unimoni)",
       company: "A WIZZ FINANCIAL GROUP",
       quote:
         "We planned to use frosted stickers, but SG Smart Glass transformed our meeting rooms with a smarter solution and excellent service.",

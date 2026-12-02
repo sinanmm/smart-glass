@@ -48,7 +48,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -96,38 +101,45 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Highlighted Green Crystal Cards */
 .light-card-highlight {
-  background: linear-gradient(160deg, rgba(236, 249, 243, 0.85) 0%, rgba(212, 238, 227, 0.74) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(89, 170, 133, 0.36);
+  background: linear-gradient(155deg, rgba(238, 250, 244, 0.82) 0%, rgba(206, 236, 223, 0.68) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(89, 170, 133, 0.42);
   box-shadow:
-    0 8px 26px -4px rgba(20, 83, 62, 0.11),
-    0 1px 3px rgba(13, 51, 40, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    0 10px 28px -6px rgba(20, 83, 62, 0.13),
+    0 1px 3px rgba(13, 51, 40, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(89, 170, 133, 0.2);
   color: #0D3328;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease;
 }
 
 .light-card-highlight:hover {
-  border-color: #59AA85;
-  transform: translateY(-4px);
+  background: linear-gradient(155deg, rgba(244, 253, 248, 0.92) 0%, rgba(198, 234, 218, 0.80) 100%);
+  border-color: #48A87E;
+  transform: translateY(-5px);
   box-shadow:
-    0 16px 36px -6px rgba(20, 83, 62, 0.18),
-    0 0 0 1px rgba(89, 170, 133, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    0 20px 40px -8px rgba(20, 83, 62, 0.22),
+    0 0 22px -4px rgba(89, 170, 133, 0.30),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
 }
 
 .text-card-elevated {
-  background: linear-gradient(170deg, rgba(236, 249, 243, 0.86) 0%, rgba(214, 239, 228, 0.74) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(89, 170, 133, 0.35);
+  background:
+    radial-gradient(circle at top right, rgba(89, 170, 133, 0.18), transparent 55%),
+    linear-gradient(155deg, rgba(240, 251, 246, 0.84) 0%, rgba(212, 239, 227, 0.68) 60%, rgba(196, 232, 217, 0.74) 100%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(89, 170, 133, 0.42);
   box-shadow:
-    0 8px 24px -4px rgba(20, 83, 62, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 10px 28px -6px rgba(20, 83, 62, 0.12),
+    0 2px 6px -2px rgba(13, 51, 40, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(89, 170, 133, 0.22);
   color: #0D3328;
   position: relative;
   overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background 0.28s ease;
 }
 
 .text-card-elevated::before {
@@ -138,12 +150,49 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   height: 3px;
   background: linear-gradient(90deg, #59AA85, #3E8E88, #286497);
-  opacity: 0.95;
+  opacity: 0.92;
+  transition: height 0.25s ease, opacity 0.25s ease;
+  z-index: 2;
+}
+
+.text-card-elevated::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.50) 48%, rgba(255, 255, 255, 0.14) 60%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.text-card-elevated:hover {
+  background:
+    radial-gradient(circle at top right, rgba(89, 170, 133, 0.28), transparent 60%),
+    linear-gradient(155deg, rgba(246, 253, 250, 0.92) 0%, rgba(204, 237, 222, 0.82) 100%);
+  border-color: #47A57B;
+  transform: translateY(-6px);
+  box-shadow:
+    0 22px 44px -10px rgba(20, 83, 62, 0.22),
+    0 0 24px -4px rgba(89, 170, 133, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.text-card-elevated:hover::before {
+  height: 4px;
+  opacity: 1;
+}
+
+.text-card-elevated:hover::after {
+  left: 165%;
 }
 
 /* Custom smooth transitions */
 .transition-luxury {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background-color 0.22s ease, color 0.22s ease;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background-color 0.25s ease, color 0.22s ease;
 }
 
 /* ============================================================
@@ -152,52 +201,52 @@ h1, h2, h3, h4, h5, h6 {
    ============================================================ */
 
 /* Hide unrevealed elements only once client script is initialized */
-.js-reveal [data-reveal]:not(.is-revealed) {
+.js-reveal [data-reveal]:not([data-revealed="true"]) {
   opacity: 0;
   pointer-events: none;
   will-change: opacity, transform;
 }
 
 /* Fade up (standard text and sections) */
-.js-reveal [data-reveal="fade-up"]:not(.is-revealed),
-.js-reveal [data-reveal]:not([data-reveal="card"]):not([data-reveal="fade-in"]):not([data-reveal="slide-left"]):not([data-reveal="slide-right"]):not([data-reveal="scale"]):not(.is-revealed) {
+.js-reveal [data-reveal="fade-up"]:not([data-revealed="true"]),
+.js-reveal [data-reveal]:not([data-reveal="card"]):not([data-reveal="fade-in"]):not([data-reveal="slide-left"]):not([data-reveal="slide-right"]):not([data-reveal="scale"]):not([data-revealed="true"]) {
   transform: translateY(14px);
 }
 
 /* Card variant */
-.js-reveal [data-reveal="card"]:not(.is-revealed) {
+.js-reveal [data-reveal="card"]:not([data-revealed="true"]) {
   transform: translateY(16px) scale(0.988);
 }
 
 /* Slide from right to left */
-.js-reveal [data-reveal="slide-left"]:not(.is-revealed) {
+.js-reveal [data-reveal="slide-left"]:not([data-revealed="true"]) {
   transform: translateX(18px);
 }
 
 /* Slide from left to right */
-.js-reveal [data-reveal="slide-right"]:not(.is-revealed) {
+.js-reveal [data-reveal="slide-right"]:not([data-revealed="true"]) {
   transform: translateX(-18px);
 }
 
 /* Fade in with no translation */
-.js-reveal [data-reveal="fade-in"]:not(.is-revealed) {
+.js-reveal [data-reveal="fade-in"]:not([data-revealed="true"]) {
   transform: translateY(0);
 }
 
 /* Gentle scale up */
-.js-reveal [data-reveal="scale"]:not(.is-revealed) {
+.js-reveal [data-reveal="scale"]:not([data-revealed="true"]) {
   transform: scale(0.96);
 }
 
 /* Base transition physics */
 .js-reveal [data-reveal] {
-  transition-property: opacity, transform;
-  transition-duration: 0.42s;
+  transition-property: opacity, transform, box-shadow, border-color, background;
+  transition-duration: 0.42s, 0.32s, 0.32s, 0.28s, 0.28s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Active revealed state */
-.js-reveal [data-reveal].is-revealed {
+.js-reveal [data-reveal][data-revealed="true"] {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
@@ -205,9 +254,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Seamless hover support for cards after reveal */
-.js-reveal [data-reveal].is-revealed.light-card-highlight:hover,
-.js-reveal [data-reveal].is-revealed.text-card-elevated:hover {
-  transform: translateY(-4px) scale(1);
+.js-reveal [data-reveal][data-revealed="true"].light-card-highlight:hover {
+  transform: translateY(-5px) scale(1);
+}
+
+.js-reveal [data-reveal][data-revealed="true"].text-card-elevated:hover {
+  transform: translateY(-6px) scale(1);
 }
 
 /* Reduced motion accessibility */
@@ -217,6 +269,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: none !important;
     transition: none !important;
   }
+
   html {
     scroll-behavior: auto !important;
   }

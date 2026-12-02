@@ -47,14 +47,16 @@ export function SmartGlassDemo() {
         />
 
         {/* State Explanation Cards */}
-        <div data-reveal-group data-reveal-stagger="60" className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+        <div data-reveal="fade-up" data-reveal-delay="30" className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
           {/* CLEAR State Card */}
           <div
-            data-reveal="card"
             onClick={() => setPreset("clear")}
-            className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos > 70
-              ? "bg-[#E7F6EF]/90 backdrop-blur-md border-2 border-[#286497] shadow-lg ring-4 ring-[#286497]/15 translate-y-[-2px]"
-              : "light-card-highlight hover:border-[#286497]/60"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPreset("clear"); } }}
+            className={`p-7 rounded-2xl cursor-pointer text-card-elevated transition-all ${sliderPos > 70
+              ? "bg-[#E7F6EF]/95 border-2 border-[#286497] shadow-lg ring-4 ring-[#286497]/15 -translate-y-0.5"
+              : "hover:border-[#286497]/65"
               }`}
           >
             <div className="flex items-center justify-between mb-3.5">
@@ -85,11 +87,13 @@ export function SmartGlassDemo() {
 
           {/* PRIVATE State Card */}
           <div
-            data-reveal="card"
             onClick={() => setPreset("private")}
-            className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos < 30
-              ? "bg-[#D9EFE5]/90 backdrop-blur-md border-2 border-[#59AA85] shadow-lg ring-4 ring-[#59AA85]/20 translate-y-[-2px]"
-              : "light-card-highlight hover:border-[#59AA85]"
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPreset("private"); } }}
+            className={`p-7 rounded-2xl cursor-pointer text-card-elevated transition-all ${sliderPos < 30
+              ? "bg-[#D9EFE5]/95 border-2 border-[#59AA85] shadow-lg ring-4 ring-[#59AA85]/25 -translate-y-0.5"
+              : "hover:border-[#59AA85]"
               }`}
           >
             <div className="flex items-center justify-between mb-3.5">
@@ -156,7 +160,7 @@ export function SmartGlassDemo() {
           </div>
 
           <div
-            className="relative aspect-[16/9] w-full max-w-full [container-type:inline-size] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#16382E] group shadow-inner border border-[#59AA85]/35"
+            className="relative aspect-[16/9] w-full max-w-full rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#16382E] group shadow-inner border border-[#59AA85]/35 touch-none"
             onPointerDown={(e) => {
               setIsDragging(true);
               handlePointerMove(e);
@@ -180,36 +184,41 @@ export function SmartGlassDemo() {
                 className="object-cover"
                 sizes="(max-width: 1280px) 100vw, 1100px"
               />
-              <div className="absolute bottom-6 right-6 bg-[#0F2C24]/80 backdrop-blur-md text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/40">
-                <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
-                Private Mode (Power OFF)
-              </div>
             </div>
 
-            {/* Clipped Image: CLEAR (Transparent glass partition) */}
+            {/* Clipped Image: CLEAR (Transparent glass partition) using GPU clipPath */}
             <div
-              className="absolute inset-0 h-full overflow-hidden"
-              style={{ width: `${sliderPos}%` }}
+              className={`absolute inset-0 w-full h-full pointer-events-none ${activePreset !== "custom" ? "transition-[clip-path] duration-300 ease-out" : ""}`}
+              style={{ clipPath: `inset(0 ${Math.max(0, 100 - sliderPos)}% 0 0)` }}
             >
-              <div className="relative h-full w-[100cqw] max-w-none">
-                <Image
-                  src="/images/hero/hero-smart-glass-clear.jpg"
-                  alt="SG Smart Glass - Transparent Clear State"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1280px) 100vw, 1100px"
-                />
-                <div className="absolute bottom-6 left-6 bg-[#E5F5EE]/90 backdrop-blur-md text-[#0D3328] px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/45">
-                  <span className="w-2 h-2 rounded-full bg-[#286497]" />
-                  Clear View (Power ON)
-                </div>
-              </div>
+              <Image
+                src="/images/hero/hero-smart-glass-clear.jpg"
+                alt="SG Smart Glass - Transparent Clear State"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1280px) 100vw, 1100px"
+              />
             </div>
 
-            {/* Central Slider Bar */}
+            {/* Mode Indicators kept unobscured and outside clip layer */}
             <div
-              className="absolute top-0 bottom-0 w-1 bg-[#DDF2E8] shadow-[0_0_15px_rgba(0,0,0,0.45)] pointer-events-none"
-              style={{ left: `${sliderPos}%` }}
+              className={`absolute bottom-4 sm:bottom-6 left-4 sm:left-6 bg-[#E5F5EE]/92 backdrop-blur-md text-[#0D3328] px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/45 transition-opacity duration-200 pointer-events-none ${sliderPos < 18 ? "opacity-35" : "opacity-100"}`}
+            >
+              <span className="w-2 h-2 rounded-full bg-[#286497]" />
+              Clear View (Power ON)
+            </div>
+
+            <div
+              className={`absolute bottom-4 sm:bottom-6 right-4 sm:right-6 bg-[#0F2C24]/85 backdrop-blur-md text-white px-3 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/40 transition-opacity duration-200 pointer-events-none ${sliderPos > 82 ? "opacity-35" : "opacity-100"}`}
+            >
+              <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
+              Private Mode (Power OFF)
+            </div>
+
+            {/* Central Slider Bar clamped visually so handle stays visible at 0% and 100% */}
+            <div
+              className={`absolute top-0 bottom-0 w-1 bg-[#DDF2E8] shadow-[0_0_15px_rgba(0,0,0,0.45)] pointer-events-none ${activePreset !== "custom" ? "transition-[left] duration-300 ease-out" : ""}`}
+              style={{ left: `clamp(20px, ${sliderPos}%, calc(100% - 20px))` }}
             >
               <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#E5F5EE] shadow-xl border-2 border-[#59AA85] flex items-center justify-center text-[#14533E] pointer-events-auto">
                 <SlidersHorizontal className="w-5 h-5 rotate-90" />

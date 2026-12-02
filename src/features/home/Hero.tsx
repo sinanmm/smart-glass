@@ -25,7 +25,7 @@ export function Hero() {
         nextVid.defaultMuted = true;
         nextVid.muted = true;
         nextVid.currentTime = 0;
-        nextVid.play().catch(() => {});
+        nextVid.play().catch(() => { });
       }
       return nextIdx;
     });
@@ -52,7 +52,7 @@ export function Hero() {
       firstVid.defaultMuted = true;
       firstVid.muted = true;
       firstVid.currentTime = 0;
-      firstVid.play().catch(() => {});
+      firstVid.play().catch(() => { });
     }
     const timer = setTimeout(() => setWarmNext(true), 2200);
     return () => clearTimeout(timer);
@@ -98,9 +98,8 @@ export function Hero() {
               }}
               onEnded={() => handleVideoEnded(idx)}
               onTimeUpdate={(e) => handleTimeUpdate(e, idx)}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
-                currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"
-              }`}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"
+                }`}
             />
           );
         })}

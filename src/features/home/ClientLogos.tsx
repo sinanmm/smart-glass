@@ -5,10 +5,10 @@ import { Award, Quote } from "lucide-react";
 
 export function ClientLogos() {
   const clientLogos = [
-    { name: "Malabar Gold & Diamonds", file: "/images/clients/malabar-gold-v2.png", slug: "malabar-gold-diamonds" },
-    { name: "Meralda Jewels", file: "/images/clients/meralda-jewels-v2.png", slug: "meralda-jewels" },
-    { name: "NURA Health", file: "/images/clients/nura-v2.png", slug: "nura-health" },
-    { name: "Unimoni", file: "/images/clients/unimoni-v2.png", slug: "unimoni-wizzconnect" },
+    { name: "Malabar Gold & Diamonds", file: "/images/clients/malabar-gold-v3.svg", slug: "malabar-gold-diamonds" },
+    { name: "Meralda Jewels", file: "/images/clients/meralda-jewels-v3.svg", slug: "meralda-jewels" },
+    { name: "NURA Health", file: "/images/clients/nura-v3.png", slug: "nura-health" },
+    { name: "Wizzmoni", file: "/images/clients/wizzmoni.png", slug: "unimoni-wizzconnect" },
     { name: "M.O.D Signature Jewellery", file: "/images/clients/mod-jewellery.png", slug: "mod-jewellery" },
     { name: "JFS Logistics", file: "/images/clients/jfs-logistics.png", slug: "jfs-logistics" },
     { name: "Dubai Police", file: "/images/clients/dubai-police-v2.png" },
@@ -45,7 +45,7 @@ export function ClientLogos() {
     },
     {
       name: "Lakshmikanth P",
-      role: "Administration Head, Unimoni",
+      role: "Administration Head, Wizzmoni (formerly Unimoni)",
       company: "A WIZZ FINANCIAL GROUP",
       image: "/images/testimonials/lakshmikanth.jpg",
       quote:
@@ -91,6 +91,7 @@ export function ClientLogos() {
                   src={client.file}
                   alt={`${client.name} logo`}
                   fill
+                  unoptimized={client.file.endsWith(".svg")}
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
                 />
