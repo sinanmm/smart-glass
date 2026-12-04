@@ -66,10 +66,10 @@ export function FinalCTA() {
 
             <Button
               href={siteConfig.contact.whatsapp.url}
-              variant="secondary"
+              variant="teal"
               size="lg"
-              className="font-semibold"
-              icon={<MessageCircle className="w-4 h-4 text-[#25D366]" />}
+              className="!bg-[#0F4D36] hover:!bg-[#0A3726] !text-white font-semibold border border-[#59AA85]/60 shadow-md"
+              icon={<MessageCircle className="w-4 h-4 text-[#4ADE80]" />}
             >
               Chat on WhatsApp
             </Button>

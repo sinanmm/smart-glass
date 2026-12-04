@@ -235,10 +235,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
                 <Button
                   href={siteConfig.contact.whatsapp.url}
-                  variant="secondary"
+                  variant="teal"
                   size="md"
-                  className="w-full justify-center"
-                  icon={<MessageCircle className="w-4 h-4 text-[#25D366]" />}
+                  className="w-full justify-center !bg-[#0F4D36] hover:!bg-[#0A3726] !text-white border border-[#59AA85]/50 shadow-sm"
+                  icon={<MessageCircle className="w-4 h-4 text-[#4ADE80]" />}
                 >
                   Inquire on WhatsApp
                 </Button>

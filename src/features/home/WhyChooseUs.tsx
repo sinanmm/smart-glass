@@ -31,7 +31,7 @@ export function WhyChooseUs() {
       icon: Globe2,
       title: "International Expertise & Global Standards",
       description:
-        "Delivering advanced Smart Glass solutions across the globe since 2010 under the HD brand with international quality and engineering benchmarks.",
+        'Delivering advanced Smart Glass solutions across the globe since 2010 under the "HD" brand with international quality and engineering benchmarks.',
     },
     {
       num: "03",
@@ -93,7 +93,7 @@ export function WhyChooseUs() {
                       35+ Years in Glass & Architectural Engineering
                     </p>
                     <p className="text-[11px] text-[#244F42]">
-                      Delivering Smart Glass Globally Under the HD Brand Since 2010
+                      Delivering Smart Glass Globally Under the &ldquo;HD&rdquo; Brand Since 2010
                     </p>
                   </div>
                 </div>

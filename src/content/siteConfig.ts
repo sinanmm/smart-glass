@@ -53,7 +53,11 @@ export const siteConfig = {
       state: "Keralam",
       pincode: "683578",
       full: "Palaprassery Juma Masjid Complex, P.O, Nedumbassery, Chengamanad, Kochi, Keralam 683578",
-      googleMapsUrl: "https://maps.app.goo.gl/RxfUyiB2pmea8gDi9?g_st=ic",
+      googleMapsUrl: "https://maps.app.goo.gl/RxfUyiB2pmea8gDi9",
+      directionsUrl:
+        "https://www.google.com/maps/dir/?api=1&destination=Technical+Glass+and+Glazing+India+Private+Limited,+Chengamanad,+Nedumbassery,+Kochi,+Kerala+683578&travelmode=driving",
+      embedQuery:
+        "Technical+Glass+and+Glazing+India+Private+Limited,+Chengamanad,+Nedumbassery,+Kochi,+Kerala+683578",
     },
     whatsapp: {
       number: "918714933307",

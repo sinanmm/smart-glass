@@ -44,7 +44,7 @@ export default function AboutPage() {
     {
       num: ".02",
       title: "International Expertise & Global Standards",
-      desc: "Delivering world-class switchable privacy solutions globally since 2010 under the HD brand across Dubai, the UAE, and international luxury developments.",
+      desc: 'Delivering world-class switchable privacy solutions globally since 2010 under the "HD" brand across Dubai, the UAE, and international luxury developments.',
     },
     {
       num: ".03",
@@ -97,14 +97,14 @@ export default function AboutPage() {
     },
     {
       year: "2010",
-      title: "Global Smart Glass under HD",
-      desc: "Delivering advanced Smart Glass solutions across the globe under the HD brand, setting engineering benchmarks across Dubai, the UAE, and international luxury projects.",
+      title: 'Global Smart Glass Under "HD" Brand',
+      desc: 'Delivering advanced Smart Glass solutions across the globe since 2010 under the "HD" brand, setting engineering benchmarks across Dubai, the UAE, and international luxury projects.',
       tag: "Global Innovation",
     },
     {
       year: "2023",
-      title: "HD Brand Introduced to India",
-      desc: "Introduced the renowned HD brand to India under Technical Glass and Glazing India Private Limited, launching SG Smart Glass with specialized in-house preparation, precision testing, and turnkey installation facilities.",
+      title: "SG Brand Introduced to India",
+      desc: "Introduced Smart Glass to India under Technical Glass and Glazing India Private Limited through the premier SG brand (SG Smart Glass), with specialized in-house preparation, precision testing, and All-India turnkey installation facilities.",
       tag: "India Launch",
     },
   ];
@@ -209,7 +209,7 @@ export default function AboutPage() {
                 >
                   <div className="text-2xl lg:text-3xl font-extrabold text-[#1B6B4F]">Since 2010</div>
                   <h4 className="text-xs font-bold text-[#0D3328] mt-1">
-                    Smart Glass Under HD
+                    Smart Glass Under &ldquo;HD&rdquo; Brand
                   </h4>
                   <p className="text-[11px] text-[#244F42] mt-0.5">
                     Delivered across UAE, Middle East & International markets
@@ -240,11 +240,11 @@ export default function AboutPage() {
                 className="space-y-4 text-sm sm:text-base text-[#244F42] leading-relaxed font-normal"
               >
                 <p>
-                  Since 2010, we have been delivering advanced Smart Glass Solutions across the globe under the <strong className="text-[#14533E] font-bold">HD</strong> brand, combining cutting-edge PDLC technology, international engineering standards, and modern architectural design.
+                  Since 2010, we have been delivering advanced Smart Glass Solutions across the globe under the <strong className="text-[#14533E] font-bold">&ldquo;HD&rdquo; brand</strong>, combining cutting-edge PDLC technology, international engineering standards, and modern architectural design.
                 </p>
 
                 <p>
-                  Building on this proven global legacy, the prestigious HD brand was introduced to India under <strong className="text-[#14533E] font-bold">Technical Glass and Glazing India Private Limited</strong>. Today, we deliver these specialized switchable privacy solutions under the premier brand <strong className="text-[#0D3328] font-bold">SG Smart Glass</strong>, pairing world-class smart glass engineering with direct localized technical support.
+                  Building on this proven global legacy, we introduced Smart Glass to India under <strong className="text-[#14533E] font-bold">Technical Glass and Glazing India Private Limited</strong>. Today, we deliver these specialized switchable privacy solutions under the premier brand <strong className="text-[#0D3328] font-bold">SG Smart Glass</strong>, pairing world-class smart glass engineering with direct localized technical support.
                 </p>
 
                 <p>
@@ -513,15 +513,24 @@ export default function AboutPage() {
                   Palaprassery Juma Masjid Complex, Chengamanad P.O, Nedumbassery,
                   Ernakulam District, Kerala — Pin: 683578
                 </p>
-                <div className="mt-2.5">
+                <div className="mt-3 flex flex-wrap items-center gap-4">
+                  <a
+                    href={siteConfig.contact.address.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#14533E] hover:text-[#286497] hover:underline"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#1B6B4F]" />
+                    <span>Get Directions on Google Maps</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
                   <a
                     href={siteConfig.contact.address.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14533E] hover:text-[#286497] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#244F42] hover:text-[#286497] hover:underline"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#1B6B4F]" />
-                    <span>View Location on Google Maps</span>
+                    <span>Open Maps Pin</span>
                     <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
@@ -554,9 +563,10 @@ export default function AboutPage() {
                 </Button>
                 <Button
                   href={siteConfig.contact.whatsapp.url}
-                  variant="secondary"
+                  variant="teal"
                   size="md"
-                  icon={<PhoneCall className="w-4 h-4 text-[#25D366]" />}
+                  className="!bg-[#0F4D36] hover:!bg-[#0A3726] !text-white border border-[#59AA85]/50 shadow-sm"
+                  icon={<PhoneCall className="w-4 h-4 text-[#4ADE80]" />}
                 >
                   Instant WhatsApp Connect
                 </Button>

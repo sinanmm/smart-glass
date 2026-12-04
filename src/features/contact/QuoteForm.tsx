@@ -452,10 +452,10 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
 
         <Button
           href={siteConfig.contact.whatsapp.url}
-          variant="secondary"
+          variant="teal"
           size="lg"
-          className="w-full sm:w-auto flex-1 justify-center"
-          icon={<MessageCircle className="w-4 h-4 text-[#25D366]" />}
+          className="w-full sm:w-auto flex-1 justify-center !bg-[#0F4D36] hover:!bg-[#0A3726] !text-white border border-[#59AA85]/50 shadow-sm"
+          icon={<MessageCircle className="w-4 h-4 text-[#4ADE80]" />}
         >
           Chat on WhatsApp
         </Button>

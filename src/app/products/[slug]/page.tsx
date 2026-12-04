@@ -174,10 +174,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   href={`${siteConfig.contact.whatsapp.url}?text=${encodeURIComponent(
                     `Hello SG Smart Glass, I would like to enquire about ${product.name} for my project.`
                   )}`}
-                  variant="secondary"
+                  variant="teal"
                   size="lg"
-                  className="w-full justify-center"
-                  icon={<MessageCircle className="w-4 h-4 text-[#25D366]" />}
+                  className="w-full justify-center !bg-[#0F4D36] hover:!bg-[#0A3726] !text-white border border-[#59AA85]/50 shadow-sm"
+                  icon={<MessageCircle className="w-4 h-4 text-[#4ADE80]" />}
                 >
                   Chat on WhatsApp
                 </Button>

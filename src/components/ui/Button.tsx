@@ -50,7 +50,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       primary:
         "bg-gradient-to-r from-[#3C9A73] to-[#286497] hover:from-[#2E8260] hover:to-[#1D4D75] text-white font-semibold shadow-sm hover:shadow-md focus-visible:ring-[#59AA85]",
       secondary:
-        "bg-[#E3F3EC]/85 hover:bg-[#D5ECE2] text-[#124B3B] border border-[#59AA85]/45 hover:border-[#59AA85] backdrop-blur-md font-semibold shadow-xs focus-visible:ring-[#59AA85]",
+        "bg-white/90 hover:bg-white text-[#0D3328] border border-[#59AA85]/60 hover:border-[#3C9A73] backdrop-blur-md font-semibold shadow-sm focus-visible:ring-[#59AA85]",
       teal:
         "bg-[#59AA85] hover:bg-[#469470] text-white font-bold shadow-sm hover:shadow-md focus-visible:ring-[#59AA85]",
       outline:
