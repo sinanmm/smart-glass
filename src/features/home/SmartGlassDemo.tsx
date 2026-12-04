@@ -177,8 +177,9 @@ export function SmartGlassDemo() {
                 src="/images/hero/hero-smart-glass-full-private.jpg"
                 alt="SG Smart Glass - Frosted Privacy State"
                 fill
+                priority
                 className="object-cover"
-                sizes="(max-width: 1280px) 100vw, 1100px"
+                sizes="(max-width: 640px) 94vw, (max-width: 1024px) 92vw, 960px"
               />
               <div className="absolute bottom-2.5 right-2.5 sm:bottom-6 sm:right-6 bg-[#0F2C24]/85 backdrop-blur-md text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-1.5 sm:gap-2 border border-[#59AA85]/40">
                 <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#66BEAE]" />
@@ -196,8 +197,9 @@ export function SmartGlassDemo() {
                   src="/images/hero/hero-smart-glass-clear.jpg"
                   alt="SG Smart Glass - Transparent Clear State"
                   fill
+                  priority
                   className="object-cover"
-                  sizes="(max-width: 1280px) 100vw, 1100px"
+                  sizes="(max-width: 640px) 94vw, (max-width: 1024px) 92vw, 960px"
                 />
                 <div className="absolute bottom-2.5 left-2.5 sm:bottom-6 sm:left-6 bg-[#E5F5EE]/92 backdrop-blur-md text-[#0D3328] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-1.5 sm:gap-2 border border-[#59AA85]/45">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#286497]" />

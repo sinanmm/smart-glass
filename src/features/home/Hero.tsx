@@ -35,7 +35,8 @@ export function Hero() {
     (e: React.SyntheticEvent<HTMLVideoElement>, idx: number) => {
       if (idx !== currentIdx) return;
       const vid = e.currentTarget;
-      if (!warmNext && vid.currentTime > 1.0) {
+      // Delay warming video 2 so initial page images download first without bandwidth contention
+      if (!warmNext && vid.currentTime > 5.0) {
         setWarmNext(true);
       }
       if (vid.duration && (vid.currentTime >= vid.duration - 0.15 || vid.ended)) {
@@ -45,7 +46,7 @@ export function Hero() {
     [currentIdx, warmNext, handleVideoEnded]
   );
 
-  // Ensure initial play and muted state on mount; warm subsequent clips only after first frame starts
+  // Ensure initial play and muted state on mount; warm subsequent clip only after images settle
   useEffect(() => {
     const firstVid = videoRefs.current[0];
     if (firstVid) {
@@ -54,7 +55,7 @@ export function Hero() {
       firstVid.currentTime = 0;
       firstVid.play().catch(() => { });
     }
-    const timer = setTimeout(() => setWarmNext(true), 2200);
+    const timer = setTimeout(() => setWarmNext(true), 6000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -93,9 +94,6 @@ export function Hero() {
               muted
               playsInline
               preload={shouldPreload}
-              onCanPlay={() => {
-                if (idx === 0 && !warmNext) setWarmNext(true);
-              }}
               onEnded={() => handleVideoEnded(idx)}
               onTimeUpdate={(e) => handleTimeUpdate(e, idx)}
               className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${currentIdx === idx ? "opacity-100 z-1" : "opacity-0 z-0"

@@ -91,9 +91,9 @@ export function ClientLogos() {
                   src={client.file}
                   alt={`${client.name} logo`}
                   fill
-                  unoptimized
+                  unoptimized={client.file.endsWith(".svg")}
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
+                  sizes="(max-width: 640px) 150px, 180px"
                 />
               </div>
             );

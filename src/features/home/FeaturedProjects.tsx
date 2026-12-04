@@ -95,7 +95,7 @@ export function FeaturedProjects() {
                     alt={project.title}
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 290px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D3328]/70 via-[#0D3328]/15 to-transparent" />
 

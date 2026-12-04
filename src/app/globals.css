@@ -78,8 +78,8 @@ h6 {
 
 .glass-panel {
   background: linear-gradient(145deg, rgba(235, 248, 242, 0.78), rgba(208, 236, 224, 0.66));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(89, 170, 133, 0.38);
   box-shadow:
     0 12px 34px -6px rgba(20, 83, 62, 0.14),
@@ -124,8 +124,8 @@ h6 {
   background:
     radial-gradient(circle at 100% 0%, rgba(89, 170, 133, 0.20) 0%, transparent 55%),
     linear-gradient(145deg, rgba(241, 251, 246, 0.88) 0%, rgba(206, 237, 224, 0.72) 55%, rgba(188, 228, 212, 0.82) 100%);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
   border: 1px solid rgba(89, 170, 133, 0.44);
   box-shadow:
     0 12px 30px -8px rgba(13, 51, 40, 0.14),

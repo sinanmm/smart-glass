@@ -96,7 +96,7 @@ export function ProductCatalog() {
                     alt={product.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 94vw, 560px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D3328]/60 via-transparent to-transparent" />
 
@@ -202,7 +202,7 @@ export function ProductCatalog() {
                     alt={profile.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 94vw, 560px"
                   />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 rounded-md text-xs font-bold tracking-wider uppercase bg-[#E5F5EE]/90 backdrop-blur-md text-[#14533E] border border-[#59AA85]/40 shadow-md">
