@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
 
-const HERO_VIDEOS = ["/hero1.mp4", "/hero2.mp4", "/hero3.mp4"];
+const HERO_VIDEOS = ["/hero1.mp4", "/hero2.mp4"];
 
 export function Hero() {
   const [currentIdx, setCurrentIdx] = useState(0);
