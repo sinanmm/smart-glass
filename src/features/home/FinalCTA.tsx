@@ -7,7 +7,7 @@ import { siteConfig } from "@/content/siteConfig";
 
 export function FinalCTA() {
   return (
-    <section className="py-20 lg:py-24 crystal-hero-light text-[#0D3328] relative overflow-hidden border-t border-[#59AA85]/30">
+    <section className="py-12 sm:py-18 lg:py-24 crystal-hero-light text-[#0D3328] relative overflow-hidden border-t border-[#59AA85]/30">
       {/* Subtle geometric brochure-green crystal prism pattern */}
       <div
         className="absolute inset-0 opacity-35 pointer-events-none"

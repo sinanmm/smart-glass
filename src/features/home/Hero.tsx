@@ -75,7 +75,7 @@ export function Hero() {
   const nextToWarm = (currentIdx + 1) % HERO_VIDEOS.length;
 
   return (
-    <section className="relative overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] flex items-center bg-[#0c1e30] text-white">
+    <section className="relative overflow-hidden min-h-[480px] sm:min-h-[580px] lg:min-h-[650px] flex items-center bg-[#0c1e30] text-white">
       {/* Background Video Layer with Smooth Crossfade & Progressive Preloading */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none">
         {HERO_VIDEOS.map((src, idx) => {
@@ -155,19 +155,19 @@ export function Hero() {
           <div
             data-reveal="fade-up"
             data-reveal-delay="260"
-            className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 w-full sm:w-auto"
+            className="mt-5 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 w-full sm:w-auto"
           >
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#59AA85] hover:bg-[#469470] text-white shadow-lg shadow-emerald-950/35 hover:shadow-emerald-500/30 active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-xs sm:text-sm tracking-wide px-4 sm:px-6 py-3 rounded-xl bg-[#59AA85] hover:bg-[#469470] text-white shadow-lg shadow-emerald-950/35 hover:shadow-emerald-500/30 active:scale-[0.98] transition-all"
             >
               <span>Explore Products</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </Link>
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-6 py-3 rounded-xl bg-[#E3F4EC]/90 hover:bg-[#D4ECE1] backdrop-blur-md text-[#124B3B] border border-[#59AA85]/45 shadow-lg shadow-black/30 hover:shadow-xl active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center font-bold text-xs sm:text-sm tracking-wide px-4 sm:px-6 py-3 rounded-xl bg-[#E3F4EC]/90 hover:bg-[#D4ECE1] backdrop-blur-md text-[#124B3B] border border-[#59AA85]/45 shadow-lg shadow-black/30 hover:shadow-xl active:scale-[0.98] transition-all"
             >
               Get a Quote
             </Link>

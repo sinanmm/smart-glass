@@ -35,7 +35,7 @@ export function SmartGlassDemo() {
   };
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-white border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Switchable Privacy Technology"
@@ -43,16 +43,16 @@ export function SmartGlassDemo() {
           title="One Glass. Two Possibilities."
           description="Instantly transforms architectural glass from optical clarity to frosted privacy at the touch of a switch."
           align="center"
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         />
 
         {/* State Explanation Cards */}
-        <div data-reveal-group data-reveal-stagger="60" className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+        <div data-reveal-group data-reveal-stagger="60" className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto mb-7 sm:mb-10">
           {/* CLEAR State Card */}
           <div
             data-reveal="card"
             onClick={() => setPreset("clear")}
-            className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos > 70
+            className={`p-5 sm:p-7 rounded-2xl cursor-pointer transition-all ${sliderPos > 70
               ? "bg-[#E7F6EF]/90 backdrop-blur-md border-2 border-[#286497] shadow-lg ring-4 ring-[#286497]/15 translate-y-[-2px]"
               : "light-card-highlight hover:border-[#286497]/60"
               }`}
@@ -87,7 +87,7 @@ export function SmartGlassDemo() {
           <div
             data-reveal="card"
             onClick={() => setPreset("private")}
-            className={`p-7 rounded-2xl cursor-pointer transition-all ${sliderPos < 30
+            className={`p-5 sm:p-7 rounded-2xl cursor-pointer transition-all ${sliderPos < 30
               ? "bg-[#D9EFE5]/90 backdrop-blur-md border-2 border-[#59AA85] shadow-lg ring-4 ring-[#59AA85]/20 translate-y-[-2px]"
               : "light-card-highlight hover:border-[#59AA85]"
               }`}
@@ -120,9 +120,9 @@ export function SmartGlassDemo() {
         </div>
 
         {/* Large Interactive Comparison Stage */}
-        <div data-reveal="card" data-reveal-delay="80" className="max-w-5xl mx-auto rounded-3xl overflow-hidden glass-panel p-3 sm:p-5">
+        <div data-reveal="card" data-reveal-delay="80" className="max-w-5xl mx-auto rounded-3xl overflow-hidden glass-panel p-2.5 sm:p-5">
           {/* Controller Bar with CLEAR / PRIVATE Toggle Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-2 py-1">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 sm:mb-4 px-1.5 sm:px-2 py-1">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#59AA85] animate-pulse" />
               <span className="text-xs font-bold text-[#0D3328] uppercase tracking-wider">
@@ -131,32 +131,32 @@ export function SmartGlassDemo() {
             </div>
 
             {/* State Mode Switcher */}
-            <div className="inline-flex rounded-xl bg-[#CBE6DB]/85 p-1 border border-[#59AA85]/40 text-xs font-semibold">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex rounded-xl bg-[#CBE6DB]/85 p-1 border border-[#59AA85]/40 text-[11px] sm:text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setPreset("clear")}
-                className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${sliderPos > 70
+                className={`px-3 sm:px-4 py-2 rounded-lg transition-all cursor-pointer text-center ${sliderPos > 70
                   ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white shadow-xs font-bold"
                   : "text-[#174236] hover:text-[#0D3328]"
                   }`}
               >
-                SWITCH TO CLEAR (ON)
+                CLEAR (ON)
               </button>
               <button
                 type="button"
                 onClick={() => setPreset("private")}
-                className={`px-4 py-2 rounded-lg transition-all cursor-pointer ${sliderPos < 30
+                className={`px-3 sm:px-4 py-2 rounded-lg transition-all cursor-pointer text-center ${sliderPos < 30
                   ? "bg-[#59AA85] text-white shadow-xs font-bold"
                   : "text-[#174236] hover:text-[#14533E]"
                   }`}
               >
-                SWITCH TO PRIVATE (OFF)
+                PRIVATE (OFF)
               </button>
             </div>
           </div>
 
           <div
-            className="relative aspect-[16/9] w-full max-w-full [container-type:inline-size] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#16382E] group shadow-inner border border-[#59AA85]/35"
+            className="relative aspect-[4/3] sm:aspect-[16/9] w-full max-w-full [container-type:inline-size] rounded-2xl overflow-hidden select-none touch-none cursor-ew-resize bg-[#16382E] group shadow-inner border border-[#59AA85]/35"
             onPointerDown={(e) => {
               setIsDragging(true);
               handlePointerMove(e);
@@ -180,9 +180,9 @@ export function SmartGlassDemo() {
                 className="object-cover"
                 sizes="(max-width: 1280px) 100vw, 1100px"
               />
-              <div className="absolute bottom-6 right-6 bg-[#0F2C24]/80 backdrop-blur-md text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/40">
-                <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
-                Private Mode (Power OFF)
+              <div className="absolute bottom-2.5 right-2.5 sm:bottom-6 sm:right-6 bg-[#0F2C24]/85 backdrop-blur-md text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-1.5 sm:gap-2 border border-[#59AA85]/40">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#66BEAE]" />
+                <span>Private (OFF)</span>
               </div>
             </div>
 
@@ -199,9 +199,9 @@ export function SmartGlassDemo() {
                   className="object-cover"
                   sizes="(max-width: 1280px) 100vw, 1100px"
                 />
-                <div className="absolute bottom-6 left-6 bg-[#E5F5EE]/90 backdrop-blur-md text-[#0D3328] px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-2 border border-[#59AA85]/45">
-                  <span className="w-2 h-2 rounded-full bg-[#286497]" />
-                  Clear View (Power ON)
+                <div className="absolute bottom-2.5 left-2.5 sm:bottom-6 sm:left-6 bg-[#E5F5EE]/92 backdrop-blur-md text-[#0D3328] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-1.5 sm:gap-2 border border-[#59AA85]/45">
+                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#286497]" />
+                  <span>Clear (ON)</span>
                 </div>
               </div>
             </div>
@@ -211,8 +211,8 @@ export function SmartGlassDemo() {
               className="absolute top-0 bottom-0 w-1 bg-[#DDF2E8] shadow-[0_0_15px_rgba(0,0,0,0.45)] pointer-events-none"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#E5F5EE] shadow-xl border-2 border-[#59AA85] flex items-center justify-center text-[#14533E] pointer-events-auto">
-                <SlidersHorizontal className="w-5 h-5 rotate-90" />
+              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#E5F5EE] shadow-xl border-2 border-[#59AA85] flex items-center justify-center text-[#14533E] pointer-events-auto">
+                <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5 rotate-90" />
               </div>
             </div>
           </div>

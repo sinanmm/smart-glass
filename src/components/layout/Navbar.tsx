@@ -40,21 +40,21 @@ export function Navbar() {
             {/* Logo: Brand emblem + typography crisp against luminous frosted green crystal */}
             <Link
               href="/"
-              className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59AA85] rounded-md shrink-0 min-w-0"
+              className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#59AA85] rounded-md shrink-0 min-w-0"
               aria-label="SG Smart Glass Home"
             >
-              <div className="relative w-[38px] sm:w-[48px] lg:w-[58px] h-[32px] sm:h-[40px] lg:h-[48px] transition-transform duration-200 group-hover:scale-[1.03] shrink-0">
+              <div className="relative w-[34px] sm:w-[48px] lg:w-[58px] h-[28px] sm:h-[40px] lg:h-[48px] transition-transform duration-200 group-hover:scale-[1.03] shrink-0">
                 <Image
                   src={siteConfig.logo.primary}
                   alt={siteConfig.logo.alt}
                   fill
                   priority
                   className="object-contain object-left drop-shadow-[0_1px_3px_rgba(13,51,40,0.22)]"
-                  sizes="(max-width: 640px) 38px, (max-width: 1024px) 48px, 58px"
+                  sizes="(max-width: 640px) 34px, (max-width: 1024px) 48px, 58px"
                 />
               </div>
               <div className="flex flex-col justify-center min-w-0">
-                <span className="text-[14px] sm:text-base lg:text-xl font-bold sm:font-extrabold tracking-tight text-[#0D3328] group-hover:text-[#286497] transition-colors leading-none whitespace-nowrap">
+                <span className="text-[13px] sm:text-base lg:text-xl font-extrabold tracking-tight text-[#0D3328] group-hover:text-[#286497] transition-colors leading-none whitespace-nowrap">
                   SG Smart Glass
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-semibold text-[#1B6B4F] tracking-wider uppercase mt-1 hidden sm:block">

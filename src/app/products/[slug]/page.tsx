@@ -221,18 +221,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </h2>
             </div>
 
-            <div className="rounded-2xl overflow-hidden glass-panel border border-[#59AA85]/35 shadow-sm">
-              <table className="w-full text-left text-sm">
+            <div className="rounded-2xl overflow-x-auto glass-panel border border-[#59AA85]/35 shadow-sm">
+              <table className="w-full text-left text-xs sm:text-sm">
                 <tbody className="divide-y divide-[#59AA85]/25">
                   {product.approvedSpecs.map((spec, idx) => (
                     <tr
                       key={idx}
                       className={idx % 2 === 0 ? "bg-[#E6F5EE]/75" : "bg-[#D5ECE2]/65"}
                     >
-                      <td className="py-3.5 px-6 font-semibold text-[#0D3328] w-1/3">
+                      <td className="py-3 px-4 sm:py-3.5 sm:px-6 font-semibold text-[#0D3328] w-[38%] sm:w-1/3">
                         {spec.label}
                       </td>
-                      <td className="py-3.5 px-6 text-[#244F42]">{spec.value}</td>
+                      <td className="py-3 px-4 sm:py-3.5 sm:px-6 text-[#244F42]">{spec.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -273,14 +273,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
                   {/* Right: Technical Features & Advantages Table */}
                   <div className={product.diagramImage ? "lg:col-span-8" : "lg:col-span-12"}>
-                    <div className="rounded-2xl overflow-hidden glass-panel border border-[#59AA85]/35 shadow-sm">
+                    <div className="rounded-2xl overflow-x-auto glass-panel border border-[#59AA85]/35 shadow-sm">
                       <table className="w-full text-left text-xs sm:text-sm">
                         <thead className="bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white">
                           <tr>
-                            <th className="py-3 px-5 font-bold tracking-wider uppercase text-xs w-2/5">
+                            <th className="py-3 px-3.5 sm:px-5 font-bold tracking-wider uppercase text-[11px] sm:text-xs w-[38%] sm:w-2/5">
                               Features
                             </th>
-                            <th className="py-3 px-5 font-bold tracking-wider uppercase text-xs w-3/5">
+                            <th className="py-3 px-3.5 sm:px-5 font-bold tracking-wider uppercase text-[11px] sm:text-xs w-[62%] sm:w-3/5">
                               Advantages
                             </th>
                           </tr>
@@ -291,10 +291,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                               key={idx}
                               className={idx % 2 === 0 ? "bg-[#E6F5EE]/75" : "bg-[#D5ECE2]/65"}
                             >
-                              <td className="py-3.5 px-5 font-bold text-[#14533E] align-top">
+                              <td className="py-3 px-3.5 sm:py-3.5 sm:px-5 font-bold text-[#14533E] align-top">
                                 {row.feature}
                               </td>
-                              <td className="py-3.5 px-5 text-[#244F42] leading-relaxed align-top">
+                              <td className="py-3 px-3.5 sm:py-3.5 sm:px-5 text-[#244F42] leading-relaxed align-top">
                                 {row.advantage}
                               </td>
                             </tr>

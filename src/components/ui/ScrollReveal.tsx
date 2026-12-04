@@ -87,8 +87,8 @@ export function ScrollRevealProvider() {
 
     observerRef.current = new IntersectionObserver(handleIntersect, {
       root: null,
-      rootMargin: "80px 0px 40px 0px",
-      threshold: 0.02,
+      rootMargin: "180px 0px 180px 0px",
+      threshold: 0,
     });
 
     const observeElements = (root: ParentNode = document) => {
@@ -100,8 +100,9 @@ export function ScrollRevealProvider() {
       const vh = window.innerHeight;
       elements.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh + 40 && rect.bottom > 0) {
+        if (rect.top <= vh + 140) {
           applyReveal(el);
+          observerRef.current?.unobserve(el);
         } else {
           observerRef.current?.observe(el);
         }
@@ -109,6 +110,20 @@ export function ScrollRevealProvider() {
     };
 
     observeElements();
+
+    let scrollRaf: number | null = null;
+    const handleViewportCheck = () => {
+      if (scrollRaf !== null) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        observeElements();
+      });
+    };
+
+    window.addEventListener("scroll", handleViewportCheck, { passive: true });
+    window.addEventListener("resize", handleViewportCheck, { passive: true });
+    window.addEventListener("orientationchange", handleViewportCheck, { passive: true });
+    const settleTimer = window.setTimeout(observeElements, 250);
 
     let rafId: number | null = null;
     const mutationObserver = new MutationObserver((mutations) => {
@@ -133,6 +148,11 @@ export function ScrollRevealProvider() {
     });
 
     return () => {
+      window.clearTimeout(settleTimer);
+      window.removeEventListener("scroll", handleViewportCheck);
+      window.removeEventListener("resize", handleViewportCheck);
+      window.removeEventListener("orientationchange", handleViewportCheck);
+      if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
       if (rafId !== null) cancelAnimationFrame(rafId);
       observerRef.current?.disconnect();
       mutationObserver.disconnect();

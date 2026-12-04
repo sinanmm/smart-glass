@@ -118,7 +118,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${dmSans.variable} scroll-smooth overflow-x-hidden max-w-[100vw]`}>
+    <html lang="en" className={`${manrope.variable} ${dmSans.variable} scroll-smooth overflow-x-clip`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -130,7 +130,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans text-[#0D3328] bg-[#DDF0E8] antialiased overflow-x-hidden max-w-[100vw]">
+      <body className="min-h-screen flex flex-col font-sans text-[#0D3328] bg-[#DDF0E8] antialiased overflow-x-clip">
         <ScrollRevealProvider />
         <Navbar />
         <main className="flex-1 pt-[66px] sm:pt-[78px] lg:pt-[88px]">{children}</main>

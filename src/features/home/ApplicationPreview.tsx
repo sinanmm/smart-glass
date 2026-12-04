@@ -8,7 +8,7 @@ import { applications } from "@/content/applications";
 
 export function ApplicationPreview() {
   return (
-    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-white border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Architectural Portfolio"
@@ -26,11 +26,11 @@ export function ApplicationPreview() {
               All Applications
             </Button>
           }
-          className="mb-14"
+          className="mb-8 sm:mb-14"
         />
 
         {/* 7 Application Cards Grid */}
-        <div data-reveal-group data-reveal-stagger="40" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-reveal-group data-reveal-stagger="40" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {applications.map((item) => {
             return (
               <Link

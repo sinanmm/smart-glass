@@ -160,13 +160,13 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
               <span>{siteConfig.contact.email}</span>
             </a>
             <a
-              href={siteConfig.contact.address.googleMapsUrl}
+              href={siteConfig.contact.address.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-2 pt-1 text-[11px] text-[#2B594B] hover:text-[#286497] transition-colors"
+              className="flex items-start gap-2 pt-1 text-[11px] font-semibold text-[#14533E] hover:text-[#286497] transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-[#1B6B4F] shrink-0 mt-0.5" />
-              <span>{siteConfig.contact.address.city}, {siteConfig.contact.address.state} (Open in Maps)</span>
+              <span>{siteConfig.contact.address.city}, {siteConfig.contact.address.state} (Get Directions)</span>
             </a>
           </div>
         </div>

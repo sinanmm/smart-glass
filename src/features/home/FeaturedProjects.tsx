@@ -18,7 +18,7 @@ export function FeaturedProjects() {
       : projects.filter((project) => project.category === selectedCategory);
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-ice border-b border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-ice border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Featured Works"
@@ -36,11 +36,11 @@ export function FeaturedProjects() {
               View Project Portfolio
             </Button>
           }
-          className="mb-10"
+          className="mb-7 sm:mb-10"
         />
 
         {/* Sector Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-10 pb-5 border-b border-[#59AA85]/25">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-7 sm:mb-10 pb-4 sm:pb-5 border-b border-[#59AA85]/25">
           {projectCategories.map((category) => {
             const count =
               category === "All"
@@ -53,7 +53,7 @@ export function FeaturedProjects() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
                   isActive
                     ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white shadow-sm"
                     : "bg-[#E6F5EE]/85 text-[#1B4F40] hover:text-[#0D3328] hover:bg-[#D5ECE2] border border-[#59AA85]/35"

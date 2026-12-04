@@ -47,7 +47,7 @@ export function ProductFeatures() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-white border-b border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-white border-b border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Engineered Performance"
@@ -55,17 +55,17 @@ export function ProductFeatures() {
           title="Designed for Modern Architecture"
           description="Every SG Smart Glass installation combines architectural aesthetics with proven technical qualities designed for residential and commercial longevity."
           align="left"
-          className="mb-14"
+          className="mb-8 sm:mb-14"
         />
 
-        <div data-reveal-group data-reveal-stagger="45" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div data-reveal-group data-reveal-stagger="45" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.claim}
                 data-reveal="card"
-                className="group p-8 rounded-3xl text-card-elevated flex flex-col justify-between"
+                className="group p-6 sm:p-8 rounded-3xl text-card-elevated flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">

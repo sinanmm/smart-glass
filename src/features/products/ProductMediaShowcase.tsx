@@ -140,9 +140,9 @@ export function ProductMediaShowcase({
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 700px"
             />
-            <div className="absolute bottom-4 right-4 bg-[#0F2C24]/88 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#59AA85]/40">
-              <span className="w-2 h-2 rounded-full bg-[#66BEAE]" />
-              Private Mode (OFF)
+            <div className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 bg-[#0F2C24]/88 backdrop-blur-md text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#59AA85]/40">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#66BEAE]" />
+              <span>Private (OFF)</span>
             </div>
           </div>
 
@@ -160,9 +160,9 @@ export function ProductMediaShowcase({
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 700px"
               />
-              <div className="absolute bottom-4 left-4 bg-[#E5F5EE]/92 backdrop-blur-md text-[#0D3328] px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#59AA85]/45">
-                <span className="w-2 h-2 rounded-full bg-[#286497]" />
-                Clear Mode (ON)
+              <div className="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 bg-[#E5F5EE]/92 backdrop-blur-md text-[#0D3328] px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5 border border-[#59AA85]/45">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#286497]" />
+                <span>Clear (ON)</span>
               </div>
             </div>
           </div>

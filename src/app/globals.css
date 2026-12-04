@@ -29,8 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
 }
 
 body {
@@ -41,8 +40,7 @@ body {
     linear-gradient(180deg, #E5F5EE 0%, #D2EAE0 50%, #DCF0E7 100%);
   color: #0D3328;
   font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -277,11 +275,18 @@ h6 {
   transform: translateY(-6px) scale(1.012);
 }
 
-/* Reduced motion accessibility */
+/* Never leave elements hidden on mobile viewports or when reduced motion is preferred */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal],
+  .js-reveal [data-reveal]:not(.is-revealed) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
     transition: none !important;
   }
 

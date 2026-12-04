@@ -43,7 +43,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       md: "text-sm tracking-wide px-5 py-2.5 gap-2",
       lg: "text-base tracking-wide px-7 py-3.5 gap-2.5",
       responsive:
-        "text-xs sm:text-sm tracking-wide px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 gap-1.5 sm:gap-2",
+        "text-[11px] sm:text-sm tracking-wide px-2.5 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-2.5 gap-1 sm:gap-2",
     };
 
     const variantStyles = {

@@ -64,12 +64,12 @@ export function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-ice border-b border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-ice border-b border-[#59AA85]/25">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Visual Asset and Experience Card */}
           <div data-reveal="card" data-reveal-delay="0" className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#59AA85]/40 aspect-[4/5] bg-[#C6E3D7]">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#59AA85]/40 aspect-[4/4.2] sm:aspect-[4/5] bg-[#C6E3D7]">
               <Image
                 src="/images/about/facility.jpg"
                 alt="SG Smart Glass precision film preparation and testing unit"

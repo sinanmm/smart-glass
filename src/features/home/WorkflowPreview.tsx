@@ -39,7 +39,7 @@ export function WorkflowPreview() {
   ];
 
   return (
-    <section className="py-20 lg:py-28 crystal-section-ice border-y border-[#59AA85]/25">
+    <section className="py-12 sm:py-18 lg:py-26 crystal-section-ice border-y border-[#59AA85]/25">
       <Container>
         <SectionHeading
           badge="Seamless Project Execution"
@@ -47,7 +47,7 @@ export function WorkflowPreview() {
           title="From Planning to Smart Privacy"
           description="A disciplined, step-by-step workflow ensuring seamless coordination between architects, glass suppliers, electrical contractors, and SG technicians."
           align="center"
-          className="mb-16"
+          className="mb-10 sm:mb-16"
         />
 
         {/* Desktop Horizontal Timeline / Mobile Vertical Timeline */}
@@ -55,7 +55,7 @@ export function WorkflowPreview() {
           {/* Connecting line for desktop */}
           <div className="hidden lg:block absolute top-1/2 left-8 right-8 -translate-y-8 h-0.5 bg-gradient-to-r from-[#59AA85]/35 via-[#3E8E88]/70 to-[#286497]/35 pointer-events-none" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 relative z-10">
             {steps.map((step) => {
               const Icon = step.icon;
               return (
