@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { allProducts, getProductBySlug } from "@/content/products";
 import { siteConfig } from "@/content/siteConfig";
+import { ProductMediaShowcase } from "@/features/products/ProductMediaShowcase";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -108,33 +109,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <section className="py-12 lg:py-20 crystal-section-white">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left: Product Media */}
-            <div data-reveal="card" className="lg:col-span-7 space-y-4">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-[#16382E] border border-[#59AA85]/35 shadow-lg">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 700px"
-                />
-                {product.badge && (
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="teal" size="sm">
-                      {product.badge}
-                    </Badge>
-                  </div>
-                )}
-              </div>
+            {/* Left: Interactive Product Comparison / Profile Site & Hardware Gallery */}
+            <div className="lg:col-span-7 space-y-4">
+              <ProductMediaShowcase
+                productName={product.name}
+                category={product.category}
+                badge={product.badge}
+                primaryImage={product.image}
+                clearImage={product.clearImage}
+                privateImage={product.privateImage}
+                siteImage={product.siteImage}
+                galleryItems={product.galleryItems}
+              />
 
               {/* Verified Preparation Note */}
               <div className="p-4 rounded-xl bg-[#CFEADF]/85 border border-[#59AA85]/40 text-xs text-[#1B493B] flex items-start gap-3">
                 <Sparkles className="w-4 h-4 text-[#14533E] shrink-0 mt-0.5" />
                 <p>
-                  Every panel is custom prepared, precision-cut, and tested at our specialized
-                  preparation and quality facility according to confirmed architectural
-                  measurements.
+                  {product.category === "smart-film"
+                    ? "Drag the slider or tap the mode buttons above to compare Clear (Power ON) and Private (Power OFF) states. Every panel is precision-cut and tested to confirmed site dimensions."
+                    : "Preview both the installed architectural site application and close-up extruded aluminium profile geometry above. Engineered for fast, durable glass partition mounting."}
                 </p>
               </div>
             </div>

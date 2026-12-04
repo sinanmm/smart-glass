@@ -32,7 +32,7 @@ export const applications: ApplicationItem[] = [
       "Modern corporate image that impresses clients and stakeholders",
       "Integrates with room scheduling systems and automation",
     ],
-    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin Pro"],
+    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin-pro & U-pro"],
   },
   {
     id: "residential",
@@ -101,7 +101,7 @@ export const applications: ApplicationItem[] = [
       "Zero dust accumulation, ideal for sterile environments",
       "Sound-dampening architectural configuration",
     ],
-    idealProducts: ["SG 91% Clear View", "SG 89% Clear View", "Twin Pro"],
+    idealProducts: ["SG 91% Clear View", "SG 89% Clear View", "Twin-pro & U-pro"],
   },
   {
     id: "education",
@@ -126,7 +126,7 @@ export const applications: ApplicationItem[] = [
       "Hygienic, easy-to-sanitize non-porous glass eliminating allergen-trapping curtains",
       "Blocks 99% of UV rays while maximizing natural daylight illumination",
     ],
-    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin Pro"],
+    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin-pro & U-pro"],
   },
   {
     id: "retail-showrooms",
@@ -172,6 +172,6 @@ export const applications: ApplicationItem[] = [
       "Heat reduction and UV protection for glazed overhead structures",
       "Over 35 years of parent industry expertise in glass technology",
     ],
-    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin Pro"],
+    idealProducts: ["SG 95% Clear View", "SG 91% Clear View", "Twin-pro & U-pro"],
   },
 ];

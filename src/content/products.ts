@@ -8,7 +8,11 @@ export interface Product {
   description: string;
   fullDescription: string;
   image: string;
+  clearImage?: string;
+  privateImage?: string;
+  siteImage?: string;
   galleryImages?: string[];
+  galleryItems?: { src: string; label: string }[];
   features: string[];
   approvedSpecs: { label: string; value: string }[];
   applications: string[];
@@ -31,6 +35,8 @@ export const smartFilmVariants: Product[] = [
     fullDescription:
       "SG 95% Clear View is specifically selected for spaces requiring superior optical transparency in its active clear state. Ideal for executive boardrooms, luxury residential living spaces, and storefronts where open sightlines and maximum daylight transmission are paramount. Switches instantaneously to a fully private frosted surface at the touch of a switch.",
     image: "/images/products/sg95-clear-view.jpg",
+    clearImage: "/images/products/sg95-clear-view.jpg",
+    privateImage: "/images/products/sg95-private-mode.jpg",
     features: [
       "Ultra-clear optical visibility in transparent state (95% clarity tier)",
       "Instantaneous switch between open clarity and total privacy in < 100ms",
@@ -68,6 +74,8 @@ export const smartFilmVariants: Product[] = [
     fullDescription:
       "SG 91% Clear View is the versatile architectural standard for commercial offices, hotels, and residential projects. It balances high visual clarity in the powered-on state with full privacy diffusion in the frosted mode.",
     image: "/images/products/sg91-clear-view.jpg",
+    clearImage: "/images/products/sg91-clear-view.jpg",
+    privateImage: "/images/products/sg91-private-mode.jpg",
     features: [
       "Balanced architectural clarity and privacy diffusion (91% clarity tier)",
       "Switchable transparency and privacy on demand in under 0.1s",
@@ -105,7 +113,9 @@ export const smartFilmVariants: Product[] = [
       "A reliable and cost-effective smart glass option suitable for multiple interior partition applications.",
     fullDescription:
       "SG 89% Clear View provides dependable privacy performance for interior partitions where high-contrast frosted privacy is required while maintaining natural ambient light distribution throughout the space.",
-    image: "/images/products/sg89-clear-view.jpg",
+    image: "/images/products/sg89-clear-mode.jpg",
+    clearImage: "/images/products/sg89-clear-mode.jpg",
+    privateImage: "/images/products/sg89-clear-view.jpg",
     features: [
       "Cost-effective switchable privacy solution (89% clarity tier)",
       "Consistent light diffusion and rapid frosted privacy",
@@ -140,6 +150,8 @@ export const smartFilmVariants: Product[] = [
     fullDescription:
       "SG Black Tinted Smart Film introduces a modern dark charcoal aesthetic suited for darker interior colour palettes, private cinema rooms, modern hospitality lounges, and executive suites requiring deeper tone and controlled glare.",
     image: "/images/products/sg-black-tinted.jpg",
+    clearImage: "/images/products/sg-black-tinted.jpg",
+    privateImage: "/images/products/sg-black-tinted-private.jpg",
     features: [
       "Deep tinted appearance complementing dark architectural finishes",
       "Switchable between tinted transparency and dark frosted privacy",
@@ -168,20 +180,27 @@ export const glassProfiles: Product[] = [
   {
     id: "twin-pro",
     slug: "twin-pro",
-    name: "Twin Pro",
+    name: "Twin-pro & U-pro",
     category: "glass-profiles",
     categoryLabel: "Architectural Profile System",
     tagline: "Solid Aluminium Architectural Profile System for Dry Glazing",
     description:
       "Unique profile design with dry glazing mechanism, 50mm deeper inner cavity, and contoured EPDM gaskets for 8mm, 10mm & 12mm glass partitions.",
     fullDescription:
-      "Twin Pro is a premier solid aluminium architectural profile system engineered by Technical Glass and Glazing India Private Limited for high-performance architectural glass partitions and dry-glazed installations. Utilizing a unique twinpro mechanism with dry glazing (no glue or silicon required), Twin Pro features a 50mm deeper inner cavity (both height and width) permitting higher glass tolerances, effortless assembly, and acoustic soundproofing via contoured EPDM gaskets.",
+      "Twin-pro & U-pro is a premier paired solid aluminium architectural profile system engineered by Technical Glass and Glazing India Private Limited for high-performance glass partitions and dry-glazed installations. Combining the U-Pro upper track and Twin-pro lower locking channel with dry glazing (no glue or silicone required), it features a 50mm deeper inner cavity permitting higher glass tolerances, effortless assembly, and acoustic soundproofing via contoured EPDM gaskets.",
     image: "/images/products/twin-pro.jpg",
+    siteImage: "/images/products/twin-pro-site.jpg",
     galleryImages: [
-      "/images/products/twin-pro-installation.jpg",
-      "/images/products/twin-pro-diagram.png",
+      "/images/products/twin-pro-site.jpg",
+      "/images/products/twin-pro.jpg",
       "/images/products/twin-pro-disassembled.jpg",
-      "/images/products/profiles-side-by-side.jpg",
+      "/images/products/twin-pro-diagram.png",
+    ],
+    galleryItems: [
+      { src: "/images/products/twin-pro-site.jpg", label: "Site Installation" },
+      { src: "/images/products/twin-pro.jpg", label: "Twin-pro & U-pro Profiles" },
+      { src: "/images/products/twin-pro-disassembled.jpg", label: "Dry-Glazing Mechanism" },
+      { src: "/images/products/twin-pro-diagram.png", label: "Sectional Diagram" },
     ],
     diagramImage: "/images/products/twin-pro-diagram.png",
     features: [
@@ -273,10 +292,19 @@ export const glassProfiles: Product[] = [
       "Minimalist ultra-slim channel profile system delivering clean visual lines and maximum exposed glass area for single-glazed partitions.",
     fullDescription:
       "Slim Pro offers an ultra-minimalist perimeter profile for all glass installations. With slim sightlines, it allows the glass to remain the pure visual focal point of the space while maintaining robust structural support, integrated rubber gasket cushioning, and clean architectural alignment.",
-    image: "/images/products/slim-pro.jpg",
+    image: "/images/products/slim-pro-v2.jpg",
+    siteImage: "/images/products/slim-pro-site.jpg",
     galleryImages: [
-      "/images/products/profiles-side-by-side.jpg",
+      "/images/products/slim-pro-site.jpg",
+      "/images/products/slim-pro-v2.jpg",
       "/images/products/profiles-cross-section.jpg",
+      "/images/products/profiles-side-by-side.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/products/slim-pro-site.jpg", label: "Site Installation" },
+      { src: "/images/products/slim-pro-v2.jpg", label: "Slim-Pro U-Channel" },
+      { src: "/images/products/profiles-cross-section.jpg", label: "Cross-Section View" },
+      { src: "/images/products/profiles-side-by-side.jpg", label: "Profile Comparison" },
     ],
     features: [
       "Ultra-slim minimalist perimeter frame profile",

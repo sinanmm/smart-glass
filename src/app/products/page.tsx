@@ -12,7 +12,7 @@ import { FinalCTA } from "@/features/home/FinalCTA";
 export const metadata: Metadata = {
   title: "Smart Glass Products & PDLC Smart Film Variants",
   description:
-    "Explore 95%, 91% and 89% Clear View smart film variants, Black Tinted Smart Film, and engineered Twin Pro snap-fit and Slim Pro glass profiles from SG Smart Glass.",
+    "Explore 95%, 91% and 89% Clear View smart film variants, Black Tinted Smart Film, and engineered Twin-pro & U-pro dry-glazing and Slim Pro glass profiles from SG Smart Glass.",
 };
 
 export default function ProductsPage() {
