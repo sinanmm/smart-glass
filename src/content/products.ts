@@ -292,17 +292,17 @@ export const glassProfiles: Product[] = [
       "Minimalist ultra-slim channel profile system delivering clean visual lines and maximum exposed glass area for single-glazed partitions.",
     fullDescription:
       "Slim Pro offers an ultra-minimalist perimeter profile for all glass installations. With slim sightlines, it allows the glass to remain the pure visual focal point of the space while maintaining robust structural support, integrated rubber gasket cushioning, and clean architectural alignment.",
-    image: "/images/products/slim-pro-v2.jpg",
+    image: "/images/products/slim-pro-white.jpg",
     siteImage: "/images/products/slim-pro-site.jpg",
     galleryImages: [
       "/images/products/slim-pro-site.jpg",
-      "/images/products/slim-pro-v2.jpg",
+      "/images/products/slim-pro-white.jpg",
       "/images/products/profiles-cross-section.jpg",
       "/images/products/profiles-side-by-side.jpg",
     ],
     galleryItems: [
       { src: "/images/products/slim-pro-site.jpg", label: "Site Installation" },
-      { src: "/images/products/slim-pro-v2.jpg", label: "Slim-Pro U-Channel" },
+      { src: "/images/products/slim-pro-white.jpg", label: "Slim-Pro U-Channel" },
       { src: "/images/products/profiles-cross-section.jpg", label: "Cross-Section View" },
       { src: "/images/products/profiles-side-by-side.jpg", label: "Profile Comparison" },
     ],
