@@ -76,6 +76,14 @@ export const siteConfig = {
     whatsapp: "https://wa.me/918714933307",
   },
 
+  // Shared Google Drive Project Archive
+  projectDrive: {
+    folderId: "1ueBpyZZSaEQs1oMuxbjrTIf_k93PxQyg",
+    url: "https://drive.google.com/drive/folders/1ueBpyZZSaEQs1oMuxbjrTIf_k93PxQyg?usp=sharing",
+    embedGridUrl: "https://drive.google.com/embeddedfolderview?id=1ueBpyZZSaEQs1oMuxbjrTIf_k93PxQyg#grid",
+    embedListUrl: "https://drive.google.com/embeddedfolderview?id=1ueBpyZZSaEQs1oMuxbjrTIf_k93PxQyg#list",
+  },
+
   // Experience & Positioning
   experience: {
     years: "35+",

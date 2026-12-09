@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { projects, projectCategories, ProjectCategory } from "@/content/projects";
+import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 
 export function FeaturedProjects() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All");
@@ -150,6 +151,9 @@ export function FeaturedProjects() {
             </Link>
           ))}
         </div>
+
+        {/* Google Drive Full Project Repository Portal */}
+        <ProjectDriveVault defaultOpen={false} className="mt-10 sm:mt-14" />
       </Container>
     </section>
   );

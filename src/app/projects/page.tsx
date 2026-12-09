@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { projects } from "@/content/projects";
 import { ProjectGallery } from "@/features/projects/ProjectGallery";
+import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function ProjectsPage() {
       <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
           <ProjectGallery initialProjects={projects} />
+          <ProjectDriveVault defaultOpen={true} className="mt-16" />
         </Container>
       </section>
 
