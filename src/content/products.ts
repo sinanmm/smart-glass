@@ -113,9 +113,9 @@ export const smartFilmVariants: Product[] = [
       "A reliable and cost-effective smart glass option suitable for multiple interior partition applications.",
     fullDescription:
       "SG 89% Clear View provides dependable privacy performance for interior partitions where high-contrast frosted privacy is required while maintaining natural ambient light distribution throughout the space.",
-    image: "/images/products/sg89-clear-mode.jpg",
+    image: "/sg89-clear-view1.jpg",
     clearImage: "/images/products/sg89-clear-mode.jpg",
-    privateImage: "/images/products/sg89-clear-view.jpg",
+    privateImage: "/sg89-clear-view1.jpg",
     features: [
       "Cost-effective switchable privacy solution (89% clarity tier)",
       "Consistent light diffusion and rapid frosted privacy",
