@@ -24,6 +24,7 @@ export const siteConfig = {
   // Contact Information (Primary source: PDF Website Development Brief)
   contact: {
     email: "info@sgsmartglass.com",
+    salesEmail: "sales@sgsmartglass.com",
     indiaPrimary: {
       display: "+91 87149 33307",
       tel: "+918714933307",

@@ -88,7 +88,7 @@ Target Inbox: ${siteConfig.contact.email}
           },
           body: JSON.stringify({
             from: process.env.EMAIL_FROM || "SG Smart Glass <onboarding@resend.dev>",
-            to: process.env.EMAIL_TO || siteConfig.contact.email,
+            to: process.env.EMAIL_TO || [siteConfig.contact.email, siteConfig.contact.salesEmail],
             reply_to: validatedData.email || undefined,
             subject: emailSubject,
             text: emailBody,

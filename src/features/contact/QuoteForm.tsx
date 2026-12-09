@@ -86,11 +86,15 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
 
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
       siteConfig.contact.email
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    )}&cc=${encodeURIComponent(siteConfig.contact.salesEmail)}&su=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
 
     const mailtoUrl = `mailto:${encodeURIComponent(
       siteConfig.contact.email
-    )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    )}?cc=${encodeURIComponent(siteConfig.contact.salesEmail)}&subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
 
     // Directly open Gmail in a new tab with the filled data
     try {
@@ -227,7 +231,8 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
         <h3 className="text-2xl font-bold text-[#0D3328]">Request a Project Quote</h3>
         <p className="text-xs text-[#244F42] mt-1">
           Provide your project requirements to generate an enquiry email directly to{" "}
-          <strong className="text-[#14533E]">{siteConfig.contact.email}</strong>.
+          <strong className="text-[#14533E]">{siteConfig.contact.email}</strong> &amp;{" "}
+          <strong className="text-[#14533E]">{siteConfig.contact.salesEmail}</strong>.
         </p>
       </div>
 
@@ -462,10 +467,13 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
       </div>
 
       {/* Guarantee & Email Destination Note */}
-      <p className="text-[11px] text-[#2B594B] text-center pt-2 flex items-center justify-center gap-1.5">
+      <p className="text-[11px] text-[#2B594B] text-center pt-2 flex flex-wrap items-center justify-center gap-1.5">
         <Shield className="w-3.5 h-3.5 text-[#1B6B4F]" />
-        Clicking &quot;Get a Quote&quot; directly opens Gmail with your prefilled details addressed to{" "}
-        <span className="text-[#14533E] font-medium">{siteConfig.contact.email}</span>.
+        <span>
+          Clicking &quot;Get a Quote&quot; opens Gmail addressed to{" "}
+          <span className="text-[#14533E] font-medium">{siteConfig.contact.email}</span> &amp;{" "}
+          <span className="text-[#14533E] font-medium">{siteConfig.contact.salesEmail}</span>.
+        </span>
       </p>
     </form>
   );

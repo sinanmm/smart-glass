@@ -186,22 +186,28 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
               {/* Email & WhatsApp Quick Row (Dark Highlighted Crystal Cards) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="p-5 rounded-2xl bg-gradient-to-br from-[#0B2E24] via-[#113F32] to-[#184859] border border-[#59AA85]/60 text-white shadow-[0_14px_32px_-8px_rgba(13,51,40,0.40)] hover:border-[#7CD4AC] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-3.5"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-[#59AA85]/20 border border-[#59AA85]/55 flex items-center justify-center text-[#8BE3BC] shrink-0">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#0B2E24] via-[#113F32] to-[#184859] border border-[#59AA85]/60 text-white shadow-[0_14px_32px_-8px_rgba(13,51,40,0.40)] hover:border-[#7CD4AC] hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-[#59AA85]/20 border border-[#59AA85]/55 flex items-center justify-center text-[#8BE3BC] shrink-0 mt-0.5">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div className="truncate">
+                  <div className="min-w-0">
                     <span className="text-[11px] font-bold text-[#8BE3BC] uppercase tracking-wider block">
-                      Email Inbox
+                      Email Inboxes
                     </span>
-                    <span className="text-xs font-semibold text-white truncate block">
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="text-xs font-semibold text-white hover:text-[#8BE3BC] truncate block mt-0.5"
+                    >
                       {siteConfig.contact.email}
-                    </span>
+                    </a>
+                    <a
+                      href={`mailto:${siteConfig.contact.salesEmail}`}
+                      className="text-xs font-semibold text-[#D6F2E4] hover:text-[#8BE3BC] truncate block mt-1"
+                    >
+                      {siteConfig.contact.salesEmail}
+                    </a>
                   </div>
-                </a>
+                </div>
 
                 <a
                   href={siteConfig.contact.whatsapp.url}

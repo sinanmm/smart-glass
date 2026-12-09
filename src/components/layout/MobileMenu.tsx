@@ -152,13 +152,23 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
               <Phone className="w-3.5 h-3.5 text-[#1B6B4F]" />
               <span>{siteConfig.contact.indiaPrimary.display}</span>
             </a>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="flex items-center gap-2 hover:text-[#286497]"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#1B6B4F]" />
-              <span>{siteConfig.contact.email}</span>
-            </a>
+            <div className="flex items-start gap-2">
+              <Mail className="w-3.5 h-3.5 text-[#1B6B4F] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="hover:text-[#286497] block"
+                >
+                  {siteConfig.contact.email}
+                </a>
+                <a
+                  href={`mailto:${siteConfig.contact.salesEmail}`}
+                  className="hover:text-[#286497] block"
+                >
+                  {siteConfig.contact.salesEmail}
+                </a>
+              </div>
+            </div>
             <a
               href={siteConfig.contact.address.directionsUrl}
               target="_blank"

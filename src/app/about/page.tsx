@@ -545,9 +545,17 @@ export default function AboutPage() {
                     <a href="tel:+918714799907" className="hover:text-[#286497] font-medium">+91 8714 799 907</a>,{" "}
                     <a href="tel:+918714922207" className="hover:text-[#286497] font-medium">+91 8714 922 207</a>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-start gap-2">
                     <span className="font-semibold text-[#0D3328]">Email:</span>
-                    <a href="mailto:info@sgsmartglass.com" className="hover:text-[#286497] font-medium">info@sgsmartglass.com</a>
+                    <div className="flex flex-wrap gap-x-2 gap-y-0.5">
+                      <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#286497] font-medium">
+                        {siteConfig.contact.email}
+                      </a>
+                      <span className="text-[#59AA85]">|</span>
+                      <a href={`mailto:${siteConfig.contact.salesEmail}`} className="hover:text-[#286497] font-medium">
+                        {siteConfig.contact.salesEmail}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

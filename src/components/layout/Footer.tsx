@@ -266,14 +266,22 @@ export function Footer() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 pt-1">
-                  <Mail className="w-4 h-4 text-[#1B6B4F] shrink-0" />
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="text-xs font-medium text-[#0D3328] hover:text-[#286497]"
-                  >
-                    {siteConfig.contact.email}
-                  </a>
+                <div className="flex items-start gap-2.5 pt-1">
+                  <Mail className="w-4 h-4 text-[#1B6B4F] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="text-xs font-medium text-[#0D3328] hover:text-[#286497] block"
+                    >
+                      {siteConfig.contact.email}
+                    </a>
+                    <a
+                      href={`mailto:${siteConfig.contact.salesEmail}`}
+                      className="text-xs font-medium text-[#0D3328] hover:text-[#286497] block"
+                    >
+                      {siteConfig.contact.salesEmail}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

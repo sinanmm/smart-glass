@@ -53,19 +53,17 @@ export function FeaturedProjects() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
-                  isActive
-                    ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white shadow-sm"
-                    : "bg-[#E6F5EE]/85 text-[#1B4F40] hover:text-[#0D3328] hover:bg-[#D5ECE2] border border-[#59AA85]/35"
-                }`}
+                className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${isActive
+                  ? "bg-gradient-to-r from-[#3C9A73] to-[#286497] text-white shadow-sm"
+                  : "bg-[#E6F5EE]/85 text-[#1B4F40] hover:text-[#0D3328] hover:bg-[#D5ECE2] border border-[#59AA85]/35"
+                  }`}
               >
                 <span>{category}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-[#CBE6DB] text-[#14533E]"
-                  }`}
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-[#CBE6DB] text-[#14533E]"
+                    }`}
                 >
                   {count}
                 </span>

@@ -24,6 +24,7 @@ export function ClientLogos() {
     { name: "JUSPAID", file: "/images/clients/justpaid.png" },
     { name: "ICL Fincorp", file: "/images/clients/icl-fincorp.png" },
     { name: "Manappuram Finance", file: "/images/clients/manappuram-finance.png" },
+    { name: "Ramada by Wyndham", file: "/images/clients/ramada-by-wyndham.png" },
   ];
 
   const testimonials = [
@@ -104,7 +105,7 @@ export function ClientLogos() {
                   key={client.name}
                   href={`/projects/${client.slug}`}
                   data-reveal="scale"
-                  className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85] hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(20,83,62,0.18)] transition-all duration-300 cursor-pointer relative max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                  className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85] hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_14px_28px_-6px_rgba(20,83,62,0.18)] transition-all duration-300 cursor-pointer relative"
                   title={`View ${client.name} Project Case Study`}
                 >
                   {logoContent}
@@ -116,7 +117,7 @@ export function ClientLogos() {
               <div
                 key={client.name}
                 data-reveal="scale"
-                className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85]/80 hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_12px_24px_-6px_rgba(20,83,62,0.15)] transition-all duration-300 max-sm:last:col-span-2 max-sm:last:max-w-[calc(50%-8px)] max-sm:last:mx-auto max-sm:last:w-full"
+                className="group flex items-center justify-center p-3.5 sm:p-4 h-22 sm:h-24 rounded-2xl bg-gradient-to-br from-[#F4FBF8]/95 to-[#E1F3EB]/88 backdrop-blur-md border border-[#59AA85]/35 shadow-[0_6px_20px_-4px_rgba(20,83,62,0.10),inset_0_1px_0_rgba(255,255,255,0.85)] hover:border-[#59AA85]/80 hover:from-[#FFFFFF] hover:to-[#EBF8F2] hover:-translate-y-1 hover:shadow-[0_12px_24px_-6px_rgba(20,83,62,0.15)] transition-all duration-300"
               >
                 {logoContent}
               </div>
