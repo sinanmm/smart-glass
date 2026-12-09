@@ -299,9 +299,6 @@ export function Footer() {
               <Link href="/contact" className="hover:text-[#0D3328]">
                 Get a Quote
               </Link>
-              <span className="text-[#3C7060]">
-                Official Brand: SG Smart Glass
-              </span>
             </div>
           </div>
         </Container>

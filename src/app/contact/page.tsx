@@ -76,9 +76,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <h2 className="text-xl sm:text-2xl font-bold text-[#0D3328]">
                   {siteConfig.legalCompanyName}
                 </h2>
-                <p className="text-xs text-[#2B594B] mt-1">
-                  Official Smart Glass Brand: {siteConfig.brandName}
-                </p>
               </div>
 
               {/* Head Office Address (Dark Highlighted Crystal Card) */}
