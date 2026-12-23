@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Contact SG Smart Glass | Smart Glass Consultation & Quote",
   description:
     "Contact Technical Glass and Glazing India Private Limited for smart glass, switchable privacy glass and PDLC smart film enquiries across the region and the UAE.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 interface ContactPageProps {

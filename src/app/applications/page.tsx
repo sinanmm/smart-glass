@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Smart Glass Applications & Installation",
   description:
     "See smart glass for offices, homes, hospitality, healthcare and more. Learn about PDLC smart film preparation and installation coordination.",
+  alternates: {
+    canonical: "/applications",
+  },
 };
 
 export default function ApplicationsPage() {

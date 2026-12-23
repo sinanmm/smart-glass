@@ -1,10 +1,16 @@
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sgsmartglass.com").replace(/\/+$/, "");
+const canonicalSiteUrl =
+  rawSiteUrl === "https://sgsmartglass.com" || rawSiteUrl === "http://sgsmartglass.com"
+    ? "https://www.sgsmartglass.com"
+    : rawSiteUrl;
+
 export const siteConfig = {
   brandName: "SG Smart Glass",
   legalCompanyName: "Technical Glass and Glazing India Private Limited",
   tagline: "SMART GLASS. SMARTER PRIVACY.",
   description:
     "Discover SG Smart Glass for switchable privacy, powered by PDLC smart film. Explore variants, applications and professional installation.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sgsmartglass.com",
+  url: canonicalSiteUrl,
   
   // Logos
   logo: {

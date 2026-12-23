@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Smart Glass Projects & Installations",
   description:
     "Explore SG Smart Glass projects featuring switchable privacy glass and PDLC smart film applications across commercial, residential, and healthcare sectors.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

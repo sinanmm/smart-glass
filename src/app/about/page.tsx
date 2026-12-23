@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   title: "About Us | Technical Glass and Glazing India Private Limited | SG Smart Glass",
   description:
     "Learn about Technical Glass and Glazing India Private Limited, our Dubai parent company Century Toughened Glass & Broadway Group with 35+ years experience, and SG Smart Glass.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

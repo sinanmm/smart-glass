@@ -22,6 +22,9 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Smart Glass & PDLC Smart Film Solutions | SG Smart Glass",
     template: "%s | SG Smart Glass",

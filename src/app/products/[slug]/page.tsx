@@ -44,9 +44,13 @@ export async function generateMetadata({
   return {
     title: `${product.name} | Smart Glass Solutions`,
     description: product.description,
+    alternates: {
+      canonical: `/products/${slug}`,
+    },
     openGraph: {
       title: `${product.name} | SG Smart Glass`,
       description: product.description,
+      url: `/products/${slug}`,
       images: [{ url: product.image }],
     },
   };
