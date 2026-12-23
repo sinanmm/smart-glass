@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   AlertCircle,
   MessageCircle,
-  Shield,
   Mail,
   ExternalLink,
 } from "lucide-react";
@@ -118,7 +117,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
 
     setIsLoading(false);
     setServerSuccess({
-      message: `Gmail has been opened with your pre-filled project details addressed to ${siteConfig.contact.email}. Please review and click send in Gmail to deliver your enquiry.`,
+      message: `Your project details have been prepared for our engineering desk. Please review and send the message in your email window to complete your enquiry.`,
       leadId: `SG-${Date.now().toString(36).toUpperCase()}`,
       gmailUrl,
       mailtoUrl,
@@ -134,7 +133,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
 
         <div>
           <span className="text-xs font-bold text-[#1B6B4F] uppercase tracking-wider block mb-1">
-            Opening Gmail • {siteConfig.contact.email}
+            Quotation Enquiry Ready
           </span>
           <h3 className="text-2xl font-bold text-[#0D3328]">
             Enquiry Prepared for {formData.fullName}
@@ -230,9 +229,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
       <div>
         <h3 className="text-2xl font-bold text-[#0D3328]">Request a Project Quote</h3>
         <p className="text-xs text-[#244F42] mt-1">
-          Provide your project requirements to generate an enquiry email directly to{" "}
-          <strong className="text-[#14533E]">{siteConfig.contact.email}</strong> &amp;{" "}
-          <strong className="text-[#14533E]">{siteConfig.contact.salesEmail}</strong>.
+          Share your project specifications for a tailored smart glass quotation and technical consultation.
         </p>
       </div>
 
@@ -465,16 +462,6 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
           Chat on WhatsApp
         </Button>
       </div>
-
-      {/* Guarantee & Email Destination Note */}
-      <p className="text-[11px] text-[#2B594B] text-center pt-2 flex flex-wrap items-center justify-center gap-1.5">
-        <Shield className="w-3.5 h-3.5 text-[#1B6B4F]" />
-        <span>
-          Clicking &quot;Get a Quote&quot; opens Gmail addressed to{" "}
-          <span className="text-[#14533E] font-medium">{siteConfig.contact.email}</span> &amp;{" "}
-          <span className="text-[#14533E] font-medium">{siteConfig.contact.salesEmail}</span>.
-        </span>
-      </p>
     </form>
   );
 }

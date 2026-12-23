@@ -219,14 +219,10 @@ export function SmartGlassDemo() {
             </div>
           </div>
 
-          {/* Footnote instruction */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-2 text-xs text-[#244F42]">
+          <div className="flex items-center justify-center pt-4 px-2 text-xs text-[#244F42]">
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#1B6B4F]" />
               <span className="font-semibold text-[#0D3328]">Simultaneous transition in under 1/10th of a second</span>
-            </div>
-            <div className="text-[#2E5D4F]">
-              Drag horizontally across the space or tap buttons above to switch glass states
             </div>
           </div>
         </div>

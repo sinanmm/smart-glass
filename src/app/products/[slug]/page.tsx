@@ -131,8 +131,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 <Sparkles className="w-4 h-4 text-[#14533E] shrink-0 mt-0.5" />
                 <p>
                   {product.category === "smart-film"
-                    ? "Drag the slider or tap the mode buttons above to compare Clear (Power ON) and Private (Power OFF) states. Every panel is precision-cut and tested to confirmed site dimensions."
-                    : "Preview both the installed architectural site application and close-up extruded aluminium profile geometry above. Engineered for fast, durable glass partition mounting."}
+                    ? "Every panel is custom prepared, precision-cut, and tested at our specialized facility to confirmed site dimensions."
+                    : "Engineered for fast, durable architectural glass partition mounting and clean structural alignment."}
                 </p>
               </div>
             </div>

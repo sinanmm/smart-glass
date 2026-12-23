@@ -242,19 +242,14 @@ export function ProductMediaShowcase({
   // Architectural Profile Showcase (Site Installation + Hardware Gallery)
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-2">
-          {activeItem.src === siteImage ? (
-            <Building2 className="w-4 h-4 text-[#14533E]" />
-          ) : (
-            <Wrench className="w-4 h-4 text-[#14533E]" />
-          )}
-          <span className="text-xs font-bold text-[#0D3328] uppercase tracking-wider">
-            {activeItem.label}
-          </span>
-        </div>
-        <span className="text-[11px] font-semibold text-[#1B6B4F]">
-          Select a view below to inspect site &amp; hardware details
+      <div className="flex items-center gap-2 px-1">
+        {activeItem.src === siteImage ? (
+          <Building2 className="w-4 h-4 text-[#14533E]" />
+        ) : (
+          <Wrench className="w-4 h-4 text-[#14533E]" />
+        )}
+        <span className="text-xs font-bold text-[#0D3328] uppercase tracking-wider">
+          {activeItem.label}
         </span>
       </div>
 

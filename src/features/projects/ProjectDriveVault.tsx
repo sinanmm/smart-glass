@@ -90,20 +90,7 @@ export function ProjectDriveVault({
       {/* Expandable Live Embedded Google Drive Folder Browser */}
       {isOpen && (
         <div className="border-t border-[#59AA85]/35 bg-[#08221A]/85 p-3 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <span className="text-[11px] sm:text-xs font-semibold text-[#A7D6C1]">
-              Click any item below to preview directly, or use{" "}
-              <a
-                href={siteConfig.projectDrive.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white underline hover:text-[#8BE3BC]"
-              >
-                Open in Google Drive
-              </a>{" "}
-              for full-screen viewing &amp; downloads.
-            </span>
-
+          <div className="flex items-center justify-end px-1">
             <div className="inline-flex items-center p-1 rounded-xl bg-[#0D3328] border border-[#59AA85]/40">
               <button
                 type="button"
