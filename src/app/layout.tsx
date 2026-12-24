@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Manrope, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/content/siteConfig";
 import { ScrollRevealProvider } from "@/components/ui/ScrollReveal";
 
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "../../public/fonts/manrope-latin.woff2",
   variable: "--font-heading",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  style: "normal",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "../../public/fonts/dm-sans-latin.woff2",
   variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  style: "normal",
 });
 
 export const metadata: Metadata = {
