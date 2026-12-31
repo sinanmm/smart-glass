@@ -14,7 +14,7 @@ import { FinalCTA } from "@/features/home/FinalCTA";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-  const { projects, source } = await getPublicProjects();
+  const { projects } = await getPublicProjects();
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -31,7 +31,7 @@ export default async function HomePage() {
       <ProductFeatures />
       <WhyChooseUs />
       <ApplicationPreview />
-      <FeaturedProjects projects={toCards(projects.filter((p) => p.featured))} showDrive={source === "static"} />
+      <FeaturedProjects projects={toCards(projects.filter((p) => p.featured))} />
       <FinalCTA />
     </>
   );

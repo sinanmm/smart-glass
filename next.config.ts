@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV === "development";
 
 // Pages are prerendered, so per-request nonces are not possible: inline scripts from Next.js need 'unsafe-inline'.
-// Everything else is limited to this origin, apart from the Google Maps and Google Drive embeds.
+// Everything else is limited to this origin, apart from the Google Maps embed.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   "media-src 'self' blob:",
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws:" : ""}`,
-  "frame-src https://www.google.com https://maps.google.com https://drive.google.com",
+  "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",

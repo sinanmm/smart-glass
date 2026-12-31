@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/Badge";
 import { getPublicProjects, toCards } from "@/server/projects";
 import { pageMetadata } from "@/lib/seo";
 import { ProjectGallery } from "@/features/projects/ProjectGallery";
-import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function ProjectsPage() {
-  const { projects, source } = await getPublicProjects();
+  const { projects } = await getPublicProjects();
 
   return (
     <>
@@ -52,7 +51,6 @@ export default async function ProjectsPage() {
       <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
           <ProjectGallery initialProjects={toCards(projects)} />
-          {source === "static" && <ProjectDriveVault defaultOpen={true} className="mt-16" />}
         </Container>
       </section>
 

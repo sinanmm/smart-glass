@@ -8,15 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ProjectItem, projectCategories, ProjectCategory } from "@/content/projects";
-import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 
 interface FeaturedProjectsProps {
   projects: ProjectItem[];
-  /** Shown only until the database gallery has been verified and activated. */
-  showDrive: boolean;
 }
 
-export function FeaturedProjects({ projects, showDrive }: FeaturedProjectsProps) {
+export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All");
 
   const filteredProjects =
@@ -159,9 +156,6 @@ export function FeaturedProjects({ projects, showDrive }: FeaturedProjectsProps)
             </Link>
           ))}
         </div>
-
-        {/* Google Drive Full Project Repository Portal */}
-        {showDrive && <ProjectDriveVault defaultOpen={false} className="mt-10 sm:mt-14" />}
       </Container>
     </section>
   );
