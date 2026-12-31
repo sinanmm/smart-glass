@@ -16,10 +16,10 @@ import { LocationMapCard } from "@/features/contact/LocationMapCard";
 import { siteConfig } from "@/content/siteConfig";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact SG Smart Glass | Smart Glass Consultation & Quote",
+  title: "Contact SG Smart Glass | Smart Glass in Kochi, Kerala",
   absoluteTitle: true,
   description:
-    "Contact Technical Glass and Glazing India Private Limited for smart glass, switchable privacy glass and PDLC smart film enquiries across the region and the UAE.",
+    "Contact SG Smart Glass in Nedumbassery, Ernakulam, for smart glass and PDLC smart film quotes in Kochi, across Kerala and India, and in the UAE.",
   path: "/contact",
 });
 

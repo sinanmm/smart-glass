@@ -26,7 +26,7 @@ See `GOOGLEBOT_403.md`.
 - [ ] Performance > Search results > last 16 months > Pages: export.
 - [ ] Pages > Not found (404): export. Links > Top linked pages: export.
 - [x] Old site recovered from https://nuanced-lime-mole-96.hostingersite.com/ (its sitemap and every internal link were checked).
-- [ ] Blog: WordPress on that site returns 500. Fix it in hPanel (check the PHP error log and the wp-config database settings) or export its database, then restore the articles under their original addresses. Known titles: "Smart Glass Meets Kerala Homes: From Curiosity to Confidence" and "How Switchable Smart Glass Works for Instant Privacy in Homes and Offices". `/blog` stays 404 until then.
+- [ ] Blog: WordPress files are intact, but it shows "Error establishing a database connection". No backup was found on this computer. Fix it in hPanel (check the PHP error log and the wp-config database settings) or export its database, then restore the articles under their original addresses. Known titles: "Smart Glass Meets Kerala Homes: From Curiosity to Confidence" and "How Switchable Smart Glass Works for Instant Privacy in Homes and Offices". `/blog` stays 404 until then.
 - [ ] Once the blog is recovered, take the old preview site offline or password-protect it, so it does not duplicate this one.
 - [ ] Open https://web.archive.org/web/*/sgsmartglass.com* in a browser.
 - [ ] Add each real old URL to `legacyRedirects.ts` with its closest matching page. Leave it as 404 if nothing matches.

@@ -7,9 +7,9 @@ import { ProjectGallery } from "@/features/projects/ProjectGallery";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Smart Glass Projects & Installations",
+  title: "Smart Glass Projects in Kochi, Kerala & India",
   description:
-    "Explore SG Smart Glass projects featuring switchable privacy glass and PDLC smart film applications across commercial, residential, and healthcare sectors.",
+    "See smart glass projects by SG Smart Glass in Kochi, across Kerala and in India: switchable privacy glass for offices, homes, showrooms and healthcare.",
   path: "/projects",
 });
 

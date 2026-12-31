@@ -14,6 +14,10 @@ export interface LandingPage {
   image: string;
   imageAlt: string;
   overview?: string[];
+  /** Original photo of the previous website, kept at its old address. Left half clear, right half frosted. */
+  photo?: { src: string; alt: string; width: number; height: number };
+  /** From the company's own YouTube channel. */
+  video?: { id: string; title: string };
   /** href: the page with the full details. */
   sections: { heading: string; body: string; points: string[]; href?: string }[];
   benefits?: { title: string; body: string }[];
@@ -34,9 +38,11 @@ export const landingPages: LandingPage[] = [
     badge: "Kochi, Kerala",
     h1: "Switchable Glass for Commercial and Residential Spaces in Kochi",
     intro:
-      "SG Smart Glass supplies and installs switchable glass for offices, homes, hospitals and hotels from its base in Nedumbassery, Kochi. The glass is clear while powered and turns frosted when switched off, so a room can be open or private without blinds.",
+      "SG Smart Glass supplies and installs switchable glass for offices, homes, hospitals and hotels from its base in Nedumbassery, Kochi, in Ernakulam district. The glass is clear while powered and turns frosted when switched off, so a room can be open or private without blinds.",
     image: "/images/applications/offices.jpg",
     imageAlt: "Switchable smart glass partition in an office meeting room",
+    photo: { src: "/assets/images/sg-smart-glass.jpg", alt: "Switchable glass wall shown clear and frosted", width: 1600, height: 667 },
+    video: { id: "d46T3dB73lo", title: "Smart glass in Kochi for homes and offices" },
     sections: [
       {
         heading: "Commercial and office space",
@@ -79,13 +85,13 @@ export const landingPages: LandingPage[] = [
     slug: "pdlc-smart-film-kochi",
     linkLabel: "PDLC Smart Film in Kochi",
     serviceType: "PDLC smart film preparation and installation",
-    title: "PDLC Smart Film & Switchable Glass in Kochi, Kerala",
+    title: "PDLC Smart Film in Kochi, Kerala: Benefits & Variants",
     description:
-      "PDLC smart film prepared to measure in Kochi, Kerala. Compare Clear View and Black Tinted variants and see how the film is prepared and installed.",
+      "PDLC switchable glass film prepared to measure in Kochi, Kerala. See the benefits for privacy, light and UV, compare variants and learn how it is installed.",
     badge: "PDLC Technology",
     h1: "PDLC Smart Film in Kochi, Kerala",
     intro:
-      "PDLC (Polymer Dispersed Liquid Crystal) film is the layer that makes smart glass switch. SG Smart Glass cuts, terminates and tests each panel at its facility in Nedumbassery, Kochi, to the confirmed size of your glass.",
+      "PDLC (Polymer Dispersed Liquid Crystal) film is the layer that makes smart glass switch. SG Smart Glass cuts, terminates and tests each panel at its facility in Nedumbassery, Ernakulam district, to the confirmed size of your glass.",
     image: "/images/products/sg95-clear-view.jpg",
     imageAlt: "SG 95% Clear View PDLC smart film in its clear state",
     sections: [
@@ -104,6 +110,14 @@ export const landingPages: LandingPage[] = [
         body: "The preferred method is to apply the film before the glass is installed, in a clean and controlled setup. Panels are connected and tested once the glass is fixed.",
         points: ["Site visit and electrical planning", "Film cut to confirmed glass measurements", "Film applied, glass installed, then tested"],
       },
+    ],
+    benefits: [
+      { title: "Privacy", body: "The glass switches from transparent to opaque by switch or sensor, and still lets light through." },
+      { title: "Comfort and light", body: "The frosted state softens direct sunlight and reduces glare, so rooms stay comfortable in daylight." },
+      { title: "Heat reduction", body: "SG film is specified for up to 20% solar heat reduction, which eases the load on cooling." },
+      { title: "UV protection", body: "99% UV protection helps protect furniture and furnishings from fading." },
+      { title: "Design flexibility", body: "Use it in windows, doors, partitions, skylights and facades, in aluminium or uPVC frames." },
+      { title: "Low maintenance", body: "There is no fabric to wash and no blind mechanism to repair." },
     ],
     projectCategories: ["Commercial", "Residential", "Special Projects", "Healthcare"],
     faqs: [
@@ -127,9 +141,10 @@ export const landingPages: LandingPage[] = [
     badge: "Automation & Privacy",
     h1: "Privacy Smart Glass in Kerala",
     intro:
-      "Privacy smart glass changes from clear to frosted on demand, by wall switch, remote or home automation. SG Smart Glass supplies and installs it across Kerala from its base in Kochi.",
+      "Privacy smart glass changes from clear to frosted on demand, by wall switch, remote or home automation. SG Smart Glass supplies and installs it in Kochi, Ernakulam and across Kerala, with installation available all over India.",
     image: "/images/applications/residential.jpg",
     imageAlt: "Privacy smart glass used as a partition in a modern home",
+    video: { id: "eqsXQIaFTOQ", title: "Privacy switchable smart glass for windows" },
     sections: [
       {
         heading: "Homes and villas",
@@ -174,6 +189,8 @@ export const landingPages: LandingPage[] = [
       "When the glass is clear, natural light flows freely and the space looks open and bright. When privacy is needed, the glass turns opaque and creates a private, comfortable room.",
       "We supply smart glass for offices, meeting rooms, cabins and corporate spaces in Kochi and across Kerala. It uses PDLC switchable film and adapts easily to everyday needs."
     ],
+    photo: { src: "/assets/images/best-opaque-glass-supplier-in-kerala.jpg", alt: "Smart glass window switched from clear to frosted with a remote", width: 597, height: 501 },
+    video: { id: "5s0mwWXkYhM", title: "Transform your spaces with switchable smart glass" },
     sections: [
       {
         heading: "Where it is used",
@@ -263,6 +280,8 @@ export const landingPages: LandingPage[] = [
       "When the glass is clear, natural light fills the room and the interior feels open and spacious. When privacy is needed, it turns opaque and creates a calm, private space.",
       "We supply switchable glass for homes, apartments and villas in Kochi and across Kerala, for rooms where privacy, style and function matter equally."
     ],
+    photo: { src: "/assets/images/best-magic-glass-supplier-in-kerala.jpg", alt: "Bedroom glass partition switched from clear to frosted with a remote", width: 597, height: 501 },
+    video: { id: "yNDxm2BDkMg", title: "Residential smart glass in Kochi" },
     sections: [
       {
         heading: "Where it is used",
@@ -350,6 +369,7 @@ export const landingPages: LandingPage[] = [
       "Hospitals and clinics use smart glass for patient privacy, hygiene and easy maintenance. When clear, it fills rooms with natural light. When opaque, it makes the space confidential.",
       "We supply PDLC switchable glass for patient rooms, consultation areas, treatment zones, waiting areas and ICU or CCU units in Kochi and across Kerala."
     ],
+    photo: { src: "/assets/images/best-switchable-glass-supplier-in-kochi.jpg", alt: "Medical cabin with smart glass doors shown clear and frosted", width: 597, height: 501 },
     sections: [
       {
         heading: "Where it is used",
@@ -437,6 +457,7 @@ export const landingPages: LandingPage[] = [
       "When clear, the glass lets natural light brighten rooms and common areas. When privacy is required, it turns opaque and gives guests comfort and discretion.",
       "We supply switchable glass for hotels, resorts, serviced apartments and other hospitality properties, from guest rooms to spas and bathrooms, with professional installation in Kochi and across Kerala."
     ],
+    photo: { src: "/assets/images/best-pdlc-film-supplier-in-kochi.jpg", alt: "Hotel bathroom glass wall shown clear and frosted", width: 597, height: 501 },
     sections: [
       {
         heading: "Where it is used",
