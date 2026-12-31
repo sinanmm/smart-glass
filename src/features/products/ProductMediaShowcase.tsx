@@ -8,7 +8,11 @@ import { Badge } from "@/components/ui/Badge";
 export interface GalleryItem {
   src: string;
   label: string;
+  /** Show the whole image on white, for drawings. */
+  contain?: boolean;
 }
+
+const isDrawing = (item: GalleryItem) => item.contain || item.src.includes("diagram");
 
 interface ProductMediaShowcaseProps {
   productName: string;
@@ -42,7 +46,7 @@ export function ProductMediaShowcase({
 
   const activeItem =
     galleryItems.find((item) => item.src === activeSrc) ||
-    ({ src: activeSrc, label: category === "glass-profiles" ? "Site Installation" : productName } satisfies GalleryItem);
+    ({ src: activeSrc, label: category === "glass-profiles" ? "Site Installation" : productName } as GalleryItem);
 
   const updateSliderFromX = useCallback((clientX: number, target: HTMLElement) => {
     const rect = target.getBoundingClientRect();
@@ -260,7 +264,7 @@ export function ProductMediaShowcase({
           alt={`${productName} — ${activeItem.label}`}
           fill
           priority
-          className={activeItem.src.includes("diagram") ? "object-contain bg-white p-6" : "object-cover"}
+          className={isDrawing(activeItem) ? "object-contain bg-white p-6" : "object-cover"}
           sizes="(max-width: 1024px) 100vw, 700px"
         />
         {badge && (
@@ -297,7 +301,7 @@ export function ProductMediaShowcase({
                     alt={`${productName} — ${item.label}`}
                     fill
                     className={
-                      item.src.includes("diagram")
+                      isDrawing(item)
                         ? "object-contain bg-white p-1.5"
                         : "object-cover group-hover:scale-105 transition-transform duration-300"
                     }

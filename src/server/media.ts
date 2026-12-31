@@ -13,6 +13,15 @@ export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
 
 export const MEDIA_TYPES: Record<string, string> = { webp: "image/webp", mp4: "video/mp4", webm: "video/webm" };
 
+const SITE_HOSTS = ["www.sgsmartglass.com", "sgsmartglass.com"];
+
+/** CSRF: SameSite=Strict cookie, plus same-origin Origin, plus a header cross-site forms cannot send. */
+export function isForeignUpload(req: Request): boolean {
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  const origin = req.headers.get("origin");
+  return !origin || !URL.canParse(origin) || ![host, ...SITE_HOSTS].includes(new URL(origin).host) || req.headers.get("x-sg-upload") !== "1";
+}
+
 export class UploadError extends Error {}
 
 export interface PreparedMedia {

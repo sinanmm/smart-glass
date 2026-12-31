@@ -5,16 +5,15 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { projectCategories } from "@/content/projects";
 import { audit, changePassword, login, logout, requireAdmin } from "./auth";
-import { create, isDuplicate, isId, listAll, logError, quote, remove, update } from "./pb";
-import { ORDER, PROJECTS_TAG, type MediaRow, type ProjectRow } from "./projects";
+import { id, reorder, slugify, text } from "./admin-utils";
+import { create, isDuplicate, listAll, logError, quote, remove, update } from "./pb";
+import { PROJECTS_TAG, type MediaRow, type ProjectRow } from "./projects";
 
 export interface FormState {
   error?: string;
   saved?: boolean;
 }
 
-const id = z.string().refine(isId);
-const text = (max: number) => z.string().trim().max(max).default("");
 
 export async function loginAction(_: FormState, form: FormData): Promise<FormState> {
   const parsed = z
@@ -89,9 +88,6 @@ const projectSchema = z.object({
   note: text(500),
   featured: z.literal("on").optional(),
 });
-
-const slugify = (s: string) =>
-  s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120).replace(/-+$/, "");
 
 export async function saveProjectAction(_: FormState, form: FormData): Promise<FormState> {
   const admin = await requireAdmin();
@@ -174,19 +170,6 @@ export async function deleteProjectAction(form: FormData) {
   await audit(admin, "project.deleted", project.slug);
   updateTag(PROJECTS_TAG);
   redirect("/admin");
-}
-
-/** Rewrites an ordered list with one item moved a step, which also repairs duplicate positions. */
-async function reorder(collection: "sg_projects" | "sg_media", filter: string, moved: string, dir: string, token: string) {
-  const rows = await listAll<{ id: string; sort_order: number }>(collection, { filter, sort: ORDER, fields: "id,sort_order" }, { token });
-  const from = rows.findIndex((r) => r.id === moved);
-  const to = from + (dir === "up" ? -1 : 1);
-  if (from < 0 || to < 0 || to >= rows.length) return;
-  [rows[from], rows[to]] = [rows[to], rows[from]];
-  for (const [i, row] of rows.entries()) {
-    const sort_order = (i + 1) * 10;
-    if (row.sort_order !== sort_order) await update(collection, row.id, token, { sort_order });
-  }
 }
 
 export async function moveProjectAction(form: FormData) {

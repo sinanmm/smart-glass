@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/content/siteConfig";
+import { requirePublicProducts, toProductCards } from "@/server/products";
 import { ProductCatalog } from "@/features/products/ProductCatalog";
 import { ProductBenefits } from "@/features/products/ProductBenefits";
 import { PDLCExplanation } from "@/features/products/PDLCExplanation";
@@ -17,7 +18,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/products",
 });
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { products } = await requirePublicProducts();
+
   return (
     <>
       {/* Products Hero Banner */}
@@ -67,7 +70,7 @@ export default function ProductsPage() {
       {/* Dynamic Products Catalog */}
       <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
-          <ProductCatalog />
+          <ProductCatalog products={toProductCards(products)} />
         </Container>
       </section>
 

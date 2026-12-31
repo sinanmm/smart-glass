@@ -83,8 +83,8 @@ export async function listAll<T>(collection: string, query: ListQuery = {}, opti
 
 export const create = <T>(collection: string, token: string, body: Options["body"], timeout?: number) =>
   pb<T>(records(collection), { method: "POST", token, body, timeout });
-export const update = <T>(collection: string, id: string, token: string, body: Options["body"]) =>
-  pb<T>(records(collection, id), { method: "PATCH", token, body });
+export const update = <T>(collection: string, id: string, token: string, body: Options["body"], timeout?: number) =>
+  pb<T>(records(collection, id), { method: "PATCH", token, body, timeout });
 export const remove = (collection: string, id: string, options: Options) =>
   pb<void>(records(collection, id), { ...options, method: "DELETE" });
 

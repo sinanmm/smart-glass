@@ -9,6 +9,7 @@ export function AdminShell({ title, actions, children }: { title: string; action
     <Container>
       <nav aria-label="Dashboard" className="flex flex-wrap items-center gap-2 mb-6">
         <Link href="/admin" className={smallButton}>Projects</Link>
+        <Link href="/admin/products" className={smallButton}>Products</Link>
         <Link href="/admin/password" className={smallButton}>Change password</Link>
         <form action={logoutAction} className="ml-auto">
           <button className={smallButton}>Log out</button>

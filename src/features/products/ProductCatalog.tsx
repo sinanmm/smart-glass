@@ -18,12 +18,14 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Product, smartFilmVariants, glassProfiles } from "@/content/products";
-import { siteConfig } from "@/content/siteConfig";
+import type { Product } from "@/content/products";
 
-export function ProductCatalog() {
+type ProductCard = Pick<Product, "id" | "slug" | "name" | "category" | "categoryLabel" | "tagline" | "description" | "image" | "badge" | "features">;
+
+export function ProductCatalog({ products }: { products: ProductCard[] }) {
+  const smartFilmVariants = products.filter((p) => p.category === "smart-film");
+  const glassProfiles = products.filter((p) => p.category === "glass-profiles");
   const [activeTab, setActiveTab] = useState<"all" | "smart-film" | "glass-profiles">("all");
-  const [selectedVariant, setSelectedVariant] = useState<string>("sg-95-clear-view");
 
   const displayedVariants =
     activeTab === "all" || activeTab === "smart-film" ? smartFilmVariants : [];

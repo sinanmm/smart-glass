@@ -1,3 +1,9 @@
+import type { ProjectMedia } from "./projects";
+
+/*
+ * The products below are shown only until the PocketBase products are activated (scripts/verify-products.mjs).
+ * After that they are never used again, not even while PocketBase is unavailable.
+ */
 export interface Product {
   id: string;
   slug: string;
@@ -12,7 +18,8 @@ export interface Product {
   privateImage?: string;
   siteImage?: string;
   galleryImages?: string[];
-  galleryItems?: { src: string; label: string }[];
+  /** contain: show the whole image on white, for drawings. */
+  galleryItems?: { src: string; label: string; contain?: boolean }[];
   features: string[];
   approvedSpecs: { label: string; value: string }[];
   applications: string[];
@@ -20,7 +27,14 @@ export interface Product {
   badge?: string;
   featuresAndAdvantages?: { feature: string; advantage: string }[];
   diagramImage?: string;
+  /** Videos, and images that the main viewer of this product does not show. */
+  moreMedia?: ProjectMedia[];
+  seoTitle?: string;
+  seoDescription?: string;
+  updatedAt?: string;
 }
+
+export const productCategories = { "smart-film": "PDLC Smart Film", "glass-profiles": "Architectural Profile System" } as const;
 
 export const smartFilmVariants: Product[] = [
   {
@@ -332,7 +346,3 @@ export const glassProfiles: Product[] = [
 ];
 
 export const allProducts: Product[] = [...smartFilmVariants, ...glassProfiles];
-
-export function getProductBySlug(slug: string): Product | undefined {
-  return allProducts.find((p) => p.slug === slug);
-}

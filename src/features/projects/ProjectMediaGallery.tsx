@@ -8,9 +8,10 @@ import type { ProjectMedia } from "@/content/projects";
 interface ProjectMediaGalleryProps {
   media: ProjectMedia[];
   title: string;
+  heading?: string;
 }
 
-export function ProjectMediaGallery({ media, title }: ProjectMediaGalleryProps) {
+export function ProjectMediaGallery({ media, title, heading = "Project Gallery" }: ProjectMediaGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const images = media.filter((m) => m.kind === "image");
@@ -24,7 +25,7 @@ export function ProjectMediaGallery({ media, title }: ProjectMediaGalleryProps) 
 
   return (
     <div className="mb-16">
-      <h2 className="text-xl sm:text-2xl font-bold text-[#0D3328] mb-6">Project Gallery</h2>
+      <h2 className="text-xl sm:text-2xl font-bold text-[#0D3328] mb-6">{heading}</h2>
 
       {videos.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">

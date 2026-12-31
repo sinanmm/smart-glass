@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/content/siteConfig";
-import { allProducts } from "@/content/products";
+import { requirePublicProducts } from "@/server/products";
 import { getPublicProjects } from "@/server/projects";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { projects } = await getPublicProjects();
+  const [{ projects }, { products }] = await Promise.all([getPublicProjects(), requirePublicProducts()]);
   const baseUrl = siteConfig.url;
   const lastModified = new Date("2026-12-22");
 
@@ -49,9 +49,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Dynamic Product routes
-  const productRoutes: MetadataRoute.Sitemap = allProducts.map((p) => ({
+  const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
-    lastModified,
+    lastModified: p.updatedAt ?? lastModified,
     changeFrequency: "monthly",
     priority: 0.8,
   }));

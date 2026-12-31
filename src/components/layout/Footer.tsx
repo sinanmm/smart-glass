@@ -10,11 +10,12 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/content/siteConfig";
 import { navItems } from "@/content/navigation";
-import { smartFilmVariants, glassProfiles } from "@/content/products";
 import { applications } from "@/content/applications";
 import { Container } from "@/components/ui/Container";
+import { getPublicProducts } from "@/server/products";
 
-export function Footer() {
+export async function Footer() {
+  const { products } = await getPublicProducts();
   const currentYear = 2026;
 
   return (
@@ -162,17 +163,7 @@ export function Footer() {
                 Smart Film & Profiles
               </h4>
               <ul className="space-y-2.5 text-sm">
-                {smartFilmVariants.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      href={`/products/${item.slug}`}
-                      className="text-[#244F42] hover:text-[#286497] transition-colors"
-                    >
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-                {glassProfiles.map((item) => (
+                {[...products.filter((p) => p.category === "smart-film"), ...products.filter((p) => p.category !== "smart-film")].map((item) => (
                   <li key={item.id}>
                     <Link
                       href={`/products/${item.slug}`}

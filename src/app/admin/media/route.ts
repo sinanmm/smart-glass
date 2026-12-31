@@ -1,22 +1,15 @@
 import { revalidateTag } from "next/cache";
 import { audit, getAdmin } from "@/server/auth";
-import { UploadError, withUpload } from "@/server/media";
+import { isForeignUpload, UploadError, withUpload } from "@/server/media";
 import { create, isDuplicate, isId, listAll, logError } from "@/server/pb";
 import { PROJECTS_TAG } from "@/server/projects";
-
-const SITE_HOSTS = ["www.sgsmartglass.com", "sgsmartglass.com"];
 
 const fail = (message: string, status: number) => Response.json({ message }, { status });
 
 /** Raw-body upload: POST /admin/media?project=<id>. The body is streamed to disk, not buffered. */
 export async function POST(req: Request) {
   // Not under /api: on the live domain PocketBase answers every /api/ address.
-  // CSRF: SameSite=Strict cookie, plus same-origin Origin, plus a header cross-site forms cannot send.
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  const origin = req.headers.get("origin");
-  if (!origin || !URL.canParse(origin) || ![host, ...SITE_HOSTS].includes(new URL(origin).host) || req.headers.get("x-sg-upload") !== "1") {
-    return fail("Request blocked.", 403);
-  }
+  if (isForeignUpload(req)) return fail("Request blocked.", 403);
   try {
     const admin = await getAdmin();
     if (!admin) return fail("Please log in again.", 401);
