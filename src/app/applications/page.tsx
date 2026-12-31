@@ -26,7 +26,7 @@ import { FinalCTA } from "@/features/home/FinalCTA";
 export const metadata: Metadata = pageMetadata({
   title: "Smart Glass Applications & Installation",
   description:
-    "See smart glass for offices, homes, hospitality, healthcare and more. Learn about PDLC smart film preparation and installation coordination.",
+    "Smart glass for offices, homes, hotels and hospitals in Kochi, Kerala and across India. See how PDLC smart film is prepared and installed.",
   path: "/applications",
 });
 

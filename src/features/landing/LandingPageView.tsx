@@ -47,7 +47,7 @@ export async function LandingPageView({ slug }: { slug: string }) {
       serviceType: page.serviceType,
       description: page.description,
       url,
-      image: `${siteConfig.url}${page.image}`,
+      image: [page.image, ...(page.photo ? [page.photo.src] : [])].map((src) => `${siteConfig.url}${src}`),
       areaServed: { "@type": "State", name: "Kerala" },
       provider: { "@type": "Organization", name: siteConfig.brandName, legalName: siteConfig.legalCompanyName, url: siteConfig.url },
     },
@@ -89,6 +89,19 @@ export async function LandingPageView({ slug }: { slug: string }) {
                 <p key={text}>{text}</p>
               ))}
             </div>
+          )}
+          {page.photo && (
+            <figure className="max-w-xl mx-auto mb-12">
+              <Image
+                src={page.photo.src}
+                alt={page.photo.alt}
+                width={page.photo.width}
+                height={page.photo.height}
+                sizes="(max-width: 640px) 100vw, 576px"
+                className="w-full h-auto rounded-3xl border border-[#59AA85]/35 shadow-xl"
+              />
+              <figcaption className="mt-3 text-sm text-center text-[#2B594B]">The same glass, clear on the left and frosted on the right.</figcaption>
+            </figure>
           )}
           <div className={`grid grid-cols-1 gap-6 ${page.sections.length === 4 ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
             {page.sections.map((s) => (
@@ -159,6 +172,19 @@ export async function LandingPageView({ slug }: { slug: string }) {
               </div>
             ))}
           </div>
+          {page.video && (
+            <p className="mt-10 text-sm text-center text-[#244F42]">
+              Watch on YouTube:{" "}
+              <a
+                href={`https://www.youtube.com/watch?v=${page.video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#14533E] underline hover:text-[#286497]"
+              >
+                {page.video.title}
+              </a>
+            </p>
+          )}
           <p className="mt-10 text-sm text-center text-[#244F42]">
             See also:{" "}
             {others.map((o) => (
