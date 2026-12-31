@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { LoginForm } from "@/features/admin/AuthForms";
 import { panel } from "@/features/admin/form";
 import { getAdmin } from "@/server/auth";
-import { isDatabaseConfigured, logError } from "@/server/db";
+import { isDatabaseConfigured, logError } from "@/server/pb";
 
 export const metadata: Metadata = { title: "Login" };
 

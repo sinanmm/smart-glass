@@ -1,12 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { projects as builtIn, type ProjectItem, type ProjectMedia } from "@/content/projects";
-import { isDatabaseConfigured, logError, query } from "./db";
+import { isDatabaseConfigured, listAll, logError, PbError } from "./pb";
 
 export const PROJECTS_TAG = "projects";
 
 export interface ProjectRow {
-  id: number;
+  id: string;
   slug: string;
   title: string;
   client_name: string;
@@ -16,40 +16,53 @@ export interface ProjectRow {
   client_requirement: string;
   sg_solution: string;
   result: string;
-  highlights: string;
-  testimonial: string | null;
+  highlights: string[] | null;
+  testimonial: NonNullable<ProjectItem["testimonial"]> | null;
   seo_title: string;
   seo_description: string;
-  internal_note: string;
   status: "draft" | "published";
-  is_featured: number;
+  is_featured: boolean;
   sort_order: number;
-  updated_at: Date;
+  updated_at: string;
 }
 
-export interface MediaRow {
-  id: number;
-  project_id: number;
+interface MediaRecord {
+  id: string;
+  project: string;
   kind: "image" | "video";
   role: "gallery" | "cover" | "clear" | "private";
-  url: string;
+  /** Set for images that ship with the website; uploaded media has `file` instead. */
+  path: string;
+  file: string;
   alt: string;
-  width: number | null;
-  height: number | null;
-  content_sha256: string;
+  width: number;
+  height: number;
   sort_order: number;
 }
 
-const FALLBACK_IMAGE = "/images/hero/hero-smart-glass-clear.jpg";
-
-function parseJson<T>(text: string | null, fallback: T): T {
-  if (!text) return fallback;
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    return fallback;
-  }
+export interface MediaRow extends ProjectMedia {
+  project: string;
+  role: MediaRecord["role"];
 }
+
+export const MEDIA_FIELDS = "id,project,kind,role,path,file,alt,width,height,sort_order";
+export const ORDER = "sort_order,created,id";
+
+export const toMedia = (m: MediaRecord): MediaRow => ({
+  id: m.id,
+  project: m.project,
+  kind: m.kind,
+  role: m.role,
+  url: m.path || `/media/${m.id}/${m.file}`,
+  alt: m.alt,
+  width: m.width || null,
+  height: m.height || null,
+});
+
+export const listMedia = async (filter: string, options?: { token: string }) =>
+  (await listAll<MediaRecord>("sg_media", { filter, sort: ORDER, fields: MEDIA_FIELDS }, options)).map(toMedia);
+
+const FALLBACK_IMAGE = "/images/hero/hero-smart-glass-clear.jpg";
 
 export function toProject(p: ProjectRow, media: MediaRow[]): ProjectItem {
   const byRole = (role: MediaRow["role"]) => media.find((m) => m.role === role && m.kind === "image")?.url;
@@ -62,7 +75,7 @@ export function toProject(p: ProjectRow, media: MediaRow[]): ProjectItem {
     .filter((m) => m.url !== image && !(paired && (m.url === clearImage || m.url === privateImage)))
     .map(({ id, kind, url, alt, width, height }) => ({ id, kind, url, alt: alt || p.title, width, height }));
   return {
-    id: String(p.id),
+    id: p.id,
     slug: p.slug,
     title: p.title,
     clientName: p.client_name,
@@ -76,10 +89,10 @@ export function toProject(p: ProjectRow, media: MediaRow[]): ProjectItem {
     clearImage,
     privateImage,
     isVerifiedSGInstallation: true,
-    testimonial: parseJson<ProjectItem["testimonial"]>(p.testimonial, undefined),
-    highlights: parseJson<string[]>(p.highlights, []),
+    testimonial: p.testimonial ?? undefined,
+    highlights: p.highlights ?? [],
     gallery,
-    featured: p.is_featured === 1,
+    featured: p.is_featured,
     seoTitle: p.seo_title,
     seoDescription: p.seo_description,
     updatedAt: new Date(p.updated_at).toISOString(),
@@ -105,27 +118,24 @@ export async function getPublicProjects(): Promise<PublicProjects> {
 
   if (!isDatabaseConfigured()) return fallback("static");
   try {
-    const [setting] = await query<{ v: string }>("SELECT v FROM sg_settings WHERE k = 'gallery_source'");
-    if (setting?.v !== "database") return fallback("static");
+    const [setting] = await listAll<{ value: string }>("sg_settings", { filter: "key = 'gallery_source'" });
+    if (setting?.value !== "database") return fallback("static");
     const [rows, media, redirects] = await Promise.all([
-      query<ProjectRow>("SELECT * FROM sg_projects WHERE status = 'published' ORDER BY sort_order, id"),
-      query<MediaRow>(
-        "SELECT m.* FROM sg_project_media m JOIN sg_projects p ON p.id = m.project_id WHERE p.status = 'published' ORDER BY m.project_id, m.sort_order, m.id"
-      ),
-      query<{ old_slug: string; slug: string }>(
-        "SELECT r.old_slug, p.slug FROM sg_slug_redirects r JOIN sg_projects p ON p.id = r.project_id WHERE p.status = 'published'"
-      ),
+      listAll<ProjectRow>("sg_projects", { filter: "status = 'published'", sort: ORDER }),
+      listMedia("project.status = 'published'"),
+      listAll<{ old_slug: string; project: string }>("sg_slug_redirects", { filter: "project.status = 'published'" }),
     ]);
-    const grouped = new Map<number, MediaRow[]>();
-    for (const m of media) grouped.set(m.project_id, [...(grouped.get(m.project_id) ?? []), m]);
-    cacheLife({ stale: 60, revalidate: 300, expire: 86400 });
+    const grouped = new Map<string, MediaRow[]>();
+    for (const m of media) grouped.set(m.project, [...(grouped.get(m.project) ?? []), m]);
+    cacheLife({ stale: 60, revalidate: 60, expire: 86400 }); // short, so that deactivating is a quick rollback
     return {
       source: "database",
       projects: rows.map((p) => toProject(p, grouped.get(p.id) ?? [])),
-      redirects: Object.fromEntries(redirects.map((r) => [r.old_slug, r.slug])),
+      redirects: Object.fromEntries(redirects.flatMap((r) => rows.filter((p) => p.id === r.project).map((p) => [r.old_slug, p.slug]))),
     };
   } catch (e) {
-    if ((e as { code?: string }).code === "ER_NO_SUCH_TABLE") return fallback("static");
+    // The migration has not been run yet, so the collection does not exist.
+    if (e instanceof PbError && e.status === 404 && /collection context/i.test(e.message)) return fallback("static");
     logError("projects", e);
     return fallback("unavailable");
   }

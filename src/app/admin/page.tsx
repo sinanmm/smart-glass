@@ -7,26 +7,17 @@ import { ConfirmButton } from "@/features/admin/ConfirmButton";
 import { dangerButton, inputClass, panel, smallButton, StatusPill } from "@/features/admin/form";
 import { deleteProjectAction, moveProjectAction, setStatusAction } from "@/server/actions";
 import { requireAdmin } from "@/server/auth";
-import { query } from "@/server/db";
+import { listAll, listPage, quote } from "@/server/pb";
+import { listMedia, ORDER, type ProjectRow } from "@/server/projects";
 
 export const metadata: Metadata = { title: "Projects" };
 
 const PAGE_SIZE = 20;
 
-interface ListRow {
-  id: number;
-  title: string;
-  slug: string;
-  category: string;
-  location: string;
-  status: "draft" | "published";
-  is_featured: number;
-  cover: string | null;
-  media: number;
-}
+const COVER_ORDER = ["cover", "clear", "private", "gallery"];
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
-  await requireAdmin();
+  const { token } = await requireAdmin();
   const sp = await searchParams;
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const q = one("q").trim().slice(0, 100);
@@ -35,38 +26,34 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const filtered = Boolean(q || category || status);
 
   const where: string[] = [];
-  const params: string[] = [];
-  if (q) {
-    where.push("(p.title LIKE ? OR p.client_name LIKE ? OR p.location LIKE ? OR p.slug LIKE ?)");
-    params.push(...Array(4).fill(`%${q.replace(/[\\%_]/g, "\\$&")}%`));
-  }
-  if (category) { where.push("p.category = ?"); params.push(category); }
-  if (status) { where.push("p.status = ?"); params.push(status); }
-  const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  if (q && quote(q) === "''") where.push("id = ''"); // nothing searchable was typed
+  else if (q) where.push(`(${["title", "client_name", "location", "slug"].map((f) => `${f} ~ ${quote(q)}`).join(" || ")})`);
+  if (category) where.push(`category = ${quote(category)}`);
+  if (status) where.push(`status = ${quote(status)}`);
+  const list = (page: number) =>
+    listPage<ProjectRow>("sg_projects", { filter: where.join(" && "), sort: ORDER, page, perPage: PAGE_SIZE }, { token });
 
-  const [{ n }] = await query<{ n: number }>(`SELECT COUNT(*) AS n FROM sg_projects p ${clause}`, params);
-  const total = Number(n);
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const page = Math.min(pages, Math.max(1, Number.parseInt(one("page"), 10) || 1));
-  const [rows, activity, [setting]] = await Promise.all([
-    query<ListRow>(
-      `SELECT p.id, p.title, p.slug, p.category, p.location, p.status, p.is_featured,
-         (SELECT COUNT(*) FROM sg_project_media m WHERE m.project_id = p.id) AS media,
-         (SELECT m.url FROM sg_project_media m WHERE m.project_id = p.id AND m.kind = 'image'
-            ORDER BY FIELD(m.role, 'cover', 'clear', 'private', 'gallery'), m.sort_order, m.id LIMIT 1) AS cover
-       FROM sg_projects p ${clause} ORDER BY p.sort_order, p.id LIMIT ${PAGE_SIZE} OFFSET ${(page - 1) * PAGE_SIZE}`,
-      params
-    ),
-    query<{ id: number; action: string; target: string; created_at: Date }>(
-      "SELECT id, action, target, created_at FROM sg_audit_log ORDER BY id DESC LIMIT 10"
-    ),
-    query<{ v: string }>("SELECT v FROM sg_settings WHERE k = 'gallery_source'"),
+  let page = Math.max(1, Number.parseInt(one("page"), 10) || 1);
+  let result = await list(page);
+  const total = result.totalItems;
+  const pages = Math.max(1, result.totalPages);
+  if (page > pages) result = await list((page = pages));
+  const rows = result.items;
+  const [media, activity, [setting]] = await Promise.all([
+    rows.length ? listMedia(rows.map((p) => `project = '${p.id}'`).join(" || "), { token }) : [],
+    listPage<{ id: string; action: string; target: string; created: string }>("sg_audit", { sort: "-created", perPage: 10 }, { token }),
+    listAll<{ value: string }>("sg_settings", { filter: "key = 'gallery_source'" }),
   ]);
+  const filesOf = (id: string) => {
+    const files = media.filter((m) => m.project === id);
+    const images = files.filter((m) => m.kind === "image");
+    return { count: files.length, cover: COVER_ORDER.flatMap((role) => images.filter((m) => m.role === role))[0]?.url };
+  };
   const pageHref = (p: number) => `/admin?${new URLSearchParams({ q, category, status, page: String(p) })}`;
 
   return (
     <AdminShell title="Projects" actions={<Link href="/admin/projects/new" className={`${smallButton} !bg-[#14533E] !text-white`}>Add project</Link>}>
-      {setting?.v !== "database" && (
+      {setting?.value !== "database" && (
         <p className="mb-5 text-sm font-semibold text-[#6B4E00] bg-[#F3E8C8] rounded-lg p-3">
           The website still shows its built-in gallery. Changes here go live once the import has been verified and activated.
         </p>
@@ -93,11 +80,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <ul className="space-y-3">
         {rows.map((p, i) => {
           const position = (page - 1) * PAGE_SIZE + i;
+          const { count, cover } = filesOf(p.id);
           return (
             <li key={p.id} className={`${panel} p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-4`}>
               <div className="flex items-center gap-4 min-w-0 flex-1">
                 <div className="relative w-24 h-16 shrink-0 rounded-lg overflow-hidden bg-[#D4ECE2]">
-                  {p.cover && <Image src={p.cover} alt="" fill sizes="96px" className="object-cover" />}
+                  {cover && <Image src={cover} alt="" fill sizes="96px" className="object-cover" />}
                 </div>
                 <div className="min-w-0">
                   <Link href={`/admin/projects/edit?id=${p.id}`} className="block font-bold text-[#0D3328] hover:text-[#286497] break-words">{p.title}</Link>
@@ -105,8 +93,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                     <StatusPill status={p.status} />
                     <span>{p.category}</span>
                     {p.location && <span>{p.location}</span>}
-                    <span>{Number(p.media)} files</span>
-                    {p.is_featured === 1 && <span className="font-semibold">On home page</span>}
+                    <span>{count} files</span>
+                    {p.is_featured && <span className="font-semibold">On home page</span>}
                   </p>
                 </div>
               </div>
@@ -147,11 +135,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <section className="mt-10">
         <h2 className="text-lg font-bold text-[#0D3328] mb-3">Recent activity</h2>
         <ul className={`${panel} divide-y divide-[#59AA85]/25 text-xs text-[#244F42]`}>
-          {activity.map((a) => (
+          {activity.items.map((a) => (
             <li key={a.id} className="flex flex-wrap justify-between gap-2 px-4 py-2.5">
               <span><strong className="text-[#0D3328]">{a.action}</strong> {a.target}</span>
-              <time dateTime={a.created_at.toISOString()}>
-                {a.created_at.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
+              <time dateTime={a.created}>
+                {new Date(a.created).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}
               </time>
             </li>
           ))}

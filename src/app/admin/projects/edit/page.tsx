@@ -11,7 +11,7 @@ import { getAdminProject } from "@/server/admin-projects";
 export const metadata: Metadata = { title: "Edit project" };
 
 export default async function EditProjectPage({ searchParams }: PageProps<"/admin/projects/edit">) {
-  const { row, media, project } = await getAdminProject((await searchParams).id);
+  const { row, media, note, project } = await getAdminProject((await searchParams).id);
   const live = row.status === "published";
   return (
     <AdminShell
@@ -29,8 +29,8 @@ export default async function EditProjectPage({ searchParams }: PageProps<"/admi
         </>
       }
     >
-      <ProjectForm project={project} note={row.internal_note} />
-      <MediaManager projectId={row.id} media={media.map((m) => ({ ...m }))} />
+      <ProjectForm project={project} note={note} />
+      <MediaManager projectId={row.id} media={media} />
     </AdminShell>
   );
 }

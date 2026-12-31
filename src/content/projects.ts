@@ -1,5 +1,5 @@
 export interface ProjectMedia {
-  id: number;
+  id: string;
   kind: "image" | "video";
   url: string;
   alt: string;

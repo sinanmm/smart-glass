@@ -106,7 +106,7 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
     // Asynchronously record the lead on the backend as well, and tell the visitor how that went
     setDelivery("sending");
     try {
-      fetch("/api/enquiry", {
+      fetch("/enquiry", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

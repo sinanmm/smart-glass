@@ -1,44 +1,53 @@
 # SG Smart Glass website
 
-Next.js 16 (App Router, Cache Components) site for www.sgsmartglass.com with a MySQL-backed project gallery and an admin dashboard at `/admin`.
+Next.js 16 (App Router, Cache Components) site for www.sgsmartglass.com with a PocketBase-backed project gallery and an admin dashboard at `/admin`.
 
 ```bash
 npm ci
 npm run dev      # development
-npm run lint && npx tsc --noEmit && npm run build
+npm run lint && npm run build && npx tsc --noEmit
 ```
 
 ## Configuration
 
-See `.env.example`. `DTABASE_URL` (spelled as in Hostinger hPanel) must be a `mysql://` URL. Uploaded media is stored in `MEDIA_DIR`, by default `~/sg-smart-glass-media`, which is outside the app folder so deployments do not remove it.
+See `.env.example`. `DTABASE_URL` (spelled as in Hostinger hPanel) is the PocketBase address. Tested with PocketBase 0.40.4.
 
-Without a database, or until the import is activated, the site shows the built-in projects in `src/content/projects.ts`.
+Until the import is activated, the site shows the built-in projects in `src/content/projects.ts`.
 
-Quote enquiries are emailed through Resend and need `RESEND_API_KEY`, `EMAIL_FROM` (a sender on a domain verified in Resend) and `EMAIL_TO` (comma-separated). If an email cannot be sent, `/api/enquiry` returns 503, the form asks the visitor to send the email or use WhatsApp, and the enquiry is written to the runtime log.
+On the live domain Hostinger sends every `/api/*` and `/_/` address to PocketBase, so **the website must not have routes under `/api`**. Enquiries use `/enquiry`, uploads use `/admin/media`, and media is served from `/media/<record>/<file>`.
 
-Tested on Node 20 and 24 with MySQL 8.4 and MariaDB 13.1.
+Quote enquiries are emailed through Resend and need `RESEND_API_KEY`, `EMAIL_FROM` (a sender on a domain verified in Resend) and `EMAIL_TO` (comma-separated). If an email cannot be sent, `/enquiry` returns 503, the form asks the visitor to send the email or use WhatsApp, and the enquiry is written to the runtime log.
 
-## Database operations
+## Security
 
-Run these over SSH in the deployed app folder. `DTABASE_URL` and `MEDIA_DIR` must have the same values as in hPanel.
+- PocketBase checks and stores passwords. A user can open the dashboard only if a superuser linked them in `sg_admins`.
+- The browser holds a random session key. PocketBase stores its hash and the PocketBase token encrypted with it. Sessions end after 12 hours, 2 idle hours, logout or a password change.
+- Collection rules, not only the website, protect every write. Published projects and media are public; drafts, notes, sessions and the audit log are not. A draft's media file can be opened by someone who knows its random address.
+- The website limits login attempts, but PocketBase's API can also be called directly. Turn on Settings > Application > Rate limiting in PocketBase, after setting the trusted proxy header so that visitors are not counted as one address.
 
-Every command is a dry run unless `--apply` (or `--activate`) is given.
+## PocketBase operations
+
+These scripts work over HTTPS from any computer with this repository; SSH is not needed. Enter superuser details for the session only:
+
+```bash
+export DTABASE_URL=https://sgsmartglass.com
+read -r PB_SUPERUSER_EMAIL && export PB_SUPERUSER_EMAIL
+read -rs PB_SUPERUSER_PASSWORD && export PB_SUPERUSER_PASSWORD
+```
+
+`PB_SUPERUSER_TOKEN` can be used instead of the email and password. Migration and import only report unless `--apply` is given.
 
 | Step | Command |
 | --- | --- |
-| Create tables | `node scripts/db-migrate.mjs --apply` |
-| Link the existing admin and hash a plaintext password | `node scripts/admin-setup.mjs --apply` |
+| Back up everything, including files | `node scripts/backup.mjs --out=<private folder>` |
+| Create collections, link the admin, close registration | `node scripts/pb-migrate.mjs --admin=<email> --apply` |
 | Import website and Drive projects (resumable) | `node scripts/import-projects.mjs --apply` |
 | Verify the import | `node scripts/verify-import.mjs` |
-| Switch the website to the database | `node scripts/verify-import.mjs --activate` |
-| Back up content and media | `node scripts/backup.mjs --out=<private folder>` |
-
-Take a database backup in hPanel before the first `--apply`.
+| Switch the website to PocketBase | `node scripts/verify-import.mjs --activate` |
 
 ## Rollback
 
 1. `node scripts/verify-import.mjs --deactivate` returns the website to the built-in gallery.
 2. Redeploy the previous commit if the code itself must be reverted.
-3. `node scripts/db-migrate.mjs --down --apply` drops the `sg_*` tables. Back up first. Existing tables are not dropped.
-
-Password hashing is one-way. The password itself keeps working, but code that compared plaintext would need the hPanel backup restored.
+3. `node scripts/pb-migrate.mjs --down --apply` deletes the `sg_*` collections with their files and restores the registration rule. Back up first. Users are not touched.
+4. As a last resort, restore the backup in PocketBase under Settings > Backups. This replaces everything, including changes made since.

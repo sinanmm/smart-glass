@@ -50,7 +50,7 @@ function MediaCard({ media, first, last }: { media: MediaRow; first: boolean; la
   );
 }
 
-export function MediaManager({ projectId, media }: { projectId: number; media: MediaRow[] }) {
+export function MediaManager({ projectId, media }: { projectId: string; media: MediaRow[] }) {
   const router = useRouter();
   const [progress, setProgress] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -62,7 +62,7 @@ export function MediaManager({ projectId, media }: { projectId: number; media: M
     for (const [i, file] of files.entries()) {
       setProgress(`Uploading ${i + 1} of ${files.length}: ${file.name}`);
       try {
-        const res = await fetch(`/api/admin/media?project=${projectId}`, {
+        const res = await fetch(`/admin/media?project=${projectId}`, {
           method: "POST",
           headers: { "x-sg-upload": "1", "Content-Type": "application/octet-stream" },
           body: file,
