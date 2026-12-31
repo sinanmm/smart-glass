@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   Phone,
   Mail,
@@ -14,14 +15,13 @@ import { QuoteForm } from "@/features/contact/QuoteForm";
 import { LocationMapCard } from "@/features/contact/LocationMapCard";
 import { siteConfig } from "@/content/siteConfig";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact SG Smart Glass | Smart Glass Consultation & Quote",
+  absoluteTitle: true,
   description:
     "Contact Technical Glass and Glazing India Private Limited for smart glass, switchable privacy glass and PDLC smart film enquiries across the region and the UAE.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 interface ContactPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

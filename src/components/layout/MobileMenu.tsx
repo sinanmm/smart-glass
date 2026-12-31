@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ArrowRight, Phone, Mail, MapPin, Download } from "lucide-react";
-import { navItems, primaryAction } from "@/content/navigation";
+import { X, ArrowRight, Phone, Mail, MapPin, Download, LogIn } from "lucide-react";
+import { loginAction, navItems, primaryAction } from "@/content/navigation";
 import { siteConfig } from "@/content/siteConfig";
 import { Button } from "@/components/ui/Button";
 
@@ -133,6 +133,19 @@ export function MobileMenu({ isOpen, onClose, currentPath }: MobileMenuProps) {
             onClick={onClose}
           >
             {primaryAction.label}
+          </Button>
+
+          <Button
+            href={loginAction.href}
+            variant="outline"
+            size="md"
+            className="w-full justify-center"
+            onClick={onClose}
+            rel="nofollow"
+            icon={<LogIn className="w-4 h-4" />}
+            iconPosition="left"
+          >
+            {loginAction.label}
           </Button>
 
           <a

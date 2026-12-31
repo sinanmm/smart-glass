@@ -13,6 +13,11 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact", description: "Get in touch or request a quote" },
 ];
 
+export const loginAction = {
+  label: "Login",
+  href: "/admin",
+};
+
 export const primaryAction = {
   label: "Get a Quote",
   href: "/contact",

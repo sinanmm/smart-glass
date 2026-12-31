@@ -31,7 +31,8 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.clientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.clientRequirement.toLowerCase().includes(searchQuery.toLowerCase());
+      p.clientRequirement.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.summary ?? "").toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -71,10 +72,12 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
           </div>
 
           {/* Location Overlay */}
-          <div className="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-white text-xs font-medium">
-            <MapPin className="w-3.5 h-3.5 text-[#66BEAE] shrink-0" />
-            <span className="truncate">{project.location}</span>
-          </div>
+          {project.location && (
+            <div className="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-white text-xs font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#66BEAE] shrink-0" />
+              <span className="truncate">{project.location}</span>
+            </div>
+          )}
         </div>
 
         {/* Content */}
@@ -88,7 +91,7 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
           </h3>
 
           <p className="mt-2.5 text-xs text-[#244F42] line-clamp-3 leading-relaxed">
-            {project.clientRequirement}
+            {project.clientRequirement || project.summary}
           </p>
 
           {/* Testimonial Quote if present */}
@@ -163,7 +166,8 @@ export function ProjectGallery({ initialProjects }: ProjectGalleryProps) {
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 text-[#2E5D4F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
-            type="text"
+            type="search"
+            aria-label="Search projects"
             placeholder="Search projects, clients..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

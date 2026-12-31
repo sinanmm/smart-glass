@@ -1,3 +1,12 @@
+export interface ProjectMedia {
+  id: number;
+  kind: "image" | "video";
+  url: string;
+  alt: string;
+  width: number | null;
+  height: number | null;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -20,6 +29,12 @@ export interface ProjectItem {
     avatar?: string;
   };
   highlights: string[];
+  summary?: string;
+  gallery?: ProjectMedia[];
+  featured?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  updatedAt?: string;
 }
 
 export const projects: ProjectItem[] = [

@@ -74,34 +74,45 @@ Target Inbox: ${siteConfig.contact.email}
 =============================================
     `;
 
-    console.log(emailBody);
-
     // If Resend API key is configured in environment:
     const resendApiKey = process.env.RESEND_API_KEY;
+    let delivered = false;
     if (resendApiKey) {
       try {
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",
+          signal: AbortSignal.timeout(10_000),
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
             from: process.env.EMAIL_FROM || "SG Smart Glass <onboarding@resend.dev>",
-            to: process.env.EMAIL_TO || [siteConfig.contact.email, siteConfig.contact.salesEmail],
+            to: process.env.EMAIL_TO?.split(",").map((s) => s.trim()).filter(Boolean) || [siteConfig.contact.email, siteConfig.contact.salesEmail],
             reply_to: validatedData.email || undefined,
             subject: emailSubject,
             text: emailBody,
           }),
         });
 
+        delivered = res.ok;
         if (!res.ok) {
-          const errData = await res.json();
-          console.error("Resend error:", errData);
+          console.error("[enquiry] Resend rejected the email, HTTP", res.status);
         }
       } catch (err) {
-        console.error("Failed to deliver transactional email via Resend:", err);
+        console.error("[enquiry] Resend could not be reached:", (err as Error).name);
       }
+    } else {
+      console.error("[enquiry] RESEND_API_KEY is not set: enquiries are not being emailed.");
+    }
+
+    if (!delivered) {
+      // The server log is the only copy of an undelivered enquiry, so it is written only in that case.
+      console.log(emailBody);
+      return NextResponse.json(
+        { success: false, message: "Your enquiry could not be delivered automatically. Please send it by email or WhatsApp." },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({

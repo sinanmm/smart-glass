@@ -39,6 +39,7 @@ export function QuoteForm({ initialProduct, initialApplication }: QuoteFormProps
     mailtoUrl: string;
   } | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [delivery, setDelivery] = useState<"sending" | "received" | "failed">("sending");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,7 +103,8 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
       // fallback handled below
     }
 
-    // Asynchronously record the lead on the backend as well
+    // Asynchronously record the lead on the backend as well, and tell the visitor how that went
+    setDelivery("sending");
     try {
       fetch("/api/enquiry", {
         method: "POST",
@@ -110,9 +112,11 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
-      }).catch((err) => console.error("Background sync error:", err));
-    } catch (err) {
-      // non-blocking
+      })
+        .then((res) => setDelivery(res.ok ? "received" : "failed"))
+        .catch(() => setDelivery("failed"));
+    } catch {
+      setDelivery("failed");
     }
 
     setIsLoading(false);
@@ -140,6 +144,11 @@ Legal Entity: ${siteConfig.legalCompanyName}`;
           </h3>
           <p className="mt-3 text-sm text-[#244F42] max-w-lg mx-auto leading-relaxed">
             {serverSuccess.message}
+          </p>
+          <p role="status" className="mt-3 text-sm font-semibold text-[#14533E] max-w-lg mx-auto leading-relaxed empty:hidden">
+            {delivery === "received" && "We have also received a copy of your enquiry."}
+            {delivery === "failed" &&
+              "We have not received your enquiry yet. Please send the email, or contact us on WhatsApp or by phone."}
           </p>
         </div>
 

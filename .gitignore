@@ -50,3 +50,9 @@ next-env.d.ts
 /public/Nura hospital /
 /public/Unimoni co-operate office /
 /public/sreenarayan textiles kolkata/
+
+# database backups and uploaded media
+sg-backup*/
+/sg-smart-glass-media/
+*.sql.gz
+*.dump

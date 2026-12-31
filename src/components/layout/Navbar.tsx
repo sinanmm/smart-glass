@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, ArrowRight } from "lucide-react";
-import { navItems, primaryAction } from "@/content/navigation";
+import { Menu, ArrowRight, LogIn } from "lucide-react";
+import { loginAction, navItems, primaryAction } from "@/content/navigation";
 import { siteConfig } from "@/content/siteConfig";
 import { Button } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
@@ -77,7 +77,7 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                    className={`relative px-2 xl:px-3.5 whitespace-nowrap py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                       isActive
                         ? "text-white font-semibold bg-gradient-to-r from-[#3C9A73] to-[#286497] shadow-sm"
                         : "text-[#174236] hover:text-[#0D3328] hover:bg-[#E7F6EF]/80"
@@ -91,6 +91,18 @@ export function Navbar() {
 
             {/* Right Action CTA & Mobile Trigger */}
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              <Button
+                href={loginAction.href}
+                variant="outline"
+                size="responsive"
+                className="!hidden lg:!inline-flex !px-2.5 xl:!px-5"
+                rel="nofollow"
+                icon={<LogIn className="w-4 h-4" />}
+                iconPosition="left"
+              >
+                <span className="sr-only xl:not-sr-only">{loginAction.label}</span>
+              </Button>
+
               <Button
                 href={primaryAction.href}
                 variant="primary"

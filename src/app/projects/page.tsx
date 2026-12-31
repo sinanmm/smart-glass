@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
-import { projects } from "@/content/projects";
+import { getPublicProjects, toCards } from "@/server/projects";
+import { pageMetadata } from "@/lib/seo";
 import { ProjectGallery } from "@/features/projects/ProjectGallery";
 import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Smart Glass Projects & Installations",
   description:
     "Explore SG Smart Glass projects featuring switchable privacy glass and PDLC smart film applications across commercial, residential, and healthcare sectors.",
-  alternates: {
-    canonical: "/projects",
-  },
-};
+  path: "/projects",
+});
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const { projects, source } = await getPublicProjects();
+
   return (
     <>
       {/* Projects Hero Banner */}
@@ -50,8 +51,8 @@ export default function ProjectsPage() {
       {/* Projects Gallery Section */}
       <section className="py-16 lg:py-24 crystal-section-white">
         <Container>
-          <ProjectGallery initialProjects={projects} />
-          <ProjectDriveVault defaultOpen={true} className="mt-16" />
+          <ProjectGallery initialProjects={toCards(projects)} />
+          {source === "static" && <ProjectDriveVault defaultOpen={true} className="mt-16" />}
         </Container>
       </section>
 

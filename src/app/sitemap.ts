@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/content/siteConfig";
 import { allProducts } from "@/content/products";
-import { projects } from "@/content/projects";
+import { getPublicProjects } from "@/server/projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { projects } = await getPublicProjects();
   const baseUrl = siteConfig.url;
   const lastModified = new Date("2026-12-22");
 
@@ -58,7 +59,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic Project routes
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${baseUrl}/projects/${p.slug}`,
-    lastModified,
+    lastModified: p.updatedAt ?? lastModified,
+    images: [p.image, ...(p.gallery ?? []).filter((m) => m.kind === "image").map((m) => m.url)].map((src) => `${baseUrl}${src}`),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

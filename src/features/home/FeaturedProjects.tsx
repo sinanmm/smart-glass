@@ -7,10 +7,16 @@ import { ArrowRight, MapPin, CheckCircle2, Quote } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { projects, projectCategories, ProjectCategory } from "@/content/projects";
+import { ProjectItem, projectCategories, ProjectCategory } from "@/content/projects";
 import { ProjectDriveVault } from "@/features/projects/ProjectDriveVault";
 
-export function FeaturedProjects() {
+interface FeaturedProjectsProps {
+  projects: ProjectItem[];
+  /** Shown only until the database gallery has been verified and activated. */
+  showDrive: boolean;
+}
+
+export function FeaturedProjects({ projects, showDrive }: FeaturedProjectsProps) {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>("All");
 
   const filteredProjects =
@@ -73,7 +79,7 @@ export function FeaturedProjects() {
           })}
         </div>
 
-        {/* All 8 Project Cards in a Clean 4-Column Symmetrical Grid (ordered by category) */}
+        {/* Featured Project Cards in a Clean 4-Column Symmetrical Grid (ordered by category) */}
         <div
           data-reveal-group
           data-reveal-stagger="35"
@@ -113,10 +119,12 @@ export function FeaturedProjects() {
                   </div>
 
                   {/* Location Overlay */}
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-white text-xs font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-[#66BEAE] shrink-0" />
-                    <span className="truncate">{project.location}</span>
-                  </div>
+                  {project.location && (
+                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-white text-xs font-medium">
+                      <MapPin className="w-3.5 h-3.5 text-[#66BEAE] shrink-0" />
+                      <span className="truncate">{project.location}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Information */}
@@ -130,7 +138,7 @@ export function FeaturedProjects() {
                   </h3>
 
                   <p className="mt-2 text-xs text-[#244F42] line-clamp-2 leading-relaxed">
-                    {project.clientRequirement}
+                    {project.clientRequirement || project.summary}
                   </p>
 
                   {/* Testimonial snippet if present */}
@@ -153,7 +161,7 @@ export function FeaturedProjects() {
         </div>
 
         {/* Google Drive Full Project Repository Portal */}
-        <ProjectDriveVault defaultOpen={false} className="mt-10 sm:mt-14" />
+        {showDrive && <ProjectDriveVault defaultOpen={false} className="mt-10 sm:mt-14" />}
       </Container>
     </section>
   );

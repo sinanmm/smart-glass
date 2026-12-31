@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +19,9 @@ import { Badge } from "@/components/ui/Badge";
 import { allProducts, getProductBySlug } from "@/content/products";
 import { siteConfig } from "@/content/siteConfig";
 import { ProductMediaShowcase } from "@/features/products/ProductMediaShowcase";
+
+// Unknown slugs wait for the full render, so they return a real 404 instead of a streamed 200.
+export const ensureStatic = "navigation";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -41,19 +45,12 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return pageMetadata({
     title: `${product.name} | Smart Glass Solutions`,
     description: product.description,
-    alternates: {
-      canonical: `/products/${slug}`,
-    },
-    openGraph: {
-      title: `${product.name} | SG Smart Glass`,
-      description: product.description,
-      url: `/products/${slug}`,
-      images: [{ url: product.image }],
-    },
-  };
+    path: `/products/${slug}`,
+    image: product.image,
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {

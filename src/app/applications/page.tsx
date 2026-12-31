@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -22,14 +23,12 @@ import { applications } from "@/content/applications";
 import { projectWorkflow, existingGlassPolicy, scopeOfWorkClarification } from "@/content/workflow";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Smart Glass Applications & Installation",
   description:
     "See smart glass for offices, homes, hospitality, healthcare and more. Learn about PDLC smart film preparation and installation coordination.",
-  alternates: {
-    canonical: "/applications",
-  },
-};
+  path: "/applications",
+});
 
 export default function ApplicationsPage() {
   const workflowIcons = [MapPin, Ruler, Cpu, CalendarCheck, Layers, Zap];

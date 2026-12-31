@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -28,14 +29,12 @@ import { Badge } from "@/components/ui/Badge";
 import { siteConfig } from "@/content/siteConfig";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
-export const metadata: Metadata = {
-  title: "About Us | Technical Glass and Glazing India Private Limited | SG Smart Glass",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us | Technical Glass and Glazing India Private Limited",
   description:
     "Learn about Technical Glass and Glazing India Private Limited, our Dubai parent company Century Toughened Glass & Broadway Group with 35+ years experience, and SG Smart Glass.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   const pillars = [

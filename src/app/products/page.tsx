@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Download } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -9,14 +10,12 @@ import { ProductBenefits } from "@/features/products/ProductBenefits";
 import { PDLCExplanation } from "@/features/products/PDLCExplanation";
 import { FinalCTA } from "@/features/home/FinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Smart Glass Products & PDLC Smart Film Variants",
   description:
     "Explore 95%, 91% and 89% Clear View smart film variants, Black Tinted Smart Film, and engineered Twin-pro & U-pro dry-glazing and Slim Pro glass profiles from SG Smart Glass.",
-  alternates: {
-    canonical: "/products",
-  },
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (

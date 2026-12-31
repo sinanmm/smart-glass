@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/content/siteConfig";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { HideOnAdmin } from "@/components/layout/HideOnAdmin";
 import { ScrollRevealProvider } from "@/components/ui/ScrollReveal";
 
 const manrope = localFont({
@@ -24,9 +26,6 @@ const dmSans = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: "/",
-  },
   title: {
     default: "Smart Glass & PDLC Smart Film Solutions | SG Smart Glass",
     template: "%s | SG Smart Glass",
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
   creator: siteConfig.legalCompanyName,
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: siteConfig.url,
     siteName: siteConfig.brandName,
     title: "Smart Glass & PDLC Smart Film Solutions | SG Smart Glass",
@@ -130,16 +129,15 @@ export default function RootLayout({
             __html: `if (typeof window !== 'undefined') { if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; } if (window.scrollX > 0) { window.scrollTo(0, window.scrollY || 0); } }`,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <JsonLd data={organizationSchema} />
       </head>
       <body className="min-h-screen flex flex-col font-sans text-[#0D3328] bg-[#DDF0E8] antialiased overflow-x-clip">
         <ScrollRevealProvider />
         <Navbar />
         <main className="flex-1 pt-[66px] sm:pt-[78px] lg:pt-[88px]">{children}</main>
-        <Footer />
+        <HideOnAdmin>
+          <Footer />
+        </HideOnAdmin>
       </body>
     </html>
   );
