@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { landingPages } from "@/content/landingPages";
 import { siteConfig } from "@/content/siteConfig";
 import { requirePublicProducts } from "@/server/products";
 import { getPublicProjects } from "@/server/projects";
@@ -65,5 +66,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...projectRoutes];
+  const landingRoutes: MetadataRoute.Sitemap = landingPages.map((p) => ({
+    url: `${baseUrl}/${p.slug}`,
+    lastModified: new Date("2026-12-31"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...landingRoutes, ...productRoutes, ...projectRoutes];
 }
