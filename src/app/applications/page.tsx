@@ -30,6 +30,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/applications",
 });
 
+/** Applications that have a page of their own. */
+const detailPages: Record<string, string> = {
+  "offices-boardrooms": "/applications/commercial-office-space",
+  residential: "/applications/residential-space",
+  hospitality: "/applications/hotel-space",
+  healthcare: "/applications/medical-space",
+};
+
 export default function ApplicationsPage() {
   const workflowIcons = [MapPin, Ruler, Cpu, CalendarCheck, Layers, Zap];
 
@@ -140,6 +148,12 @@ export default function ApplicationsPage() {
                       >
                         Get a Quote for {app.title}
                       </Button>
+
+                      {detailPages[app.slug] && (
+                        <Link href={detailPages[app.slug]} className="text-sm font-semibold text-[#14533E] underline hover:text-[#286497]">
+                          More about {app.title}
+                        </Link>
+                      )}
 
                       <div className="text-xs text-[#2B594B]">
                         Recommended: {app.idealProducts.join(", ")}

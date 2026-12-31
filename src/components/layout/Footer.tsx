@@ -11,6 +11,7 @@ import {
 import { siteConfig } from "@/content/siteConfig";
 import { navItems } from "@/content/navigation";
 import { applications } from "@/content/applications";
+import { landingPages } from "@/content/landingPages";
 import { Container } from "@/components/ui/Container";
 import { getPublicProducts } from "@/server/products";
 
@@ -284,6 +285,11 @@ export async function Footer() {
               &copy; {currentYear} {siteConfig.legalCompanyName}. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+              {landingPages.filter((p) => !p.slug.startsWith("applications/")).map((p) => (
+                <Link key={p.slug} href={`/${p.slug}`} className="hover:text-[#0D3328]">
+                  {p.linkLabel}
+                </Link>
+              ))}
               <Link href="/about" className="hover:text-[#0D3328]">
                 About Us
               </Link>

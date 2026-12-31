@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./src/content/legacyRedirects";
 
 const dev = process.env.NODE_ENV === "development";
 
@@ -19,7 +20,12 @@ const contentSecurityPolicy = [
   "form-action 'self'",
 ].join("; ");
 
+const WWW = "https://www.sgsmartglass.com";
+const onApex = [{ type: "host" as const, value: "sgsmartglass.com" }];
+
 const nextConfig: NextConfig = {
+  // The slash rule is the last one in redirects() instead, so that an old address with a slash moves in one step.
+  skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   experimental: {
     // Keeps the CSRF origin check correct if the hosting proxy rewrites the Host header.
@@ -41,6 +47,22 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    const legacy = Object.entries(legacyRedirects);
+    return [
+      ...legacy.map(([source, to]) => ({ source, has: onApex, destination: WWW + to, permanent: true })),
+      ...legacy.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Set FORCE_WWW=true only when the proxy is known to pass the original Host on; otherwise www would loop.
+      // /api and /_ on the bare domain are PocketBase and must never be redirected.
+      ...(process.env.FORCE_WWW === "true"
+        ? [
+            { source: "/:path((?!api/|_/|_next/).+)/", has: onApex, destination: `${WWW}/:path`, permanent: true },
+            { source: "/:path((?!api/|_/|_next/).*)", has: onApex, destination: `${WWW}/:path`, permanent: true },
+          ]
+        : []),
+      { source: "/:path((?!api/|_/|_next/).+)/", destination: "/:path", permanent: true },
+    ];
   },
   async headers() {
     return [
