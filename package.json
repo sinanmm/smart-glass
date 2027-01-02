@@ -16,10 +16,10 @@
     "audit:upstream": "node scripts/upstream-advisories.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.59.0",
+    "lucide-react": "^1.96.0",
     "next": "16.5.3",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "server-only": "^0.0.1",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
