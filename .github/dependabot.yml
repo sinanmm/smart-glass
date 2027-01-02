@@ -1,0 +1,38 @@
+# Security update PRs come from the repository setting "Dependabot security updates" and ignore the
+# schedule, cooldown and major-version rule below, which apply to routine version updates only.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    # Gives the registry time to catch a compromised release.
+    cooldown:
+      default-days: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: fix(deps)
+      prefix-development: chore(deps-dev)
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    ignore:
+      # Major upgrades are planned by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Kolkata
+    labels: [dependencies]
+    commit-message:
+      prefix: chore(ci)

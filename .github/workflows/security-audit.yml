@@ -1,0 +1,34 @@
+name: Security audit
+
+on:
+  schedule:
+    - cron: "47 2 * * *" # 08:17 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: npm advisory database
+        run: npm audit --audit-level=high
+      - name: Registry signatures
+        if: ${{ !cancelled() }}
+        run: npm audit signatures
+      # Maintainers often publish an advisory days before the npm database lists it.
+      - name: Advisories in the packages' own repositories
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # read-only; raises the API rate limit
+        run: npm run audit:upstream

@@ -10,7 +10,10 @@
     "prebuild": "node -e \"fs.rmSync('.next/cache/webpack',{recursive:true,force:true})\"",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:smoke": "node scripts/smoke.mjs",
+    "audit:upstream": "node scripts/upstream-advisories.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.59.0",

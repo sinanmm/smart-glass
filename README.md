@@ -29,6 +29,8 @@ Quote enquiries are emailed through Resend and need `RESEND_API_KEY`, `EMAIL_FRO
 - Collection rules, not only the website, protect every write. Published projects and media are public; drafts, notes, sessions and the audit log are not. A draft's media file can be opened by someone who knows its random address.
 - The website limits login attempts, but PocketBase's API can also be called directly. Turn on Settings > Application > Rate limiting in PocketBase, after setting the trusted proxy header so that visitors are not counted as one address.
 
+Package alerts, updates, CI, deployment and rollback are described in `SECURITY_MAINTENANCE.md`.
+
 ## PocketBase operations
 
 These scripts work over HTTPS from any computer with this repository; SSH is not needed. Enter superuser details for the session only:
